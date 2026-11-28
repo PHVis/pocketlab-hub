@@ -1,15 +1,20 @@
 # pocketlab.fyi hub
 
 The front page of pocketlab: browser-based molecular biology labs for learning.
-It links to the labs (16S, 18S) and lists the ones coming soon (ITS, COI, rbcL/matK).
+It links to the labs (16S, 18S, ITS) and lists the ones still to come (COI, rbcL/matK).
 
 Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
 
 ## What is in here
 
-- `public/` is the whole site: `index.html`, `styles.css`, the Manrope font
-  (SIL Open Font License, `public/fonts/OFL.txt`), and the hub logo, icons, favicon
-  and link-preview image from the pocketlab logo kit.
+- `public/` is the whole site: `index.html`, `styles.css`, `gel.js` (pauses the
+  looping gel animation), the fonts (Instrument Serif for headings, Manrope for text,
+  JetBrains Mono for labels; all SIL Open Font License, see `public/fonts/OFL-*.txt`),
+  and the hub logo, icons, favicon and link-preview image from the pocketlab logo kit.
+- Fig. 1 (the gel) places each band by its real size on a log scale: 16S about
+  1,500 bp, 18S about 1,800 bp, ITS about 600 bp. COI (658 bp) and rbcL (about 550 bp)
+  are dashed outlines until those labs open.
+- Fig. 2 is an illustrative alignment drawn as cross-stitch, one cross per base.
 - `worker/index.mjs` serves `public/` only for `pocketlab.fyi` and returns 404 for
   any other hostname. It has no sign-in code.
 - `test-worker.mjs` checks every file is served for `pocketlab.fyi`, other hosts are
@@ -41,6 +46,7 @@ Never put the credential in source, Wrangler variables or frontend code.
 
 ## Adding a new lab
 
-Move its card from "Coming soon" into the `.labs` grid in `public/index.html`, give it
-the lab's mark from the logo kit (`public/img/`), and add its colours next to the 16S
-and 18S ones at the top of `public/styles.css`.
+Turn its `row-soon` entry in the lab index in `public/index.html` into a link like the
+ITS row, add the lab's mark from the logo kit to `public/img/`, and give the row a
+`--lab` accent colour in `public/styles.css`. In the gel SVG, replace the lab's dashed
+`ghost` outline with a `band` (copy the ITS band and change its colour and position).

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pocketlab · Molecular biology labs in your browser</title>
-<meta name="description" content="Pocketlab turns real gene sequences into things you can see and try. Browser-based molecular biology labs for 16S and 18S, with ITS, COI and rbcL/matK coming soon.">
-<meta name="theme-color" content="#1d2a36">
+<meta name="description" content="Pocketlab turns real gene sequences into things you can see and try. Browser-based molecular biology labs for 16S, 18S and ITS, with COI and rbcL/matK to follow.">
+<meta name="theme-color" content="#f3efe6">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/pocketlab-favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -21,184 +22,474 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="pocketlab: molecular biology labs that run in your browser">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <nav class="topbar wrap" aria-label="Main">
-    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="184" height="48"></a>
-    <ul class="navlinks">
-      <li><a href="#labs">Labs</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#teach">For teachers</a></li>
-    </ul>
-  </nav>
-
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">Molecular biology labs in your browser</p>
-      <h1>Science is easier to learn when it becomes <span class="hl">concrete</span>.</h1>
-      <p class="lede">Pocketlab turns real gene sequences into things you can see and try. Find the variable regions, test a primer, fold the RNA, build a family tree. Everything runs in your browser: nothing to install, no account, and your sequences stay on your device.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://16s.pocketlab.fyi/">Open the 16S lab <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#labs">See all labs</a>
-      </div>
-    </div>
-
-    <figure class="gel" aria-label="A gel with one lane per lab. 16S and 18S show bands; ITS and COI are still empty.">
-      <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
-        <rect x="0" y="0" width="360" height="300" rx="28" fill="#26384a"/>
-        <rect x="1.5" y="1.5" width="357" height="297" rx="26.5" fill="none" stroke="#3d5266" stroke-width="3"/>
-        <g fill="#0f1720" fill-opacity=".55">
-          <rect x="22" y="24" width="44" height="14" rx="4"/><rect x="88" y="24" width="44" height="14" rx="4"/><rect x="154" y="24" width="44" height="14" rx="4"/><rect x="220" y="24" width="44" height="14" rx="4"/><rect x="286" y="24" width="44" height="14" rx="4"/>
-        </g>
-        <g class="ladder" fill="#f4c879">
-          <rect x="24" y="70" width="40" height="6" rx="3"/><rect x="24" y="92" width="40" height="6" rx="3"/><rect x="24" y="118" width="40" height="6" rx="3"/><rect x="24" y="150" width="40" height="6" rx="3"/><rect x="24" y="190" width="40" height="6" rx="3"/><rect x="24" y="240" width="40" height="6" rx="3"/>
-        </g>
-        <rect class="band b1" x="88" y="140" width="44" height="14" rx="7" fill="#c7b3d3"/>
-        <rect class="band b2" x="154" y="118" width="44" height="14" rx="7" fill="#e0bfa6"/>
-        <g fill="none" stroke="#5a7086" stroke-width="2" stroke-dasharray="5 6">
-          <rect x="221" y="60" width="42" height="200" rx="8"/><rect x="287" y="60" width="42" height="200" rx="8"/>
-        </g>
-        <g class="lanelabels" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="15" text-anchor="middle">
-          <text x="44" y="282" fill="#f4c879">ladder</text>
-          <text x="110" y="282" fill="#c7b3d3">16S</text>
-          <text x="176" y="282" fill="#e0bfa6">18S</text>
-          <text x="242" y="282" fill="#8aa0b4">ITS</text>
-          <text x="308" y="282" fill="#8aa0b4">COI</text>
-        </g>
-      </svg>
-      <figcaption>One lane per lab. More bands are on their way.</figcaption>
-    </figure>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo.svg" alt="pocketlab" width="153" height="40"></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#barcodes">Barcodes</a></li>
+        <li><a href="#method">Method</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 
 <main id="main">
 
-<section id="labs" class="section wrap" aria-labelledby="labs-title">
-  <p class="kicker">The labs</p>
-  <h2 id="labs-title">Pick a gene, open its lab</h2>
-  <p class="section-lede">Each lab is built around one gene that scientists use as a name tag for living things.</p>
-
-  <div class="labs">
-    <article class="lab lab-16s">
-      <img class="lab-mark" src="/img/16s-mark.svg" alt="" width="64" height="64">
-      <div class="lab-body">
-        <p class="lab-tag"><span class="pill pill-live">Open</span> Bacteria and archaea</p>
-        <h3>16S Workbench</h3>
-        <p>The 16S rRNA gene is the classic name tag of bacteria. Explore its nine variable regions, align sequences, test primers and build a tree.</p>
-        <a class="lab-link" href="https://16s.pocketlab.fyi/">Open the 16S lab <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="lab lab-18s">
-      <img class="lab-mark" src="/img/18s-mark.svg" alt="" width="64" height="64">
-      <div class="lab-body">
-        <p class="lab-tag"><span class="pill pill-new">New</span> Fungi, protists, plants and animals</p>
-        <h3>18S Workbench</h3>
-        <p>The 18S gene does the same job for organisms whose cells have a nucleus. Same tools, with eukaryote references and primers.</p>
-        <a class="lab-link" href="https://18s.pocketlab.fyi/">Open the 18S lab <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-  </div>
-
-  <h3 class="soon-title">Coming soon</h3>
-  <ul class="soon">
-    <li class="soon-card">
-      <span class="soon-mark" aria-hidden="true"></span>
-      <div><strong>ITS</strong><span class="soon-who">Fungi</span><p>The official DNA barcode for mushrooms, moulds and yeasts.</p></div>
-    </li>
-    <li class="soon-card">
-      <span class="soon-mark" aria-hidden="true"></span>
-      <div><strong>COI</strong><span class="soon-who">Animals</span><p>The barcode gene that tells animal species apart, from beetles to fish.</p></div>
-    </li>
-    <li class="soon-card">
-      <span class="soon-mark" aria-hidden="true"></span>
-      <div><strong>rbcL and matK</strong><span class="soon-who">Plants</span><p>Two chloroplast genes that together identify land plants.</p></div>
-    </li>
-  </ul>
-</section>
-
-<section class="barcode-band" aria-labelledby="barcode-title">
-  <div class="wrap barcode-grid">
-    <div>
-      <p class="kicker">Start here</p>
-      <h2 id="barcode-title">What is a barcode gene?</h2>
-      <p>All living things carry genes that their relatives share. Some parts of a gene hardly change over millions of years. Other parts change quickly.</p>
-      <p>Scientists read those fast-changing parts like a barcode at the supermarket, to tell one living thing from another. Pocketlab lets you look at those barcodes yourself.</p>
+<section class="hero wrap" aria-labelledby="hero-title">
+  <p class="meta"><span>Molecular biology, in the browser</span><span>Three labs open</span></p>
+  <h1 id="hero-title">Science is easier to learn when it becomes <em>concrete.</em></h1>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="lede">Pocketlab turns real gene sequences into things you can see and try. Find the variable regions, test a primer, fold the RNA, build a family tree.</p>
+      <p class="lede-sub">Everything runs in your browser. Nothing to install, no account, and your sequences stay on your device.</p>
+      <a class="cta" href="#labs">Choose a lab <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="gene" aria-label="A gene drawn as a strip: grey conserved parts alternate with coloured variable regions V1 to V9.">
-      <div class="strip" aria-hidden="true">
-        <span class="c"></span><span class="v">V1</span><span class="c"></span><span class="v">V2</span><span class="c"></span><span class="v">V3</span><span class="c"></span><span class="v">V4</span><span class="c"></span><span class="v">V5</span><span class="c"></span><span class="v">V6</span><span class="c"></span><span class="v">V7</span><span class="c"></span><span class="v">V8</span><span class="c"></span><span class="v">V9</span><span class="c"></span>
-      </div>
-      <figcaption><span class="legend"><span class="key key-c"></span>Conserved: almost the same in everyone</span><span class="legend"><span class="key key-v"></span>Variable: the barcode</span></figcaption>
+    <figure class="gel" id="gel">
+      <svg class="gel-svg" viewBox="0 0 640 480" role="img" aria-labelledby="gel-t gel-d">
+<title id="gel-t">An agarose gel with one lane per lab</title>
+<desc id="gel-d">A DNA ladder runs beside the 18S (about 1,800 base pairs), 16S (about 1,500) and ITS (about 600) bands. COI and rbcL lanes show only the outline of where their bands will run.</desc>
+<rect width="640" height="480" fill="#17222c"/>
+<rect x="76" y="30" width="68" height="12" fill="#0b1117"/>
+<rect x="168" y="30" width="68" height="12" fill="#0b1117"/>
+<rect x="260" y="30" width="68" height="12" fill="#0b1117"/>
+<rect x="352" y="30" width="68" height="12" fill="#0b1117"/>
+<rect x="444" y="30" width="68" height="12" fill="#0b1117"/>
+<rect x="536" y="30" width="68" height="12" fill="#0b1117"/>
+<text class="bp" x="64" y="84.0" text-anchor="end">3,000</text>
+<rect class="band lad" style="--d:-40.0px" x="80" y="77.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="140.3" text-anchor="end">2,000</text>
+<rect class="band lad" style="--d:-96.30000000000001px" x="80" y="133.3" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="180.3" text-anchor="end">1,500</text>
+<rect class="band lad" style="--d:-136.3px" x="80" y="173.3" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="236.7" text-anchor="end">1,000</text>
+<rect class="band lad" style="--d:-192.7px" x="80" y="229.7" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="286.2" text-anchor="end">700</text>
+<rect class="band lad" style="--d:-242.2px" x="80" y="279.2" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="333.0" text-anchor="end">500</text>
+<rect class="band lad" style="--d:-289.0px" x="80" y="326.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" x="64" y="404.0" text-anchor="end">300</text>
+<rect class="band lad" style="--d:-360.0px" x="80" y="397.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
+<rect class="band " style="--d:-136.3px;--delay:0.15s" x="170" y="169.3" width="64" height="14" rx="2" fill="#c7b3d3"/>
+<rect class="band " style="--d:-111.0px;--delay:0.3s" x="262" y="144.0" width="64" height="14" rx="2" fill="#e0bfa6"/>
+<rect class="band " style="--d:-263.7px;--delay:0.45s" x="354" y="296.7" width="64" height="14" rx="2" fill="#ead08a"/>
+<rect class="ghost" x="446" y="283.8" width="64" height="14" rx="2"/>
+<rect class="ghost" x="538" y="308.8" width="64" height="14" rx="2"/>
+<text class="lane" x="110" y="456" text-anchor="middle" fill="#f4c879">Ladder</text>
+<text class="lane" x="202" y="456" text-anchor="middle" fill="#c7b3d3">16S</text>
+<text class="lane" x="294" y="456" text-anchor="middle" fill="#e0bfa6">18S</text>
+<text class="lane" x="386" y="456" text-anchor="middle" fill="#ead08a">ITS</text>
+<text class="lane" x="478" y="456" text-anchor="middle" fill="#6f8397">COI</text>
+<text class="lane" x="570" y="456" text-anchor="middle" fill="#6f8397">rbcL</text>
+<text class="bp" x="64" y="20" text-anchor="end">bp</text>
+</svg>
+      <figcaption>
+        <span class="fig">Fig. 1</span>
+        <span>One lane per lab. Longer genes run shorter distances; COI and rbcL are marked where their bands will land.</span>
+        <button class="gel-toggle" type="button" id="gel-toggle" aria-pressed="false">Pause</button>
+      </figcaption>
     </figure>
   </div>
 </section>
 
-<section id="how" class="section wrap" aria-labelledby="how-title">
-  <p class="kicker">How it works</p>
-  <h2 id="how-title">From a sequence to an answer, in four steps</h2>
-  <ol class="steps">
-    <li>
-      <span class="num" aria-hidden="true">1</span>
-      <h3>Load a sequence</h3>
-      <p>Paste or upload your own DNA sequence, or pick one from the built-in reference library.</p>
+<section id="labs" class="section wrap" aria-labelledby="labs-title">
+  <header class="sec-head">
+    <p class="sec-num">01</p>
+    <h2 id="labs-title">The labs</h2>
+    <p class="sec-intro">Each lab is built around one gene that scientists use as a name tag for living things.</p>
+  </header>
+
+  <ol class="index">
+    <li class="row row-16s">
+      <a href="https://16s.pocketlab.fyi/">
+        <img class="row-mark" src="/img/16s-mark.svg" alt="" width="56" height="56">
+        <span class="row-name">16S <span class="row-full">Workbench</span></span>
+        <span class="row-who">Bacteria and archaea</span>
+        <span class="row-desc">The classic name tag of bacteria. Explore its nine variable regions, align sequences, test primers and build a tree.</span>
+        <span class="row-size">≈ 1,500 bp</span>
+        <span class="row-go">Open <span aria-hidden="true">→</span></span>
+      </a>
     </li>
-    <li>
-      <span class="num" aria-hidden="true">2</span>
-      <h3>See its shape</h3>
-      <p>Variable and conserved regions are coloured along the gene. Fold the RNA and see the structure it makes.</p>
+    <li class="row row-18s">
+      <a href="https://18s.pocketlab.fyi/">
+        <img class="row-mark" src="/img/18s-mark.svg" alt="" width="56" height="56">
+        <span class="row-name">18S <span class="row-full">Workbench</span></span>
+        <span class="row-who">Fungi, protists, plants and animals</span>
+        <span class="row-desc">The same job for organisms whose cells have a nucleus, with eukaryote references and primers.</span>
+        <span class="row-size">≈ 1,800 bp</span>
+        <span class="row-go">Open <span aria-hidden="true">→</span></span>
+      </a>
     </li>
-    <li>
-      <span class="num" aria-hidden="true">3</span>
-      <h3>Test a primer</h3>
-      <p>Check melting temperature, hairpins and dimers, run a virtual PCR, and see which species a primer can reach.</p>
+    <li class="row row-its">
+      <a href="https://its.pocketlab.fyi/">
+        <img class="row-mark" src="/img/its-mark.svg" alt="" width="56" height="56">
+        <span class="row-name">ITS <span class="row-full">Workbench</span></span>
+        <span class="row-who">Fungi</span>
+        <span class="row-desc">The official DNA barcode for mushrooms, moulds and yeasts: a fast-changing spacer between the ribosomal genes.</span>
+        <span class="row-size">≈ 450–750 bp</span>
+        <span class="row-go">Open <span aria-hidden="true">→</span></span>
+      </a>
     </li>
-    <li>
-      <span class="num" aria-hidden="true">4</span>
-      <h3>Compare and relate</h3>
-      <p>Align several sequences and build a family tree to see who is related to whom.</p>
+    <li class="row row-soon">
+      <div>
+        <span class="row-mark row-mark-empty" aria-hidden="true"></span>
+        <span class="row-name">COI</span>
+        <span class="row-who">Animals</span>
+        <span class="row-desc">The barcode gene that tells animal species apart, from beetles to fish.</span>
+        <span class="row-size">658 bp</span>
+        <span class="row-go">Forthcoming</span>
+      </div>
+    </li>
+    <li class="row row-soon">
+      <div>
+        <span class="row-mark row-mark-empty" aria-hidden="true"></span>
+        <span class="row-name">rbcL <span class="amp">&amp;</span> matK</span>
+        <span class="row-who">Plants</span>
+        <span class="row-desc">Two chloroplast genes that, read together, identify land plants.</span>
+        <span class="row-size">≈ 550–800 bp</span>
+        <span class="row-go">Forthcoming</span>
+      </div>
     </li>
   </ol>
 </section>
 
-<section id="teach" class="section wrap" aria-labelledby="teach-title">
-  <p class="kicker">For teachers and students</p>
-  <h2 id="teach-title">Made for the classroom</h2>
-  <div class="features">
-    <div class="feature">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-      <h3>Nothing to install</h3>
-      <p>Open a link in a modern browser and start. No accounts, no licences, no setup for the IT team.</p>
+<section id="barcodes" class="section wrap" aria-labelledby="bc-title">
+  <header class="sec-head">
+    <p class="sec-num">02</p>
+    <h2 id="bc-title">What is a barcode gene?</h2>
+  </header>
+  <div class="essay">
+    <div class="essay-text">
+      <p class="first">All living things carry genes that their relatives share. Some stretches of a gene hardly change over millions of years. Others change quickly.</p>
+      <p>Scientists read the fast-changing stretches like a barcode at the checkout, to tell one living thing from another. The slow-changing stretches are just as useful: they are where primers can grip, the same way in every species.</p>
+      <p>Pocketlab lets you look at those barcodes yourself.</p>
     </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-      <h3>Private by design</h3>
-      <p>The analysis runs on your own computer. Sequences you load stay in the browser and are never uploaded.</p>
-    </div>
-    <div class="feature">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
-      <h3>Real science</h3>
-      <p>Real reference sequences and published primers, with the same kinds of tools researchers use.</p>
-    </div>
+    <figure class="aln">
+      <div class="aln-cloth">
+<svg class="stitch" viewBox="0 0 1022 108" role="img" aria-labelledby="st-t">
+<title id="st-t">Four aligned DNA sequences stitched in cross-stitch, one cross per base: A green, C blue, G marigold, T red. Most columns match; twelve differ and are marked underneath.</title>
+<defs><pattern id="aida" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fbf8f1"/><circle cx="2" cy="2" r=".7" fill="#ddd5c4"/></pattern></defs>
+<rect width="1022" height="108" fill="url(#aida)"/>
+<text class="st-l" x="12" y="26">A</text>
+<path class="x" d="M37.2 26.8L46.8 17.2" stroke="#d08a24"/><path class="x" d="M37.2 17.2L46.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M53.2 26.8L62.8 17.2" stroke="#a8412f"/><path class="x" d="M53.2 17.2L62.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M69.2 26.8L78.8 17.2" stroke="#d08a24"/><path class="x" d="M69.2 17.2L78.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M85.2 26.8L94.8 17.2" stroke="#2f5d8a"/><path class="x" d="M85.2 17.2L94.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M101.2 26.8L110.8 17.2" stroke="#2f5d8a"/><path class="x" d="M101.2 17.2L110.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M117.2 26.8L126.8 17.2" stroke="#2e7d6b"/><path class="x" d="M117.2 17.2L126.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M133.2 26.8L142.8 17.2" stroke="#d08a24"/><path class="x" d="M133.2 17.2L142.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M149.2 26.8L158.8 17.2" stroke="#2f5d8a"/><path class="x" d="M149.2 17.2L158.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M165.2 26.8L174.8 17.2" stroke="#2e7d6b"/><path class="x" d="M165.2 17.2L174.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M181.2 26.8L190.8 17.2" stroke="#d08a24"/><path class="x" d="M181.2 17.2L190.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M197.2 26.8L206.8 17.2" stroke="#2f5d8a"/><path class="x" d="M197.2 17.2L206.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M213.2 26.8L222.8 17.2" stroke="#2f5d8a"/><path class="x" d="M213.2 17.2L222.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M229.2 26.8L238.8 17.2" stroke="#d08a24"/><path class="x" d="M229.2 17.2L238.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M245.2 26.8L254.8 17.2" stroke="#2f5d8a"/><path class="x" d="M245.2 17.2L254.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M261.2 26.8L270.8 17.2" stroke="#d08a24"/><path class="x" d="M261.2 17.2L270.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M277.2 26.8L286.8 17.2" stroke="#d08a24"/><path class="x" d="M277.2 17.2L286.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M293.2 26.8L302.8 17.2" stroke="#a8412f"/><path class="x" d="M293.2 17.2L302.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M309.2 26.8L318.8 17.2" stroke="#2e7d6b"/><path class="x" d="M309.2 17.2L318.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M325.2 26.8L334.8 17.2" stroke="#2e7d6b"/><path class="x" d="M325.2 17.2L334.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M341.2 26.8L350.8 17.2" stroke="#a8412f"/><path class="x" d="M341.2 17.2L350.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M357.2 26.8L366.8 17.2" stroke="#2e7d6b"/><path class="x" d="M357.2 17.2L366.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M373.2 26.8L382.8 17.2" stroke="#2f5d8a"/><path class="x" d="M373.2 17.2L382.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M389.2 26.8L398.8 17.2" stroke="#d08a24"/><path class="x" d="M389.2 17.2L398.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M405.2 26.8L414.8 17.2" stroke="#d08a24"/><path class="x" d="M405.2 17.2L414.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M421.2 26.8L430.8 17.2" stroke="#2e7d6b"/><path class="x" d="M421.2 17.2L430.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M437.2 26.8L446.8 17.2" stroke="#d08a24"/><path class="x" d="M437.2 17.2L446.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M453.2 26.8L462.8 17.2" stroke="#d08a24"/><path class="x" d="M453.2 17.2L462.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M469.2 26.8L478.8 17.2" stroke="#d08a24"/><path class="x" d="M469.2 17.2L478.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M485.2 26.8L494.8 17.2" stroke="#a8412f"/><path class="x" d="M485.2 17.2L494.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M501.2 26.8L510.8 17.2" stroke="#d08a24"/><path class="x" d="M501.2 17.2L510.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M517.2 26.8L526.8 17.2" stroke="#2f5d8a"/><path class="x" d="M517.2 17.2L526.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M533.2 26.8L542.8 17.2" stroke="#2e7d6b"/><path class="x" d="M533.2 17.2L542.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M549.2 26.8L558.8 17.2" stroke="#2e7d6b"/><path class="x" d="M549.2 17.2L558.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M565.2 26.8L574.8 17.2" stroke="#d08a24"/><path class="x" d="M565.2 17.2L574.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M581.2 26.8L590.8 17.2" stroke="#2f5d8a"/><path class="x" d="M581.2 17.2L590.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M597.2 26.8L606.8 17.2" stroke="#d08a24"/><path class="x" d="M597.2 17.2L606.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M613.2 26.8L622.8 17.2" stroke="#a8412f"/><path class="x" d="M613.2 17.2L622.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M629.2 26.8L638.8 17.2" stroke="#a8412f"/><path class="x" d="M629.2 17.2L638.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M645.2 26.8L654.8 17.2" stroke="#2e7d6b"/><path class="x" d="M645.2 17.2L654.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M661.2 26.8L670.8 17.2" stroke="#2e7d6b"/><path class="x" d="M661.2 17.2L670.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M677.2 26.8L686.8 17.2" stroke="#a8412f"/><path class="x" d="M677.2 17.2L686.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M693.2 26.8L702.8 17.2" stroke="#2f5d8a"/><path class="x" d="M693.2 17.2L702.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M709.2 26.8L718.8 17.2" stroke="#d08a24"/><path class="x" d="M709.2 17.2L718.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M725.2 26.8L734.8 17.2" stroke="#d08a24"/><path class="x" d="M725.2 17.2L734.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M741.2 26.8L750.8 17.2" stroke="#2e7d6b"/><path class="x" d="M741.2 17.2L750.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M757.2 26.8L766.8 17.2" stroke="#2e7d6b"/><path class="x" d="M757.2 17.2L766.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M773.2 26.8L782.8 17.2" stroke="#a8412f"/><path class="x" d="M773.2 17.2L782.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M789.2 26.8L798.8 17.2" stroke="#a8412f"/><path class="x" d="M789.2 17.2L798.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M805.2 26.8L814.8 17.2" stroke="#2e7d6b"/><path class="x" d="M805.2 17.2L814.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M821.2 26.8L830.8 17.2" stroke="#2f5d8a"/><path class="x" d="M821.2 17.2L830.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M837.2 26.8L846.8 17.2" stroke="#a8412f"/><path class="x" d="M837.2 17.2L846.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M853.2 26.8L862.8 17.2" stroke="#d08a24"/><path class="x" d="M853.2 17.2L862.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M869.2 26.8L878.8 17.2" stroke="#d08a24"/><path class="x" d="M869.2 17.2L878.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M885.2 26.8L894.8 17.2" stroke="#d08a24"/><path class="x" d="M885.2 17.2L894.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M901.2 26.8L910.8 17.2" stroke="#2f5d8a"/><path class="x" d="M901.2 17.2L910.8 26.8" stroke="#5480ad"/>
+<path class="x" d="M917.2 26.8L926.8 17.2" stroke="#d08a24"/><path class="x" d="M917.2 17.2L926.8 26.8" stroke="#eaae55"/>
+<path class="x" d="M933.2 26.8L942.8 17.2" stroke="#a8412f"/><path class="x" d="M933.2 17.2L942.8 26.8" stroke="#c9634f"/>
+<path class="x" d="M949.2 26.8L958.8 17.2" stroke="#2e7d6b"/><path class="x" d="M949.2 17.2L958.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M965.2 26.8L974.8 17.2" stroke="#2e7d6b"/><path class="x" d="M965.2 17.2L974.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M981.2 26.8L990.8 17.2" stroke="#2e7d6b"/><path class="x" d="M981.2 17.2L990.8 26.8" stroke="#4f9c89"/>
+<path class="x" d="M997.2 26.8L1006.8 17.2" stroke="#d08a24"/><path class="x" d="M997.2 17.2L1006.8 26.8" stroke="#eaae55"/>
+<text class="st-l" x="12" y="42">B</text>
+<path class="x" d="M37.2 42.8L46.8 33.2" stroke="#d08a24"/><path class="x" d="M37.2 33.2L46.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M53.2 42.8L62.8 33.2" stroke="#a8412f"/><path class="x" d="M53.2 33.2L62.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M69.2 42.8L78.8 33.2" stroke="#d08a24"/><path class="x" d="M69.2 33.2L78.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M85.2 42.8L94.8 33.2" stroke="#2f5d8a"/><path class="x" d="M85.2 33.2L94.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M101.2 42.8L110.8 33.2" stroke="#2f5d8a"/><path class="x" d="M101.2 33.2L110.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M117.2 42.8L126.8 33.2" stroke="#2e7d6b"/><path class="x" d="M117.2 33.2L126.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M133.2 42.8L142.8 33.2" stroke="#d08a24"/><path class="x" d="M133.2 33.2L142.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M149.2 42.8L158.8 33.2" stroke="#2f5d8a"/><path class="x" d="M149.2 33.2L158.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M165.2 42.8L174.8 33.2" stroke="#2e7d6b"/><path class="x" d="M165.2 33.2L174.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M181.2 42.8L190.8 33.2" stroke="#d08a24"/><path class="x" d="M181.2 33.2L190.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M197.2 42.8L206.8 33.2" stroke="#2f5d8a"/><path class="x" d="M197.2 33.2L206.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M213.2 42.8L222.8 33.2" stroke="#2f5d8a"/><path class="x" d="M213.2 33.2L222.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M229.2 42.8L238.8 33.2" stroke="#d08a24"/><path class="x" d="M229.2 33.2L238.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M245.2 42.8L254.8 33.2" stroke="#2f5d8a"/><path class="x" d="M245.2 33.2L254.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M261.2 42.8L270.8 33.2" stroke="#d08a24"/><path class="x" d="M261.2 33.2L270.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M277.2 42.8L286.8 33.2" stroke="#d08a24"/><path class="x" d="M277.2 33.2L286.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M293.2 42.8L302.8 33.2" stroke="#a8412f"/><path class="x" d="M293.2 33.2L302.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M309.2 42.8L318.8 33.2" stroke="#2e7d6b"/><path class="x" d="M309.2 33.2L318.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M325.2 42.8L334.8 33.2" stroke="#2e7d6b"/><path class="x" d="M325.2 33.2L334.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M341.2 42.8L350.8 33.2" stroke="#a8412f"/><path class="x" d="M341.2 33.2L350.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M357.2 42.8L366.8 33.2" stroke="#2e7d6b"/><path class="x" d="M357.2 33.2L366.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M373.2 42.8L382.8 33.2" stroke="#2f5d8a"/><path class="x" d="M373.2 33.2L382.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M389.2 42.8L398.8 33.2" stroke="#d08a24"/><path class="x" d="M389.2 33.2L398.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M405.2 42.8L414.8 33.2" stroke="#a8412f"/><path class="x" d="M405.2 33.2L414.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M421.2 42.8L430.8 33.2" stroke="#2e7d6b"/><path class="x" d="M421.2 33.2L430.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M437.2 42.8L446.8 33.2" stroke="#d08a24"/><path class="x" d="M437.2 33.2L446.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M453.2 42.8L462.8 33.2" stroke="#d08a24"/><path class="x" d="M453.2 33.2L462.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M469.2 42.8L478.8 33.2" stroke="#a8412f"/><path class="x" d="M469.2 33.2L478.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M485.2 42.8L494.8 33.2" stroke="#d08a24"/><path class="x" d="M485.2 33.2L494.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M501.2 42.8L510.8 33.2" stroke="#d08a24"/><path class="x" d="M501.2 33.2L510.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M517.2 42.8L526.8 33.2" stroke="#2f5d8a"/><path class="x" d="M517.2 33.2L526.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M533.2 42.8L542.8 33.2" stroke="#2e7d6b"/><path class="x" d="M533.2 33.2L542.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M549.2 42.8L558.8 33.2" stroke="#2e7d6b"/><path class="x" d="M549.2 33.2L558.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M565.2 42.8L574.8 33.2" stroke="#d08a24"/><path class="x" d="M565.2 33.2L574.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M581.2 42.8L590.8 33.2" stroke="#2f5d8a"/><path class="x" d="M581.2 33.2L590.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M597.2 42.8L606.8 33.2" stroke="#d08a24"/><path class="x" d="M597.2 33.2L606.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M613.2 42.8L622.8 33.2" stroke="#a8412f"/><path class="x" d="M613.2 33.2L622.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M629.2 42.8L638.8 33.2" stroke="#a8412f"/><path class="x" d="M629.2 33.2L638.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M645.2 42.8L654.8 33.2" stroke="#d08a24"/><path class="x" d="M645.2 33.2L654.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M661.2 42.8L670.8 33.2" stroke="#a8412f"/><path class="x" d="M661.2 33.2L670.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M677.2 42.8L686.8 33.2" stroke="#2f5d8a"/><path class="x" d="M677.2 33.2L686.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M693.2 42.8L702.8 33.2" stroke="#2f5d8a"/><path class="x" d="M693.2 33.2L702.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M709.2 42.8L718.8 33.2" stroke="#d08a24"/><path class="x" d="M709.2 33.2L718.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M725.2 42.8L734.8 33.2" stroke="#d08a24"/><path class="x" d="M725.2 33.2L734.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M741.2 42.8L750.8 33.2" stroke="#2e7d6b"/><path class="x" d="M741.2 33.2L750.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M757.2 42.8L766.8 33.2" stroke="#a8412f"/><path class="x" d="M757.2 33.2L766.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M773.2 42.8L782.8 33.2" stroke="#a8412f"/><path class="x" d="M773.2 33.2L782.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M789.2 42.8L798.8 33.2" stroke="#a8412f"/><path class="x" d="M789.2 33.2L798.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M805.2 42.8L814.8 33.2" stroke="#2e7d6b"/><path class="x" d="M805.2 33.2L814.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M821.2 42.8L830.8 33.2" stroke="#a8412f"/><path class="x" d="M821.2 33.2L830.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M837.2 42.8L846.8 33.2" stroke="#a8412f"/><path class="x" d="M837.2 33.2L846.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M853.2 42.8L862.8 33.2" stroke="#d08a24"/><path class="x" d="M853.2 33.2L862.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M869.2 42.8L878.8 33.2" stroke="#d08a24"/><path class="x" d="M869.2 33.2L878.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M885.2 42.8L894.8 33.2" stroke="#d08a24"/><path class="x" d="M885.2 33.2L894.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M901.2 42.8L910.8 33.2" stroke="#2f5d8a"/><path class="x" d="M901.2 33.2L910.8 42.8" stroke="#5480ad"/>
+<path class="x" d="M917.2 42.8L926.8 33.2" stroke="#d08a24"/><path class="x" d="M917.2 33.2L926.8 42.8" stroke="#eaae55"/>
+<path class="x" d="M933.2 42.8L942.8 33.2" stroke="#a8412f"/><path class="x" d="M933.2 33.2L942.8 42.8" stroke="#c9634f"/>
+<path class="x" d="M949.2 42.8L958.8 33.2" stroke="#2e7d6b"/><path class="x" d="M949.2 33.2L958.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M965.2 42.8L974.8 33.2" stroke="#2e7d6b"/><path class="x" d="M965.2 33.2L974.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M981.2 42.8L990.8 33.2" stroke="#2e7d6b"/><path class="x" d="M981.2 33.2L990.8 42.8" stroke="#4f9c89"/>
+<path class="x" d="M997.2 42.8L1006.8 33.2" stroke="#d08a24"/><path class="x" d="M997.2 33.2L1006.8 42.8" stroke="#eaae55"/>
+<text class="st-l" x="12" y="58">C</text>
+<path class="x" d="M37.2 58.8L46.8 49.2" stroke="#d08a24"/><path class="x" d="M37.2 49.2L46.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M53.2 58.8L62.8 49.2" stroke="#a8412f"/><path class="x" d="M53.2 49.2L62.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M69.2 58.8L78.8 49.2" stroke="#d08a24"/><path class="x" d="M69.2 49.2L78.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M85.2 58.8L94.8 49.2" stroke="#2f5d8a"/><path class="x" d="M85.2 49.2L94.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M101.2 58.8L110.8 49.2" stroke="#2f5d8a"/><path class="x" d="M101.2 49.2L110.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M117.2 58.8L126.8 49.2" stroke="#2e7d6b"/><path class="x" d="M117.2 49.2L126.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M133.2 58.8L142.8 49.2" stroke="#d08a24"/><path class="x" d="M133.2 49.2L142.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M149.2 58.8L158.8 49.2" stroke="#2f5d8a"/><path class="x" d="M149.2 49.2L158.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M165.2 58.8L174.8 49.2" stroke="#2e7d6b"/><path class="x" d="M165.2 49.2L174.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M181.2 58.8L190.8 49.2" stroke="#d08a24"/><path class="x" d="M181.2 49.2L190.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M197.2 58.8L206.8 49.2" stroke="#2f5d8a"/><path class="x" d="M197.2 49.2L206.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M213.2 58.8L222.8 49.2" stroke="#2f5d8a"/><path class="x" d="M213.2 49.2L222.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M229.2 58.8L238.8 49.2" stroke="#d08a24"/><path class="x" d="M229.2 49.2L238.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M245.2 58.8L254.8 49.2" stroke="#2f5d8a"/><path class="x" d="M245.2 49.2L254.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M261.2 58.8L270.8 49.2" stroke="#d08a24"/><path class="x" d="M261.2 49.2L270.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M277.2 58.8L286.8 49.2" stroke="#d08a24"/><path class="x" d="M277.2 49.2L286.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M293.2 58.8L302.8 49.2" stroke="#a8412f"/><path class="x" d="M293.2 49.2L302.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M309.2 58.8L318.8 49.2" stroke="#2e7d6b"/><path class="x" d="M309.2 49.2L318.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M325.2 58.8L334.8 49.2" stroke="#2e7d6b"/><path class="x" d="M325.2 49.2L334.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M341.2 58.8L350.8 49.2" stroke="#a8412f"/><path class="x" d="M341.2 49.2L350.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M357.2 58.8L366.8 49.2" stroke="#2e7d6b"/><path class="x" d="M357.2 49.2L366.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M373.2 58.8L382.8 49.2" stroke="#2f5d8a"/><path class="x" d="M373.2 49.2L382.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M389.2 58.8L398.8 49.2" stroke="#d08a24"/><path class="x" d="M389.2 49.2L398.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M405.2 58.8L414.8 49.2" stroke="#a8412f"/><path class="x" d="M405.2 49.2L414.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M421.2 58.8L430.8 49.2" stroke="#2e7d6b"/><path class="x" d="M421.2 49.2L430.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M437.2 58.8L446.8 49.2" stroke="#d08a24"/><path class="x" d="M437.2 49.2L446.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M453.2 58.8L462.8 49.2" stroke="#d08a24"/><path class="x" d="M453.2 49.2L462.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M469.2 58.8L478.8 49.2" stroke="#d08a24"/><path class="x" d="M469.2 49.2L478.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M485.2 58.8L494.8 49.2" stroke="#d08a24"/><path class="x" d="M485.2 49.2L494.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M501.2 58.8L510.8 49.2" stroke="#d08a24"/><path class="x" d="M501.2 49.2L510.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M517.2 58.8L526.8 49.2" stroke="#2f5d8a"/><path class="x" d="M517.2 49.2L526.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M533.2 58.8L542.8 49.2" stroke="#2e7d6b"/><path class="x" d="M533.2 49.2L542.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M549.2 58.8L558.8 49.2" stroke="#2e7d6b"/><path class="x" d="M549.2 49.2L558.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M565.2 58.8L574.8 49.2" stroke="#d08a24"/><path class="x" d="M565.2 49.2L574.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M581.2 58.8L590.8 49.2" stroke="#2f5d8a"/><path class="x" d="M581.2 49.2L590.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M597.2 58.8L606.8 49.2" stroke="#d08a24"/><path class="x" d="M597.2 49.2L606.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M613.2 58.8L622.8 49.2" stroke="#a8412f"/><path class="x" d="M613.2 49.2L622.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M629.2 58.8L638.8 49.2" stroke="#a8412f"/><path class="x" d="M629.2 49.2L638.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M645.2 58.8L654.8 49.2" stroke="#2e7d6b"/><path class="x" d="M645.2 49.2L654.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M661.2 58.8L670.8 49.2" stroke="#a8412f"/><path class="x" d="M661.2 49.2L670.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M677.2 58.8L686.8 49.2" stroke="#2f5d8a"/><path class="x" d="M677.2 49.2L686.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M693.2 58.8L702.8 49.2" stroke="#2f5d8a"/><path class="x" d="M693.2 49.2L702.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M709.2 58.8L718.8 49.2" stroke="#d08a24"/><path class="x" d="M709.2 49.2L718.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M725.2 58.8L734.8 49.2" stroke="#d08a24"/><path class="x" d="M725.2 49.2L734.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M741.2 58.8L750.8 49.2" stroke="#2e7d6b"/><path class="x" d="M741.2 49.2L750.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M757.2 58.8L766.8 49.2" stroke="#a8412f"/><path class="x" d="M757.2 49.2L766.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M773.2 58.8L782.8 49.2" stroke="#a8412f"/><path class="x" d="M773.2 49.2L782.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M789.2 58.8L798.8 49.2" stroke="#a8412f"/><path class="x" d="M789.2 49.2L798.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M805.2 58.8L814.8 49.2" stroke="#2e7d6b"/><path class="x" d="M805.2 49.2L814.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M821.2 58.8L830.8 49.2" stroke="#2f5d8a"/><path class="x" d="M821.2 49.2L830.8 58.8" stroke="#5480ad"/>
+<path class="x" d="M837.2 58.8L846.8 49.2" stroke="#a8412f"/><path class="x" d="M837.2 49.2L846.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M853.2 58.8L862.8 49.2" stroke="#d08a24"/><path class="x" d="M853.2 49.2L862.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M869.2 58.8L878.8 49.2" stroke="#d08a24"/><path class="x" d="M869.2 49.2L878.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M885.2 58.8L894.8 49.2" stroke="#d08a24"/><path class="x" d="M885.2 49.2L894.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M901.2 58.8L910.8 49.2" stroke="#a8412f"/><path class="x" d="M901.2 49.2L910.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M917.2 58.8L926.8 49.2" stroke="#d08a24"/><path class="x" d="M917.2 49.2L926.8 58.8" stroke="#eaae55"/>
+<path class="x" d="M933.2 58.8L942.8 49.2" stroke="#a8412f"/><path class="x" d="M933.2 49.2L942.8 58.8" stroke="#c9634f"/>
+<path class="x" d="M949.2 58.8L958.8 49.2" stroke="#2e7d6b"/><path class="x" d="M949.2 49.2L958.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M965.2 58.8L974.8 49.2" stroke="#2e7d6b"/><path class="x" d="M965.2 49.2L974.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M981.2 58.8L990.8 49.2" stroke="#2e7d6b"/><path class="x" d="M981.2 49.2L990.8 58.8" stroke="#4f9c89"/>
+<path class="x" d="M997.2 58.8L1006.8 49.2" stroke="#d08a24"/><path class="x" d="M997.2 49.2L1006.8 58.8" stroke="#eaae55"/>
+<text class="st-l" x="12" y="74">D</text>
+<path class="x" d="M37.2 74.8L46.8 65.2" stroke="#d08a24"/><path class="x" d="M37.2 65.2L46.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M53.2 74.8L62.8 65.2" stroke="#a8412f"/><path class="x" d="M53.2 65.2L62.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M69.2 74.8L78.8 65.2" stroke="#d08a24"/><path class="x" d="M69.2 65.2L78.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M85.2 74.8L94.8 65.2" stroke="#2f5d8a"/><path class="x" d="M85.2 65.2L94.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M101.2 74.8L110.8 65.2" stroke="#2f5d8a"/><path class="x" d="M101.2 65.2L110.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M117.2 74.8L126.8 65.2" stroke="#2e7d6b"/><path class="x" d="M117.2 65.2L126.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M133.2 74.8L142.8 65.2" stroke="#d08a24"/><path class="x" d="M133.2 65.2L142.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M149.2 74.8L158.8 65.2" stroke="#2f5d8a"/><path class="x" d="M149.2 65.2L158.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M165.2 74.8L174.8 65.2" stroke="#2e7d6b"/><path class="x" d="M165.2 65.2L174.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M181.2 74.8L190.8 65.2" stroke="#d08a24"/><path class="x" d="M181.2 65.2L190.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M197.2 74.8L206.8 65.2" stroke="#2f5d8a"/><path class="x" d="M197.2 65.2L206.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M213.2 74.8L222.8 65.2" stroke="#2f5d8a"/><path class="x" d="M213.2 65.2L222.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M229.2 74.8L238.8 65.2" stroke="#d08a24"/><path class="x" d="M229.2 65.2L238.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M245.2 74.8L254.8 65.2" stroke="#2f5d8a"/><path class="x" d="M245.2 65.2L254.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M261.2 74.8L270.8 65.2" stroke="#d08a24"/><path class="x" d="M261.2 65.2L270.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M277.2 74.8L286.8 65.2" stroke="#d08a24"/><path class="x" d="M277.2 65.2L286.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M293.2 74.8L302.8 65.2" stroke="#a8412f"/><path class="x" d="M293.2 65.2L302.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M309.2 74.8L318.8 65.2" stroke="#2e7d6b"/><path class="x" d="M309.2 65.2L318.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M325.2 74.8L334.8 65.2" stroke="#2e7d6b"/><path class="x" d="M325.2 65.2L334.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M341.2 74.8L350.8 65.2" stroke="#a8412f"/><path class="x" d="M341.2 65.2L350.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M357.2 74.8L366.8 65.2" stroke="#2e7d6b"/><path class="x" d="M357.2 65.2L366.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M373.2 74.8L382.8 65.2" stroke="#2f5d8a"/><path class="x" d="M373.2 65.2L382.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M389.2 74.8L398.8 65.2" stroke="#d08a24"/><path class="x" d="M389.2 65.2L398.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M405.2 74.8L414.8 65.2" stroke="#d08a24"/><path class="x" d="M405.2 65.2L414.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M421.2 74.8L430.8 65.2" stroke="#2e7d6b"/><path class="x" d="M421.2 65.2L430.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M437.2 74.8L446.8 65.2" stroke="#d08a24"/><path class="x" d="M437.2 65.2L446.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M453.2 74.8L462.8 65.2" stroke="#d08a24"/><path class="x" d="M453.2 65.2L462.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M469.2 74.8L478.8 65.2" stroke="#2e7d6b"/><path class="x" d="M469.2 65.2L478.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M485.2 74.8L494.8 65.2" stroke="#a8412f"/><path class="x" d="M485.2 65.2L494.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M501.2 74.8L510.8 65.2" stroke="#2f5d8a"/><path class="x" d="M501.2 65.2L510.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M517.2 74.8L526.8 65.2" stroke="#2f5d8a"/><path class="x" d="M517.2 65.2L526.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M533.2 74.8L542.8 65.2" stroke="#d08a24"/><path class="x" d="M533.2 65.2L542.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M549.2 74.8L558.8 65.2" stroke="#2e7d6b"/><path class="x" d="M549.2 65.2L558.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M565.2 74.8L574.8 65.2" stroke="#d08a24"/><path class="x" d="M565.2 65.2L574.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M581.2 74.8L590.8 65.2" stroke="#2f5d8a"/><path class="x" d="M581.2 65.2L590.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M597.2 74.8L606.8 65.2" stroke="#d08a24"/><path class="x" d="M597.2 65.2L606.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M613.2 74.8L622.8 65.2" stroke="#a8412f"/><path class="x" d="M613.2 65.2L622.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M629.2 74.8L638.8 65.2" stroke="#a8412f"/><path class="x" d="M629.2 65.2L638.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M645.2 74.8L654.8 65.2" stroke="#2e7d6b"/><path class="x" d="M645.2 65.2L654.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M661.2 74.8L670.8 65.2" stroke="#a8412f"/><path class="x" d="M661.2 65.2L670.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M677.2 74.8L686.8 65.2" stroke="#2f5d8a"/><path class="x" d="M677.2 65.2L686.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M693.2 74.8L702.8 65.2" stroke="#2f5d8a"/><path class="x" d="M693.2 65.2L702.8 74.8" stroke="#5480ad"/>
+<path class="x" d="M709.2 74.8L718.8 65.2" stroke="#d08a24"/><path class="x" d="M709.2 65.2L718.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M725.2 74.8L734.8 65.2" stroke="#d08a24"/><path class="x" d="M725.2 65.2L734.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M741.2 74.8L750.8 65.2" stroke="#2e7d6b"/><path class="x" d="M741.2 65.2L750.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M757.2 74.8L766.8 65.2" stroke="#a8412f"/><path class="x" d="M757.2 65.2L766.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M773.2 74.8L782.8 65.2" stroke="#a8412f"/><path class="x" d="M773.2 65.2L782.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M789.2 74.8L798.8 65.2" stroke="#a8412f"/><path class="x" d="M789.2 65.2L798.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M805.2 74.8L814.8 65.2" stroke="#2e7d6b"/><path class="x" d="M805.2 65.2L814.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M821.2 74.8L830.8 65.2" stroke="#a8412f"/><path class="x" d="M821.2 65.2L830.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M837.2 74.8L846.8 65.2" stroke="#a8412f"/><path class="x" d="M837.2 65.2L846.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M853.2 74.8L862.8 65.2" stroke="#d08a24"/><path class="x" d="M853.2 65.2L862.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M869.2 74.8L878.8 65.2" stroke="#d08a24"/><path class="x" d="M869.2 65.2L878.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M885.2 74.8L894.8 65.2" stroke="#d08a24"/><path class="x" d="M885.2 65.2L894.8 74.8" stroke="#eaae55"/>
+<path class="x" d="M901.2 74.8L910.8 65.2" stroke="#a8412f"/><path class="x" d="M901.2 65.2L910.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M917.2 74.8L926.8 65.2" stroke="#a8412f"/><path class="x" d="M917.2 65.2L926.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M933.2 74.8L942.8 65.2" stroke="#a8412f"/><path class="x" d="M933.2 65.2L942.8 74.8" stroke="#c9634f"/>
+<path class="x" d="M949.2 74.8L958.8 65.2" stroke="#2e7d6b"/><path class="x" d="M949.2 65.2L958.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M965.2 74.8L974.8 65.2" stroke="#2e7d6b"/><path class="x" d="M965.2 65.2L974.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M981.2 74.8L990.8 65.2" stroke="#2e7d6b"/><path class="x" d="M981.2 65.2L990.8 74.8" stroke="#4f9c89"/>
+<path class="x" d="M997.2 74.8L1006.8 65.2" stroke="#d08a24"/><path class="x" d="M997.2 65.2L1006.8 74.8" stroke="#eaae55"/>
+<path class="bs" d="M405 86H415"/>
+<path class="bs" d="M469 86H479"/>
+<path class="bs" d="M485 86H495"/>
+<path class="bs" d="M501 86H511"/>
+<path class="bs" d="M533 86H543"/>
+<path class="bs" d="M645 86H655"/>
+<path class="bs" d="M661 86H671"/>
+<path class="bs" d="M677 86H687"/>
+<path class="bs" d="M757 86H767"/>
+<path class="bs" d="M821 86H831"/>
+<path class="bs" d="M901 86H911"/>
+<path class="bs" d="M917 86H927"/>
+</svg>
+      </div>
+      <figcaption>
+        <span class="fig">Fig. 2</span>
+        <span>Four aligned sequences, stitched one cross per base: <b class="k ka">A</b> <b class="k kc">C</b> <b class="k kg">G</b> <b class="k kt">T</b>. The opening stretch matches in all four, which is where a primer grips. Where the colours break ranks, marked underneath, is the barcode. Illustrative.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="method" class="section wrap" aria-labelledby="method-title">
+  <header class="sec-head">
+    <p class="sec-num">03</p>
+    <h2 id="method-title">From a sequence to an answer</h2>
+  </header>
+  <ol class="steps">
+    <li><span class="step-n">i.</span><h3>Load a sequence</h3><p>Paste or upload your own DNA sequence, or pick one from the built-in reference library.</p></li>
+    <li><span class="step-n">ii.</span><h3>See its shape</h3><p>Variable and conserved regions are marked along the gene. Fold the RNA and see the structure it makes.</p></li>
+    <li><span class="step-n">iii.</span><h3>Test a primer</h3><p>Melting temperature, hairpins and dimers, a virtual PCR, and which species a primer can reach.</p></li>
+    <li><span class="step-n">iv.</span><h3>Compare and relate</h3><p>Align several sequences and build a tree to see who is related to whom.</p></li>
+  </ol>
+</section>
+
+<section class="section wrap" aria-labelledby="prin-title">
+  <header class="sec-head">
+    <p class="sec-num">04</p>
+    <h2 id="prin-title">Built to be opened, not installed</h2>
+  </header>
+  <div class="principles">
+    <div><h3>Nothing to install</h3><p>Open a link in a modern browser and start. No accounts, no licences, no setup.</p></div>
+    <div><h3>Private by design</h3><p>The analysis runs on your own computer. Sequences you load stay in the browser and are never uploaded.</p></div>
+    <div><h3>Real science</h3><p>Real reference sequences and published primers, with the same kinds of tools researchers use.</p></div>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-grid">
-    <img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="153" height="40">
-    <ul class="footer-links">
-      <li><a href="https://16s.pocketlab.fyi/">16S Workbench</a></li>
-      <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
-    </ul>
-    <p class="small">Molecular biology labs that run in your browser. © 2026 pocketlab.fyi</p>
+  <div class="wrap">
+    <p class="footer-big">Curious about a gene?<br><a href="#labs">Open a lab.</a></p>
+    <div class="footer-row">
+      <img src="/img/pocketlab-logo.svg" alt="pocketlab" width="122" height="32">
+      <ul class="footer-links">
+        <li><a href="https://16s.pocketlab.fyi/">16S</a></li>
+        <li><a href="https://18s.pocketlab.fyi/">18S</a></li>
+        <li><a href="https://its.pocketlab.fyi/">ITS</a></li>
+      </ul>
+      <p class="small">© 2026 pocketlab.fyi</p>
+    </div>
   </div>
 </footer>
+
+<script src="/gel.js" defer></script>
 </body>
 </html>
