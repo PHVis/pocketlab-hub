@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pocketlab · Molecular biology labs in your browser</title>
-<meta name="description" content="Pocketlab turns real gene sequences into things you can see and try. Browser-based molecular biology labs for 16S, 18S and ITS, with COI and rbcL/matK to follow.">
-<meta name="theme-color" content="#f3efe6">
+<meta name="description" content="Browser workbenches for barcode genes: 16S, 18S and ITS. Map variable regions, check primers, fold the RNA, align sequences and build trees. Sequences stay on your device.">
+<meta name="theme-color" content="#1d2a36">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/pocketlab-favicon.svg" type="image/svg+xml">
@@ -28,14 +28,14 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <div class="wrap masthead-row">
-    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo.svg" alt="pocketlab" width="153" height="40"></a>
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="138" height="36"></a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="#labs">Labs</a></li>
         <li><a href="#barcodes">Barcodes</a></li>
-        <li><a href="#method">Method</a></li>
+        <li><a href="#tools">Tools</a></li>
       </ul>
     </nav>
   </div>
@@ -44,155 +44,133 @@
 <main id="main">
 
 <section class="hero wrap" aria-labelledby="hero-title">
-  <p class="meta"><span>Molecular biology, in the browser</span><span>Three labs open</span></p>
-  <h1 id="hero-title">Sequence analysis, made <em>concrete.</em></h1>
-  <div class="hero-grid">
-    <div class="hero-text">
-      <p class="lede">Pocketlab is a set of workbenches for barcode genes. Map the variable regions, check a primer against a reference library, fold the RNA, align sequences and build a tree.</p>
-      <p class="lede-sub">For planning an amplicon study, checking a primer before you order it, or simply seeing how a gene is built. Everything runs in your browser: nothing to install, no account, and your sequences stay on your device.</p>
-      <a class="cta" href="#labs">Choose a lab <span aria-hidden="true">↓</span></a>
-      <dl class="facts">
-        <div><dt>Open</dt><dd>16S · 18S · ITS</dd></div>
-        <div><dt>Forthcoming</dt><dd>COI · rbcL &amp; matK</dd></div>
-        <div><dt>Runs on</dt><dd>Any modern browser</dd></div>
-        <div><dt>Uploads</dt><dd>None. Sequences stay on your device.</dd></div>
-      </dl>
-    </div>
-    <figure class="gel" id="gel">
-      <svg class="gel-svg" viewBox="0 0 640 480" role="img" aria-labelledby="gel-t gel-d">
-<title id="gel-t">An agarose gel with one lane per lab</title>
-<desc id="gel-d">A DNA ladder runs beside the 18S (about 1,800 base pairs), 16S (about 1,500) and ITS (about 600) bands. COI and rbcL lanes show only the outline of where their bands will run.</desc>
-<rect width="640" height="480" fill="#17222c"/>
-<rect x="76" y="30" width="68" height="12" fill="#0b1117"/>
-<rect x="168" y="30" width="68" height="12" fill="#0b1117"/>
-<rect x="260" y="30" width="68" height="12" fill="#0b1117"/>
-<rect x="352" y="30" width="68" height="12" fill="#0b1117"/>
-<rect x="444" y="30" width="68" height="12" fill="#0b1117"/>
-<rect x="536" y="30" width="68" height="12" fill="#0b1117"/>
-<text class="bp" x="64" y="84.0" text-anchor="end">3,000</text>
-<rect class="band lad" style="--d:-40.0px" x="80" y="77.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="140.3" text-anchor="end">2,000</text>
-<rect class="band lad" style="--d:-96.30000000000001px" x="80" y="133.3" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="180.3" text-anchor="end">1,500</text>
-<rect class="band lad" style="--d:-136.3px" x="80" y="173.3" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="236.7" text-anchor="end">1,000</text>
-<rect class="band lad" style="--d:-192.7px" x="80" y="229.7" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="286.2" text-anchor="end">700</text>
-<rect class="band lad" style="--d:-242.2px" x="80" y="279.2" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="333.0" text-anchor="end">500</text>
-<rect class="band lad" style="--d:-289.0px" x="80" y="326.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" x="64" y="404.0" text-anchor="end">300</text>
-<rect class="band lad" style="--d:-360.0px" x="80" y="397.0" width="60" height="6" fill="#f4c879" fill-opacity=".85"/>
-<rect class="band " style="--d:-136.3px;--delay:0.15s" x="170" y="169.3" width="64" height="14" rx="2" fill="#c7b3d3"/>
-<rect class="band " style="--d:-111.0px;--delay:0.3s" x="262" y="144.0" width="64" height="14" rx="2" fill="#e0bfa6"/>
-<rect class="band " style="--d:-263.7px;--delay:0.45s" x="354" y="296.7" width="64" height="14" rx="2" fill="#ead08a"/>
-<rect class="ghost" x="446" y="283.8" width="64" height="14" rx="2"/>
-<rect class="ghost" x="538" y="308.8" width="64" height="14" rx="2"/>
-<text class="lane" x="110" y="456" text-anchor="middle" fill="#f4c879">Ladder</text>
-<text class="lane" x="202" y="456" text-anchor="middle" fill="#c7b3d3">16S</text>
-<text class="lane" x="294" y="456" text-anchor="middle" fill="#e0bfa6">18S</text>
-<text class="lane" x="386" y="456" text-anchor="middle" fill="#ead08a">ITS</text>
-<text class="lane" x="478" y="456" text-anchor="middle" fill="#6f8397">COI</text>
-<text class="lane" x="570" y="456" text-anchor="middle" fill="#6f8397">rbcL</text>
-<text class="bp" x="64" y="20" text-anchor="end">bp</text>
+  <p class="eyebrow">Molecular biology in the browser</p>
+  <h1 id="hero-title">Sequence analysis, made concrete.</h1>
+  <p class="sub">Explore a gene. Test a primer. Build a tree.</p>
+  <p class="intro">Pocketlab is a set of workbenches for barcode genes. Everything runs in your browser, with nothing to install, and your sequences stay on your device.</p>
+  <a class="btn" href="#labs">Choose a lab</a>
+
+  <figure class="gel" id="gel">
+    <svg class="gel-svg gel-wide" viewBox="0 0 1200 430" role="img" aria-labelledby="gw-t">
+<title id="gw-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600. COI and rbcL are dashed outlines where their bands will land.</title>
+<rect width="1200" height="430" fill="#17222c"/>
+<rect x="146.0" y="30" width="120" height="12" fill="#0b1117"/>
+<rect x="326.0" y="30" width="120" height="12" fill="#0b1117"/>
+<rect x="506.0" y="30" width="120" height="12" fill="#0b1117"/>
+<rect x="686.0" y="30" width="120" height="12" fill="#0b1117"/>
+<rect x="866.0" y="30" width="120" height="12" fill="#0b1117"/>
+<rect x="1046.0" y="30" width="120" height="12" fill="#0b1117"/>
+<text class="bp" style="font-size:15px" x="134.0" y="77.25" text-anchor="end">3,000</text>
+<rect class="band lad" style="--d:-32.0px" x="150.0" y="69.0" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="124.45" text-anchor="end">2,000</text>
+<rect class="band lad" style="--d:-79.2px" x="150.0" y="116.2" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="157.95" text-anchor="end">1,500</text>
+<rect class="band lad" style="--d:-112.69999999999999px" x="150.0" y="149.7" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="205.15" text-anchor="end">1,000</text>
+<rect class="band lad" style="--d:-159.9px" x="150.0" y="196.9" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="246.65" text-anchor="end">700</text>
+<rect class="band lad" style="--d:-201.4px" x="150.0" y="238.4" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="285.75" text-anchor="end">500</text>
+<rect class="band lad" style="--d:-240.5px" x="150.0" y="277.5" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="134.0" y="345.25" text-anchor="end">300</text>
+<rect class="band lad" style="--d:-300.0px" x="150.0" y="337.0" width="112" height="6" fill="#f4c879" fill-opacity=".85"/>
+<rect class="band" style="--d:-112.69999999999999px;--delay:0.15s" x="330.0" y="145.7" width="112" height="14" rx="2" fill="#c7b3d3"/>
+<rect class="band" style="--d:-91.5px;--delay:0.3s" x="510.0" y="124.5" width="112" height="14" rx="2" fill="#e0bfa6"/>
+<rect class="band" style="--d:-219.3px;--delay:0.45s" x="690.0" y="252.3" width="112" height="14" rx="2" fill="#ead08a"/>
+<rect class="ghost" x="870.0" y="241.6" width="112" height="14" rx="2"/>
+<rect class="ghost" x="1050.0" y="262.5" width="112" height="14" rx="2"/>
+<text class="lane" style="font-size:17px" x="206" y="400" text-anchor="middle" fill="#f4c879">Ladder</text>
+<text class="lane" style="font-size:17px" x="386" y="400" text-anchor="middle" fill="#c7b3d3">16S</text>
+<text class="lane" style="font-size:17px" x="566" y="400" text-anchor="middle" fill="#e0bfa6">18S</text>
+<text class="lane" style="font-size:17px" x="746" y="400" text-anchor="middle" fill="#ead08a">ITS</text>
+<text class="lane" style="font-size:17px" x="926" y="400" text-anchor="middle" fill="#6f8397">COI</text>
+<text class="lane" style="font-size:17px" x="1106" y="400" text-anchor="middle" fill="#6f8397">rbcL</text>
+<text class="bp" style="font-size:15px" x="134.0" y="38" text-anchor="end">bp</text>
 </svg>
-      <figcaption>
-        <span class="fig">Fig. 1</span>
-        <span>One lane per lab. Longer genes run shorter distances; COI and rbcL are marked where their bands will land.</span>
-        <button class="gel-toggle" type="button" id="gel-toggle" aria-pressed="false">Pause</button>
-      </figcaption>
-    </figure>
-  </div>
+<svg class="gel-svg gel-narrow" viewBox="0 0 400 470" role="img" aria-labelledby="gn-t">
+<title id="gn-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600. COI and rbcL are dashed outlines where their bands will land.</title>
+<rect width="400" height="470" fill="#17222c"/>
+<rect x="52.0" y="30" width="48" height="12" fill="#0b1117"/>
+<rect x="110.0" y="30" width="48" height="12" fill="#0b1117"/>
+<rect x="168.0" y="30" width="48" height="12" fill="#0b1117"/>
+<rect x="226.0" y="30" width="48" height="12" fill="#0b1117"/>
+<rect x="284.0" y="30" width="48" height="12" fill="#0b1117"/>
+<rect x="342.0" y="30" width="48" height="12" fill="#0b1117"/>
+<text class="bp" style="font-size:12px" x="40.0" y="76.2" text-anchor="end">3,000</text>
+<rect class="band lad" style="--d:-32.0px" x="56.0" y="69.0" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="130.4" text-anchor="end">2,000</text>
+<rect class="band lad" style="--d:-86.2px" x="56.0" y="123.2" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="168.89999999999998" text-anchor="end">1,500</text>
+<rect class="band lad" style="--d:-124.69999999999999px" x="56.0" y="161.7" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="223.2" text-anchor="end">1,000</text>
+<rect class="band lad" style="--d:-179.0px" x="56.0" y="216.0" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="270.9" text-anchor="end">700</text>
+<rect class="band lad" style="--d:-226.7px" x="56.0" y="263.7" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="315.9" text-anchor="end">500</text>
+<rect class="band lad" style="--d:-271.7px" x="56.0" y="308.7" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:12px" x="40.0" y="384.2" text-anchor="end">300</text>
+<rect class="band lad" style="--d:-340.0px" x="56.0" y="377.0" width="40" height="6" fill="#f4c879" fill-opacity=".85"/>
+<rect class="band" style="--d:-124.69999999999999px;--delay:0.15s" x="114.0" y="157.7" width="40" height="14" rx="2" fill="#c7b3d3"/>
+<rect class="band" style="--d:-100.30000000000001px;--delay:0.3s" x="172.0" y="133.3" width="40" height="14" rx="2" fill="#e0bfa6"/>
+<rect class="band" style="--d:-247.3px;--delay:0.45s" x="230.0" y="280.3" width="40" height="14" rx="2" fill="#ead08a"/>
+<rect class="ghost" x="288.0" y="267.9" width="40" height="14" rx="2"/>
+<rect class="ghost" x="346.0" y="291.9" width="40" height="14" rx="2"/>
+<text class="lane" style="font-size:14px" x="76" y="446" text-anchor="middle" fill="#f4c879">Ladder</text>
+<text class="lane" style="font-size:14px" x="134" y="446" text-anchor="middle" fill="#c7b3d3">16S</text>
+<text class="lane" style="font-size:14px" x="192" y="446" text-anchor="middle" fill="#e0bfa6">18S</text>
+<text class="lane" style="font-size:14px" x="250" y="446" text-anchor="middle" fill="#ead08a">ITS</text>
+<text class="lane" style="font-size:14px" x="308" y="446" text-anchor="middle" fill="#6f8397">COI</text>
+<text class="lane" style="font-size:14px" x="366" y="446" text-anchor="middle" fill="#6f8397">rbcL</text>
+<text class="bp" style="font-size:12px" x="40.0" y="38" text-anchor="end">bp</text>
+</svg>
+    <figcaption>
+      <span>Each lab is a lane. Bands sit where each gene runs by size; COI and rbcL are outlined where theirs will land.</span>
+      <button class="gel-toggle" type="button" id="gel-toggle" aria-pressed="false">Pause</button>
+    </figcaption>
+  </figure>
 </section>
 
 <section id="labs" class="section wrap" aria-labelledby="labs-title">
-  <header class="sec-head">
-    <p class="sec-num">01</p>
-    <h2 id="labs-title">The labs</h2>
-    <p class="sec-intro">Each lab is built around one gene that scientists use as a name tag for living things.</p>
-  </header>
+  <p class="eyebrow">The labs</p>
+  <h2 id="labs-title">One gene per lab.</h2>
+  <p class="lead">Pick the gene that fits the organisms you study.</p>
 
-  <ol class="index">
-    <li class="row row-16s">
-      <a href="https://16s.pocketlab.fyi/">
-        <img class="row-mark" src="/img/16s-mark.svg" alt="" width="56" height="56">
-        <span class="row-name">16S <span class="row-full">Workbench</span></span>
-        <span class="row-who">Bacteria and archaea</span>
-        <span class="row-desc">The classic name tag of bacteria. Explore its nine variable regions, align sequences, test primers and build a tree.</span>
-        <span class="row-size">≈ 1,500 bp</span>
-        <span class="row-go">Open <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    <li class="row row-18s">
-      <a href="https://18s.pocketlab.fyi/">
-        <img class="row-mark" src="/img/18s-mark.svg" alt="" width="56" height="56">
-        <span class="row-name">18S <span class="row-full">Workbench</span></span>
-        <span class="row-who">Fungi, protists, plants and animals</span>
-        <span class="row-desc">The same job for organisms whose cells have a nucleus, with eukaryote references and primers.</span>
-        <span class="row-size">≈ 1,800 bp</span>
-        <span class="row-go">Open <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    <li class="row row-its">
-      <a href="https://its.pocketlab.fyi/">
-        <img class="row-mark" src="/img/its-mark.svg" alt="" width="56" height="56">
-        <span class="row-name">ITS <span class="row-full">Workbench</span></span>
-        <span class="row-who">Fungi</span>
-        <span class="row-desc">The official DNA barcode for mushrooms, moulds and yeasts: a fast-changing spacer between the ribosomal genes.</span>
-        <span class="row-size">≈ 450–750 bp</span>
-        <span class="row-go">Open <span aria-hidden="true">→</span></span>
-      </a>
-    </li>
-    <li class="row row-soon">
-      <div>
-        <span class="row-mark row-mark-empty" aria-hidden="true"></span>
-        <span class="row-name">COI</span>
-        <span class="row-who">Animals</span>
-        <span class="row-desc">The barcode gene that tells animal species apart, from beetles to fish.</span>
-        <span class="row-size">658 bp</span>
-        <span class="row-go">Forthcoming</span>
-      </div>
-    </li>
-    <li class="row row-soon">
-      <div>
-        <span class="row-mark row-mark-empty" aria-hidden="true"></span>
-        <span class="row-name">rbcL <span class="amp">&amp;</span> matK</span>
-        <span class="row-who">Plants</span>
-        <span class="row-desc">Two chloroplast genes that, read together, identify land plants.</span>
-        <span class="row-size">≈ 550–800 bp</span>
-        <span class="row-go">Forthcoming</span>
-      </div>
-    </li>
-  </ol>
+  <div class="cards">
+    <a class="card c-16s" href="https://16s.pocketlab.fyi/">
+      <span class="card-head"><img src="/img/16s-mark.svg" alt="" width="44" height="44"><span class="card-name">16S <span>Workbench</span></span></span>
+      <span class="card-who">Bacteria and archaea</span>
+      <span class="card-text">The classic name tag of bacteria, with nine variable regions to read and target.</span>
+      <span class="card-go">Open 16S Workbench <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="card c-18s" href="https://18s.pocketlab.fyi/">
+      <span class="card-head"><img src="/img/18s-mark.svg" alt="" width="44" height="44"><span class="card-name">18S <span>Workbench</span></span></span>
+      <span class="card-who">Fungi, protists, plants and animals</span>
+      <span class="card-text">The same role for organisms whose cells have a nucleus, with eukaryote references and primers.</span>
+      <span class="card-go">Open 18S Workbench <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="card c-its" href="https://its.pocketlab.fyi/">
+      <span class="card-head"><img src="/img/its-mark.svg" alt="" width="44" height="44"><span class="card-name">ITS <span>Workbench</span></span></span>
+      <span class="card-who">Fungi</span>
+      <span class="card-text">The official DNA barcode for fungi: two fast-changing spacers between the ribosomal genes.</span>
+      <span class="card-go">Open ITS Workbench <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+  <p class="next">Coming next: <strong>COI</strong> for animals, and <strong>rbcL</strong> with <strong>matK</strong> for plants.</p>
 </section>
 
 <section id="barcodes" class="section wrap" aria-labelledby="bc-title">
-  <header class="sec-head">
-    <p class="sec-num">02</p>
-    <h2 id="bc-title">What is a barcode gene?</h2>
-    <p class="sec-intro">Why a handful of genes can tell living things apart.</p>
-  </header>
-  <div class="essay">
-    <div class="essay-text">
-      <p class="first">All living things carry genes that their relatives share. Some stretches of a gene hardly change over millions of years. Others change quickly.</p>
-      <p>Scientists read the fast-changing stretches like a barcode at the checkout, to tell one living thing from another. The slow-changing stretches are just as useful: they are where primers can grip, the same way in every species.</p>
-      <p>Pocketlab lets you look at those barcodes yourself.</p>
+  <div class="split">
+    <div>
+      <p class="eyebrow">Why these genes</p>
+      <h2 id="bc-title">Some stretches never change. Others always do.</h2>
     </div>
-    <figure class="genes">
-      <figcaption class="genes-cap"><span class="fig">Table 1</span><span>The barcode genes, and where each one varies</span></figcaption>
-      <table>
-        <thead><tr><th scope="col">Gene</th><th scope="col">Used for</th><th scope="col">Length</th><th scope="col">Where it varies</th></tr></thead>
-        <tbody>
-          <tr class="t-16s"><th scope="row">16S</th><td>Bacteria and archaea</td><td>≈ 1,500 bp</td><td>Nine variable regions, V1 to V9</td></tr>
-          <tr class="t-18s"><th scope="row">18S</th><td>Fungi, protists, plants, animals</td><td>≈ 1,800 bp</td><td>Nine variable regions, V1 to V9</td></tr>
-          <tr class="t-its"><th scope="row">ITS</th><td>Fungi</td><td>≈ 450–750 bp</td><td>Two spacers, ITS1 and ITS2, between the ribosomal genes</td></tr>
-          <tr class="t-soon"><th scope="row">COI</th><td>Animals</td><td>658 bp</td><td>Mostly the third letter of each codon</td></tr>
-          <tr class="t-soon"><th scope="row">rbcL &amp; matK</th><td>Land plants</td><td>≈ 550 + 800 bp</td><td>Two chloroplast genes, read together</td></tr>
-        </tbody>
-      </table>
-    </figure>
-    <figure class="aln">
-      <div class="aln-cloth">
+    <div class="split-text">
+      <p>Every lab is built on a gene that all of its organisms share. Parts of it barely change over millions of years, so a primer can grip them in almost any species.</p>
+      <p>Other parts change quickly. Those differences work like a barcode: they tell one organism from another.</p>
+    </div>
+  </div>
+  <figure class="aln">
+    <div class="aln-cloth">
 <svg class="stitch" viewBox="0 0 1022 108" role="img" aria-labelledby="st-t">
 <title id="st-t">Four aligned DNA sequences stitched in cross-stitch, one cross per base: A green, C blue, G marigold, T red. Most columns match; twelve differ and are marked underneath.</title>
 <defs><pattern id="aida" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fbf8f1"/><circle cx="2" cy="2" r=".7" fill="#ddd5c4"/></pattern></defs>
@@ -458,56 +436,34 @@
 <path class="bs" d="M901 86H911"/>
 <path class="bs" d="M917 86H927"/>
 </svg>
-      </div>
-      <figcaption>
-        <span class="fig">Fig. 2</span>
-        <span>Four aligned sequences, stitched one cross per base: <b class="k ka">A</b> <b class="k kc">C</b> <b class="k kg">G</b> <b class="k kt">T</b>. The opening stretch matches in all four, which is where a primer grips. Where the colours break ranks, marked underneath, is the barcode. Illustrative.</span>
-      </figcaption>
-    </figure>
-  </div>
+
+    </div>
+    <figcaption><span>Four aligned sequences, stitched one cross per base: <b class="k ka">A</b> <b class="k kc">C</b> <b class="k kg">G</b> <b class="k kt">T</b>. The opening stretch is identical, which is where a primer grips. Where the colours break ranks, marked underneath, is the barcode. Illustrative.</span></figcaption>
+  </figure>
 </section>
 
-<section id="method" class="section wrap" aria-labelledby="method-title">
-  <header class="sec-head">
-    <p class="sec-num">03</p>
-    <h2 id="method-title">From a sequence to an answer</h2>
-    <p class="sec-intro">Every lab follows the same four moves, whatever the gene.</p>
-  </header>
-  <ol class="steps">
-    <li><span class="step-n">i.</span><h3>Load a sequence</h3><p>Paste or upload your own DNA sequence, or pick one from the built-in reference library.</p></li>
-    <li><span class="step-n">ii.</span><h3>See its shape</h3><p>Variable and conserved regions are marked along the gene. Fold the RNA and see the structure it makes.</p></li>
-    <li><span class="step-n">iii.</span><h3>Test a primer</h3><p>Melting temperature, hairpins and dimers, a virtual PCR, and which species a primer can reach.</p></li>
-    <li><span class="step-n">iv.</span><h3>Compare and relate</h3><p>Align several sequences and build a tree to see who is related to whom.</p></li>
-  </ol>
-</section>
-
-<section class="section wrap" aria-labelledby="prin-title">
-  <header class="sec-head">
-    <p class="sec-num">04</p>
-    <h2 id="prin-title">Built to be opened, not installed</h2>
-    <p class="sec-intro">Three rules every lab is built on.</p>
-  </header>
-  <div class="principles">
-    <div><h3>Nothing to install</h3><p>Open a link in a modern browser and start. No accounts, no licences, no setup.</p></div>
-    <div><h3>Private by design</h3><p>The analysis runs on your own computer. Sequences you load stay in the browser and are never uploaded.</p></div>
-    <div><h3>Real science</h3><p>Real reference sequences and published primers, with the same kinds of tools researchers use.</p></div>
+<section id="tools" class="section wrap" aria-labelledby="tools-title">
+  <p class="eyebrow">In every lab</p>
+  <h2 id="tools-title">Explore. Test. Compare.</h2>
+  <div class="tools">
+    <div><h3>Explore the sequence</h3><p>Paste or upload your own FASTA, or start from a reference library, and see the variable and conserved regions along the gene.</p></div>
+    <div><h3>Fold the RNA</h3><p>See the secondary structure the gene folds into, with each region marked.</p></div>
+    <div><h3>Test a primer</h3><p>Melting temperature, hairpins and dimers, a virtual PCR, and how much of the reference library a primer reaches.</p></div>
+    <div><h3>Compare and relate</h3><p>Align sequences and build a phylogenetic tree to see who is related to whom.</p></div>
   </div>
 </section>
 
 </main>
 
 <footer class="footer">
-  <div class="wrap">
-    <p class="footer-big">Curious about a gene?<br><a href="#labs">Open a lab.</a></p>
-    <div class="footer-row">
-      <img src="/img/pocketlab-logo.svg" alt="pocketlab" width="122" height="32">
-      <ul class="footer-links">
-        <li><a href="https://16s.pocketlab.fyi/">16S</a></li>
-        <li><a href="https://18s.pocketlab.fyi/">18S</a></li>
-        <li><a href="https://its.pocketlab.fyi/">ITS</a></li>
-      </ul>
-      <p class="small">© 2026 pocketlab.fyi</p>
-    </div>
+  <div class="wrap footer-row">
+    <img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="122" height="32">
+    <ul class="footer-links">
+      <li><a href="https://16s.pocketlab.fyi/">16S Workbench</a></li>
+      <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
+      <li><a href="https://its.pocketlab.fyi/">ITS Workbench</a></li>
+    </ul>
+    <p class="small">Runs in your browser. Sequences stay on your device. © 2026 pocketlab.fyi</p>
   </div>
 </footer>
 

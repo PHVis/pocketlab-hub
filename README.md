@@ -11,10 +11,12 @@ Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
   looping gel animation), the same type as the lab sites (DM Sans for text, self-hosted under the SIL Open
   Font License in `public/fonts/`; Georgia for headlines; the system monospace for labels),
   and the hub logo, icons, favicon and link-preview image from the pocketlab logo kit.
-- Fig. 1 (the gel) places each band by its real size on a log scale: 16S about
-  1,500 bp, 18S about 1,800 bp, ITS about 600 bp. COI (658 bp) and rbcL (about 550 bp)
-  are dashed outlines until those labs open.
-- Fig. 2 is an illustrative alignment drawn as cross-stitch, one cross per base.
+- The page follows the lab sites' look: dark top bar, Georgia headlines, DM Sans text,
+  white lab cards with a thin coloured top rule.
+- The gel places each band by its real size on a log scale: 16S about 1,500 bp, 18S about
+  1,800 bp, ITS about 600 bp. COI (658 bp) and rbcL (about 550 bp) are dashed outlines
+  until those labs open. There is a wide SVG for desktop and a narrow one for phones.
+- The alignment under "Why these genes" is illustrative, drawn as cross-stitch.
 - `worker/index.mjs` serves `public/` only for `pocketlab.fyi` and returns 404 for
   any other hostname. It has no sign-in code.
 - `test-worker.mjs` checks every file is served for `pocketlab.fyi`, other hosts are
@@ -46,7 +48,7 @@ Never put the credential in source, Wrangler variables or frontend code.
 
 ## Adding a new lab
 
-Turn its `row-soon` entry in the lab index in `public/index.html` into a link like the
-ITS row, add the lab's mark from the logo kit to `public/img/`, and give the row a
-`--lab` accent colour in `public/styles.css`. In the gel SVG, replace the lab's dashed
-`ghost` outline with a `band` (copy the ITS band and change its colour and position).
+Copy the ITS card in `public/index.html`, add the lab's mark from the logo kit to
+`public/img/`, give the card a `--lab` colour in `public/styles.css`, and update the
+"Coming next" line. In both gel SVGs, replace the lab's dashed `ghost` outline with a
+`band` (copy the ITS band and change its colour).
