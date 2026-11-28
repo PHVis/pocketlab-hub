@@ -8,8 +8,8 @@ Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
 ## What is in here
 
 - `public/` is the whole site: `index.html`, `styles.css`, `gel.js` (pauses the
-  looping gel animation), the fonts (Instrument Serif for headings, Manrope for text,
-  JetBrains Mono for labels; all SIL Open Font License, see `public/fonts/OFL-*.txt`),
+  looping gel animation), the same type as the lab sites (DM Sans for text, self-hosted under the SIL Open
+  Font License in `public/fonts/`; Georgia for headlines; the system monospace for labels),
   and the hub logo, icons, favicon and link-preview image from the pocketlab logo kit.
 - Fig. 1 (the gel) places each band by its real size on a log scale: 16S about
   1,500 bp, 18S about 1,800 bp, ITS about 600 bp. COI (658 bp) and rbcL (about 550 bp)

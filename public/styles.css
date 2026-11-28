@@ -1,16 +1,10 @@
-@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800;
-  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+/* Same type as the lab sites: DM Sans for text, Georgia for headlines. */
+@font-face { font-family: "DM Sans"; font-style: normal; font-display: swap; font-weight: 100 1000;
+  src: url("/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800;
-  src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+@font-face { font-family: "DM Sans"; font-style: normal; font-display: swap; font-weight: 100 1000;
+  src: url("/fonts/dm-sans-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+A720-A7FF; }
-@font-face { font-family: "Instrument Serif"; font-style: normal; font-display: swap; font-weight: 400;
-  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-display: swap; font-weight: 400;
-  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 500;
-  src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
-
 :root {
   --paper: #f3efe6;
   --paper-2: #ebe5d8;
@@ -20,9 +14,9 @@
   --rule-strong: #1d2a36;
   --marigold: #e8a33d;
   --marigold-text: #8a5a12;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
   --max: 1240px;
 }
 
@@ -61,8 +55,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero { padding-top: 28px; }
 .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; font-size: .8125rem; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
 .hero h1 {
-  font-family: var(--serif); font-weight: 400; font-size: clamp(3.1rem, 10.4vw, 9.25rem); line-height: .94; letter-spacing: -.025em;
-  margin: 28px 0 0; max-width: 13ch;
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 8.6vw, 7.4rem); line-height: 1.0; letter-spacing: -.035em;
+  margin: 28px 0 0; max-width: 16ch;
 }
 .hero h1 em { font-style: italic; color: var(--marigold-text); }
 .hero-grid { display: grid; gap: 40px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--rule-strong); }
@@ -102,7 +96,7 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 .sec-head { display: grid; gap: 10px 32px; padding-top: 18px; border-top: 1px solid var(--rule-strong); margin-bottom: 40px; }
 @media (min-width: 960px) { .sec-head { grid-template-columns: 1fr 7fr 4fr; align-items: baseline; } }
 .sec-num { font-size: .875rem; color: var(--marigold-text); }
-.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.02em; }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.05; letter-spacing: -.03em; }
 .sec-intro { color: var(--muted); }
 
 /* 01 Index of labs */
@@ -121,7 +115,7 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 .row-mark { grid-area: mark; width: 48px; height: 48px; align-self: start; }
 @media (min-width: 960px) { .row-mark { width: 56px; height: 56px; align-self: center; } }
 .row-mark-empty { display: block; border: 1.5px dashed #9aa4ad; }
-.row-name { grid-area: name; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -.01em; }
+.row-name { grid-area: name; font-family: var(--serif); font-size: clamp(1.9rem, 3.3vw, 2.7rem); line-height: 1; letter-spacing: -.025em; }
 .row-full { font-style: italic; color: var(--muted); font-size: .62em; }
 .amp { font-style: italic; }
 .row-who { grid-area: who; font-weight: 700; font-size: 1rem; }
@@ -143,7 +137,7 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 @media (min-width: 960px) { .essay { grid-template-columns: 5fr 7fr; gap: 64px; } }
 .essay-text p + p { margin-top: 18px; }
 .essay-text .first { font-size: clamp(1.3125rem, 2vw, 1.5rem); line-height: 1.45; font-weight: 500; }
-.essay-text .first::first-letter { font-family: var(--serif); float: left; font-size: 4.6em; line-height: .8; padding: 6px 10px 0 0; color: var(--marigold-text); font-weight: 400; }
+.essay-text .first::first-letter { font-family: var(--serif); float: left; font-size: 4em; line-height: .82; padding: 6px 10px 0 0; color: var(--marigold-text); font-weight: 400; }
 .aln { margin: 0; }
 
 /* 03 Method */
@@ -154,7 +148,7 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 @media (min-width: 760px) { .steps li { padding: 28px 28px 34px 0; } .steps li + li { padding-left: 28px; border-left: 1px solid var(--rule); } }
 @media (min-width: 760px) and (max-width: 1099px) { .steps li:nth-child(3) { border-left: 0; padding-left: 0; } }
 .step-n { font-size: .875rem; color: var(--marigold-text); }
-.steps h3, .principles h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.05; margin: 12px 0 10px; }
+.steps h3, .principles h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; margin: 12px 0 10px; }
 .steps p, .principles p { color: var(--muted); }
 
 /* 04 Principles */
@@ -164,7 +158,7 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 
 /* Footer */
 .footer { margin-top: 140px; background: var(--ink); color: var(--paper); padding: 72px 0 40px; }
-.footer-big { font-family: var(--serif); font-size: clamp(2.8rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.02em; }
+.footer-big { font-family: var(--serif); font-size: clamp(2.4rem, 6.6vw, 5.4rem); line-height: 1.02; letter-spacing: -.035em; }
 .footer-big a { font-style: italic; color: var(--marigold); text-decoration: none; }
 .footer-big a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(243, 239, 230, .25); }
