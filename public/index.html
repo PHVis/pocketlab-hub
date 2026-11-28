@@ -51,6 +51,12 @@
       <p class="lede">Pocketlab is a set of workbenches for barcode genes. Map the variable regions, check a primer against a reference library, fold the RNA, align sequences and build a tree.</p>
       <p class="lede-sub">For planning an amplicon study, checking a primer before you order it, or simply seeing how a gene is built. Everything runs in your browser: nothing to install, no account, and your sequences stay on your device.</p>
       <a class="cta" href="#labs">Choose a lab <span aria-hidden="true">↓</span></a>
+      <dl class="facts">
+        <div><dt>Open</dt><dd>16S · 18S · ITS</dd></div>
+        <div><dt>Forthcoming</dt><dd>COI · rbcL &amp; matK</dd></div>
+        <div><dt>Runs on</dt><dd>Any modern browser</dd></div>
+        <div><dt>Uploads</dt><dd>None. Sequences stay on your device.</dd></div>
+      </dl>
     </div>
     <figure class="gel" id="gel">
       <svg class="gel-svg" viewBox="0 0 640 480" role="img" aria-labelledby="gel-t gel-d">
@@ -164,6 +170,7 @@
   <header class="sec-head">
     <p class="sec-num">02</p>
     <h2 id="bc-title">What is a barcode gene?</h2>
+    <p class="sec-intro">Why a handful of genes can tell living things apart.</p>
   </header>
   <div class="essay">
     <div class="essay-text">
@@ -171,6 +178,19 @@
       <p>Scientists read the fast-changing stretches like a barcode at the checkout, to tell one living thing from another. The slow-changing stretches are just as useful: they are where primers can grip, the same way in every species.</p>
       <p>Pocketlab lets you look at those barcodes yourself.</p>
     </div>
+    <figure class="genes">
+      <figcaption class="genes-cap"><span class="fig">Table 1</span><span>The barcode genes, and where each one varies</span></figcaption>
+      <table>
+        <thead><tr><th scope="col">Gene</th><th scope="col">Used for</th><th scope="col">Length</th><th scope="col">Where it varies</th></tr></thead>
+        <tbody>
+          <tr class="t-16s"><th scope="row">16S</th><td>Bacteria and archaea</td><td>≈ 1,500 bp</td><td>Nine variable regions, V1 to V9</td></tr>
+          <tr class="t-18s"><th scope="row">18S</th><td>Fungi, protists, plants, animals</td><td>≈ 1,800 bp</td><td>Nine variable regions, V1 to V9</td></tr>
+          <tr class="t-its"><th scope="row">ITS</th><td>Fungi</td><td>≈ 450–750 bp</td><td>Two spacers, ITS1 and ITS2, between the ribosomal genes</td></tr>
+          <tr class="t-soon"><th scope="row">COI</th><td>Animals</td><td>658 bp</td><td>Mostly the third letter of each codon</td></tr>
+          <tr class="t-soon"><th scope="row">rbcL &amp; matK</th><td>Land plants</td><td>≈ 550 + 800 bp</td><td>Two chloroplast genes, read together</td></tr>
+        </tbody>
+      </table>
+    </figure>
     <figure class="aln">
       <div class="aln-cloth">
 <svg class="stitch" viewBox="0 0 1022 108" role="img" aria-labelledby="st-t">
@@ -451,6 +471,7 @@
   <header class="sec-head">
     <p class="sec-num">03</p>
     <h2 id="method-title">From a sequence to an answer</h2>
+    <p class="sec-intro">Every lab follows the same four moves, whatever the gene.</p>
   </header>
   <ol class="steps">
     <li><span class="step-n">i.</span><h3>Load a sequence</h3><p>Paste or upload your own DNA sequence, or pick one from the built-in reference library.</p></li>
@@ -464,6 +485,7 @@
   <header class="sec-head">
     <p class="sec-num">04</p>
     <h2 id="prin-title">Built to be opened, not installed</h2>
+    <p class="sec-intro">Three rules every lab is built on.</p>
   </header>
   <div class="principles">
     <div><h3>Nothing to install</h3><p>Open a link in a modern browser and start. No accounts, no licences, no setup.</p></div>

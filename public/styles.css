@@ -56,7 +56,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; font-size: .8125rem; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
 .hero h1 {
   font-family: var(--serif); font-weight: 400; font-size: clamp(2.7rem, 8.6vw, 7.4rem); line-height: 1.0; letter-spacing: -.035em;
-  margin: 28px 0 0; max-width: 14ch;
+  margin: 28px 0 0;
 }
 .hero h1 em { font-style: italic; color: var(--marigold-text); }
 .hero-grid { display: grid; gap: 40px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--rule-strong); }
@@ -184,3 +184,29 @@ figcaption > span:nth-child(2) { flex: 1 1 260px; }
 .essay > *, .hero-grid > *, .row > a > *, .row > div > * { min-width: 0; }
 @media (max-width: 959px) { .hero-grid .gel { order: -1; } }
 .bp { font-size: 15px; } .lane { font-size: 18px; }
+
+/* Hero facts */
+.facts { margin: 40px 0 0; border-top: 1px solid var(--rule-strong); }
+.facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.facts dt { font-family: var(--mono); font-size: .8125rem; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.facts dd { margin: 0; font-weight: 600; font-size: 1.0625rem; }
+@media (max-width: 420px) { .facts div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Table 1 */
+.genes { margin: 0; align-self: start; }
+.genes table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.genes .genes-cap { margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule-strong); }
+.genes th, .genes td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
+.genes thead th { font-family: var(--mono); font-weight: 500; font-size: .75rem; text-transform: uppercase; color: var(--muted); padding-top: 12px; padding-bottom: 10px; }
+.genes tbody th { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.1; white-space: nowrap; border-left: 3px solid var(--lab, transparent); padding-left: 12px; }
+.genes td:nth-child(3) { font-family: var(--mono); font-size: .875rem; white-space: nowrap; color: var(--muted); }
+.t-16s { --lab: #8c6b9c; } .t-18s { --lab: #b07a58; } .t-its { --lab: #a78026; } .t-soon { --lab: #c9c2b4; }
+.t-soon th, .t-soon td { color: #7a858f; }
+@media (max-width: 640px) {
+  .genes thead { display: none; }
+  .genes tr { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .genes th, .genes td { border: 0; padding: 2px 0; }
+  .genes tbody th { grid-row: span 3; padding-left: 10px; font-size: 1.375rem; }
+}
+/* Section heads always use all three columns */
+@media (min-width: 960px) { .sec-head { grid-template-columns: 1fr 6fr 5fr; } }
