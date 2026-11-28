@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pocketlab · Molecular biology labs in your browser</title>
+<meta name="description" content="Pocketlab turns real gene sequences into things you can see and try. Browser-based molecular biology labs for 16S and 18S, with ITS, COI and rbcL/matK coming soon.">
+<meta name="theme-color" content="#1d2a36">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/pocketlab-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://pocketlab.fyi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pocketlab">
+<meta property="og:title" content="pocketlab · Molecular biology labs in your browser">
+<meta property="og:description" content="Science is easier to learn when it becomes concrete. Explore real gene sequences, test primers and build trees, right in your browser.">
+<meta property="og:url" content="https://pocketlab.fyi/">
+<meta property="og:image" content="https://pocketlab.fyi/pocketlab-social-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pocketlab: molecular biology labs that run in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <nav class="topbar wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="184" height="48"></a>
+    <ul class="navlinks">
+      <li><a href="#labs">Labs</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#teach">For teachers</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-grid wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Molecular biology labs in your browser</p>
+      <h1>Science is easier to learn when it becomes <span class="hl">concrete</span>.</h1>
+      <p class="lede">Pocketlab turns real gene sequences into things you can see and try. Find the variable regions, test a primer, fold the RNA, build a family tree. Everything runs in your browser: nothing to install, no account, and your sequences stay on your device.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://16s.pocketlab.fyi/">Open the 16S lab <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#labs">See all labs</a>
+      </div>
+    </div>
+
+    <figure class="gel" aria-label="A gel with one lane per lab. 16S and 18S show bands; ITS and COI are still empty.">
+      <svg viewBox="0 0 360 300" role="img" aria-hidden="true">
+        <rect x="0" y="0" width="360" height="300" rx="28" fill="#26384a"/>
+        <rect x="1.5" y="1.5" width="357" height="297" rx="26.5" fill="none" stroke="#3d5266" stroke-width="3"/>
+        <g fill="#0f1720" fill-opacity=".55">
+          <rect x="22" y="24" width="44" height="14" rx="4"/><rect x="88" y="24" width="44" height="14" rx="4"/><rect x="154" y="24" width="44" height="14" rx="4"/><rect x="220" y="24" width="44" height="14" rx="4"/><rect x="286" y="24" width="44" height="14" rx="4"/>
+        </g>
+        <g class="ladder" fill="#f4c879">
+          <rect x="24" y="70" width="40" height="6" rx="3"/><rect x="24" y="92" width="40" height="6" rx="3"/><rect x="24" y="118" width="40" height="6" rx="3"/><rect x="24" y="150" width="40" height="6" rx="3"/><rect x="24" y="190" width="40" height="6" rx="3"/><rect x="24" y="240" width="40" height="6" rx="3"/>
+        </g>
+        <rect class="band b1" x="88" y="140" width="44" height="14" rx="7" fill="#c7b3d3"/>
+        <rect class="band b2" x="154" y="118" width="44" height="14" rx="7" fill="#e0bfa6"/>
+        <g fill="none" stroke="#5a7086" stroke-width="2" stroke-dasharray="5 6">
+          <rect x="221" y="60" width="42" height="200" rx="8"/><rect x="287" y="60" width="42" height="200" rx="8"/>
+        </g>
+        <g class="lanelabels" font-family="Manrope, system-ui, sans-serif" font-weight="800" font-size="15" text-anchor="middle">
+          <text x="44" y="282" fill="#f4c879">ladder</text>
+          <text x="110" y="282" fill="#c7b3d3">16S</text>
+          <text x="176" y="282" fill="#e0bfa6">18S</text>
+          <text x="242" y="282" fill="#8aa0b4">ITS</text>
+          <text x="308" y="282" fill="#8aa0b4">COI</text>
+        </g>
+      </svg>
+      <figcaption>One lane per lab. More bands are on their way.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="labs" class="section wrap" aria-labelledby="labs-title">
+  <p class="kicker">The labs</p>
+  <h2 id="labs-title">Pick a gene, open its lab</h2>
+  <p class="section-lede">Each lab is built around one gene that scientists use as a name tag for living things.</p>
+
+  <div class="labs">
+    <article class="lab lab-16s">
+      <img class="lab-mark" src="/img/16s-mark.svg" alt="" width="64" height="64">
+      <div class="lab-body">
+        <p class="lab-tag"><span class="pill pill-live">Open</span> Bacteria and archaea</p>
+        <h3>16S Workbench</h3>
+        <p>The 16S rRNA gene is the classic name tag of bacteria. Explore its nine variable regions, align sequences, test primers and build a tree.</p>
+        <a class="lab-link" href="https://16s.pocketlab.fyi/">Open the 16S lab <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+
+    <article class="lab lab-18s">
+      <img class="lab-mark" src="/img/18s-mark.svg" alt="" width="64" height="64">
+      <div class="lab-body">
+        <p class="lab-tag"><span class="pill pill-new">New</span> Fungi, protists, plants and animals</p>
+        <h3>18S Workbench</h3>
+        <p>The 18S gene does the same job for organisms whose cells have a nucleus. Same tools, with eukaryote references and primers.</p>
+        <a class="lab-link" href="https://18s.pocketlab.fyi/">Open the 18S lab <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="soon-title">Coming soon</h3>
+  <ul class="soon">
+    <li class="soon-card">
+      <span class="soon-mark" aria-hidden="true"></span>
+      <div><strong>ITS</strong><span class="soon-who">Fungi</span><p>The official DNA barcode for mushrooms, moulds and yeasts.</p></div>
+    </li>
+    <li class="soon-card">
+      <span class="soon-mark" aria-hidden="true"></span>
+      <div><strong>COI</strong><span class="soon-who">Animals</span><p>The barcode gene that tells animal species apart, from beetles to fish.</p></div>
+    </li>
+    <li class="soon-card">
+      <span class="soon-mark" aria-hidden="true"></span>
+      <div><strong>rbcL and matK</strong><span class="soon-who">Plants</span><p>Two chloroplast genes that together identify land plants.</p></div>
+    </li>
+  </ul>
+</section>
+
+<section class="barcode-band" aria-labelledby="barcode-title">
+  <div class="wrap barcode-grid">
+    <div>
+      <p class="kicker">Start here</p>
+      <h2 id="barcode-title">What is a barcode gene?</h2>
+      <p>All living things carry genes that their relatives share. Some parts of a gene hardly change over millions of years. Other parts change quickly.</p>
+      <p>Scientists read those fast-changing parts like a barcode at the supermarket, to tell one living thing from another. Pocketlab lets you look at those barcodes yourself.</p>
+    </div>
+    <figure class="gene" aria-label="A gene drawn as a strip: grey conserved parts alternate with coloured variable regions V1 to V9.">
+      <div class="strip" aria-hidden="true">
+        <span class="c"></span><span class="v">V1</span><span class="c"></span><span class="v">V2</span><span class="c"></span><span class="v">V3</span><span class="c"></span><span class="v">V4</span><span class="c"></span><span class="v">V5</span><span class="c"></span><span class="v">V6</span><span class="c"></span><span class="v">V7</span><span class="c"></span><span class="v">V8</span><span class="c"></span><span class="v">V9</span><span class="c"></span>
+      </div>
+      <figcaption><span class="legend"><span class="key key-c"></span>Conserved: almost the same in everyone</span><span class="legend"><span class="key key-v"></span>Variable: the barcode</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how" class="section wrap" aria-labelledby="how-title">
+  <p class="kicker">How it works</p>
+  <h2 id="how-title">From a sequence to an answer, in four steps</h2>
+  <ol class="steps">
+    <li>
+      <span class="num" aria-hidden="true">1</span>
+      <h3>Load a sequence</h3>
+      <p>Paste or upload your own DNA sequence, or pick one from the built-in reference library.</p>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">2</span>
+      <h3>See its shape</h3>
+      <p>Variable and conserved regions are coloured along the gene. Fold the RNA and see the structure it makes.</p>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">3</span>
+      <h3>Test a primer</h3>
+      <p>Check melting temperature, hairpins and dimers, run a virtual PCR, and see which species a primer can reach.</p>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">4</span>
+      <h3>Compare and relate</h3>
+      <p>Align several sequences and build a family tree to see who is related to whom.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="teach" class="section wrap" aria-labelledby="teach-title">
+  <p class="kicker">For teachers and students</p>
+  <h2 id="teach-title">Made for the classroom</h2>
+  <div class="features">
+    <div class="feature">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <h3>Nothing to install</h3>
+      <p>Open a link in a modern browser and start. No accounts, no licences, no setup for the IT team.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h3>Private by design</h3>
+      <p>The analysis runs on your own computer. Sequences you load stay in the browser and are never uploaded.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+      <h3>Real science</h3>
+      <p>Real reference sequences and published primers, with the same kinds of tools researchers use.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="153" height="40">
+    <ul class="footer-links">
+      <li><a href="https://16s.pocketlab.fyi/">16S Workbench</a></li>
+      <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
+    </ul>
+    <p class="small">Molecular biology labs that run in your browser. © 2026 pocketlab.fyi</p>
+  </div>
+</footer>
+</body>
+</html>
