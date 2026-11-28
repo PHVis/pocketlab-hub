@@ -33,7 +33,7 @@ From this folder on the Mac:
 
 ```sh
 npm install
-/Users/pranverahiseni/Documents/GenTool/cloudflare/cloudflare-agent npm run deploy
+/Users/pranverahiseni/Documents/Cloudflare/cloudflare/cloudflare-agent npm run deploy
 ```
 
 The wrapper supplies the Cloudflare credential from Keychain to that one command.

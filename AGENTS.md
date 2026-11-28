@@ -7,6 +7,6 @@
   it to `*.pocketlab.fyi` (16S is public, 18S has its own gate).
 - Keep `assets.run_worker_first: true`, `workers_dev: false`, `preview_urls: false`.
 - Run authenticated Cloudflare commands via
-  `/Users/pranverahiseni/Documents/GenTool/cloudflare/cloudflare-agent <command>`.
+  `/Users/pranverahiseni/Documents/Cloudflare/cloudflare/cloudflare-agent <command>`.
   Never print the credential or store it in files.
 - Run `npm test` after changes. The owner wants changes pushed straight to `main`.
