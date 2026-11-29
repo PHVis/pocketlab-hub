@@ -385,10 +385,59 @@
     } };
   }
 
+  // ---------- rpoB story: RNA polymerase reading a gene ----------
+  function rpobFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#6b7a88', o.prot2]);
+    var pol = makeCluster(o.seed, 44, 34, 150, 3, 6.6, [o.prot, o.prot2]);
+    var isBeta = function (b) { return (b.x + 10) * (b.x + 10) / 900 + (b.y - 4) * (b.y - 4) / 500 < 1; };
+    pol.forEach(function (b) { if (isBeta(b)) b.c = o.core; });
+    var rif = makeCluster(o.seed + 40, 6, 5, 9, 1.6, 2.6, ['#e8a33d', '#d0782a']);
+    var chr = []; for (var k = 0; k < 90; k++) chr.push(k / 90);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.4, 5.2), dock = span(t, 4.8, 6.6), gone = span(t, 7, 8), back = span(t, 7.6, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .3;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      var sceneA = (1 - gone) * endFade;
+      // the DNA it reads, scrolling through
+      helix(ctx, -10, W + 10, 100, 6, t * 2.6, o.dnaA, o.dnaB, sceneA * (1 - focus * .5), 0);
+      // the RNA it makes, peeling away upwards
+      var rna = []; for (var i = 0; i < 26; i++) { var q = i / 25; rna.push([150 - q * 70 + Math.sin(q * 7 + t * 1.5) * 5, 70 - q * 46 + Math.cos(q * 5 + t) * 4]); }
+      beads(ctx, rna, 2.2, o.rna, sceneA * (1 - focus * .7));
+      drawCluster(ctx, pol, 160, 92, 1, sceneA, t, {
+        spread: focus * .35,
+        fadeOf: function (b) { return isBeta(b) ? 1 : 1 - focus * .85; },
+        colOf: function (b) { return isBeta(b) ? (focus > 0 ? mix(o.core, o.acc, focus) : mix(o.prot, o.core, .45)) : mix(b.c, '#5b6672', focus * .5); }
+      });
+      // rifampicin settling into its pocket on the beta subunit
+      drawCluster(ctx, rif, lerp(250, 150, dock), lerp(30, 84, dock), 1.5, span(t, 4.4, 5) * sceneA, t);
+      label(ctx, 'RNA polymerase', 160, 46, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'β subunit: rpoB', 112, 122, '#ffffff', focus * sceneA * .9, 9);
+      label(ctx, 'rifampicin', 196, 70, '#f4c879', span(t, 5.6, 6.4) * sceneA * .9, 8.5, 'left');
+      ctx.restore();
+      // back to the bacterial chromosome
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 58;
+      chr.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .2, inG = q > .62 && q < .67;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .8, 2.2, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'bacterial chromosome', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 1518, col: o.cons }, { w: 81, col: o.acc, text: 'RRDR', glow: true }, { w: 2430, col: o.cons, text: 'rpoB · 4,029 bp' }], toGene * endFade, 12.2, t, '#ffffff');
+      label(ctx, 'codons 507–533', 30 + 1558 / 4029 * 260, 84, o.accLight, span(t, 12.8, 13.4) * endFade, 8.5);
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
       c1: 'A bacterial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 16S rRNA', c4: 'Traced back to the DNA it is copied from', c5: '16S gene · nine variable regions' }); },
+    'rpob': function () { return rpobFilm({ seed: 23, bg: '#1e0f1c', prot: '#8a7d88', prot2: '#6a5d68', core: '#8a3a6c', acc: '#e05aa6', accLight: '#f0c2dd', rna: '#f0c2dd', dnaA: '#b0337f', dnaB: '#f0c2dd', cons: '#4f2f48',
+      c1: 'RNA polymerase copies a gene into RNA', c2: 'Its β subunit, rpoB, is where rifampicin binds', c3: 'rpoB sits on the bacterial chromosome', c4: 'rpoB gene · the rifampicin resistance region (RRDR)' }); },
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },

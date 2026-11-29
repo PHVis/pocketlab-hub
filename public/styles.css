@@ -217,3 +217,11 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .nav a[aria-current="page"] { color: #fff; }
 .tools-more { margin-top: 28px; color: var(--muted); }
 .tools-more a { color: var(--text); font-weight: 600; }
+
+/* rpoB lab; with eight labs the note fills the last row (span 2 in two columns, 1 in three) */
+.c-rpob { --lab: #b0337f; --lab-text: #8e2867; }
+@media (min-width: 1100px) { .card-note { grid-column: auto; } }
+@media (min-width: 700px) and (max-width: 1099px) { .card-note { grid-column: span 2; } }
+.card-note { container-type: inline-size; }
+@container (max-width: 520px) { .its-map-w { display: none; } .its-map-s { display: block; } .note-cols { grid-template-columns: 1fr; } }
+@container (min-width: 521px) { .its-map-w { display: block; } .its-map-s { display: none; } }
