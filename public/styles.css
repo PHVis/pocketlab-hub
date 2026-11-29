@@ -91,7 +91,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* Lab cards, as on the lab sites: white, thin coloured top rule */
 .cards { display: grid; gap: 24px; margin-top: 40px; }
 @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1200px) { .cards { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
+@media (min-width: 1100px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
 .card { display: flex; flex-direction: column; padding: 28px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--lab); text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
 .card:hover { box-shadow: 0 10px 30px rgba(29, 42, 54, .08); transform: translateY(-2px); }
 .card-head { display: flex; align-items: center; gap: 14px; }
@@ -105,6 +105,12 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .c-18s { --lab: #b07a58; --lab-text: #8a5a3c; }
 .c-its { --lab: #a78026; --lab-text: #7d5f17; }
 .c-coi { --lab: #b0394c; --lab-text: #8f2b3c; }
+.c-rbcl { --lab: #4f7f25; --lab-text: #3e651c; }
+.card-soon { --lab: #c9c2b4; --lab-text: #6b7580; background: transparent; border-style: dashed; border-top-style: solid; }
+.card-soon:hover { box-shadow: none; transform: none; }
+.soon-film { display: block; margin: -28px -28px 24px; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, #efebe3 0 10px, #f6f3ed 10px 20px); border-bottom: 1px dashed var(--line); }
+.soon-mark { width: 44px; height: 44px; border: 1.5px dashed #a9a394; border-radius: 10px; }
+.card-soon .card-name, .card-soon .card-text { color: var(--muted); }
 .next { margin-top: 28px; color: var(--muted); }
 .next strong { color: var(--text); font-weight: 600; }
 

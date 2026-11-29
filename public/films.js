@@ -303,6 +303,62 @@
     } };
   }
 
+  // ---------- rbcL story: RuBisCO in the chloroplast stroma ----------
+  function rbclFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 34, [o.prot, '#6b7a5c', o.prot2]);
+    var units = [];
+    [-36, -12, 12, 36].forEach(function (x, i) { [-12, 12].forEach(function (y, j) {
+      units.push({ x: x, y: y, big: true, cl: makeCluster(o.seed + i * 7 + j, 15, 13, 26, 3, 5.4, [o.core, mix(o.core, '#000000', .15)]) }); }); });
+    [-30, -10, 10, 30].forEach(function (x, i) { [-29, 29].forEach(function (y, j) {
+      units.push({ x: x, y: y, big: false, cl: makeCluster(o.seed + 50 + i * 3 + j, 10, 7, 10, 2.4, 4, [o.prot, o.prot2]) }); }); });
+    var R = rng(o.seed + 9), co2 = []; for (var i = 0; i < 9; i++) co2.push([R(), R() * 6.28, 60 + R() * 60]);
+    var R2 = rng(o.seed + 4), grana = []; for (var g = 0; g < 7; g++) grana.push([R2() * W, 20 + R2() * (H - 40), 3 + Math.floor(R2() * 4), .5 + R2() * .5]);
+    var cp = []; for (var k = 0; k < 70; k++) cp.push(k / 70);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.4, 5.2), gone = span(t, 6.6, 7.8), back = span(t, 7.4, 9.4), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .4;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      // thylakoid stacks (grana) out of focus behind
+      grana.forEach(function (gr) {
+        var a = .35 * (1 - back) * endFade * gr[3]; if (a < .01) return;
+        for (var d = 0; d < gr[2]; d++) {
+          var x = gr[0] + Math.sin(t * .2 + d) * 2, y = gr[1] + d * 6 - gr[2] * 3;
+          ctx.globalAlpha = a; ctx.fillStyle = o.thy; ctx.beginPath();
+          ctx.ellipse(x, y, 22 * gr[3] + 6, 2.6, 0, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      });
+      ctx.save(); ctx.translate(160, 88); ctx.scale(zoom, zoom); ctx.translate(-160, -88);
+      // carbon dioxide drifting in and being fixed
+      co2.forEach(function (c, i) {
+        var ph = (t * .32 + c[0]) % 1, a = Math.sin(ph * 3.14) * (1 - focus) * endFade;
+        var r = c[2] * (1 - ph), x = 160 + Math.cos(c[1]) * r, y = 88 + Math.sin(c[1]) * r * .7;
+        sphere(ctx, x - 3.4, y, 1.7, '#e0564a', a); sphere(ctx, x, y, 2, '#3a3a3a', a); sphere(ctx, x + 3.4, y, 1.7, '#e0564a', a);
+      });
+      units.forEach(function (u) {
+        var a = (1 - gone) * endFade * (u.big ? 1 : 1 - focus);
+        var sp = 1 + focus * (u.big ? .12 : .6);
+        drawCluster(ctx, u.cl, 160 + u.x * sp, 88 + u.y * sp, 1, a, t, { colOf: function (b) { return u.big ? mix(b.c, o.acc, focus) : b.c; } });
+      });
+      label(ctx, 'RuBisCO', 160, 40, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'large subunits: rbcL', 160, 132, '#ffffff', focus * (1 - gone) * .9, 9);
+      ctx.restore();
+      // back to the chloroplast's own genome
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 50;
+      cp.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .25, inG = q > .3 && q < .36;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .82, 2.3, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'chloroplast DNA', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 553, col: o.acc, text: 'rbcLa barcode · 553 bp', glow: true }, { w: 875, col: o.cons, text: 'rest of rbcL' }], toGene * endFade, 12.2, t, '#ffffff');
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
@@ -313,7 +369,9 @@
     'its': function () { return itsFilm({ seed: 31, bg: '#211b10', prot: '#8c8572', prot2: '#6b6553', rna: '#ece2c6', rna2: '#cfc2a0', acc: '#e09a1e', accLight: '#f1cf7c', dnaA: '#a78026', dnaB: '#ead08a', cons: '#5a4f38',
       c1: 'In the nucleolus, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'ITS1 and ITS2 · the fungal barcode' }); },
     'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
-      c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); }
+      c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); },
+    'rbcl': function () { return rbclFilm({ seed: 61, bg: '#142012', prot: '#86917a', prot2: '#687358', core: '#5d8a3a', acc: '#a6d46a', thy: '#3f6b2a', dnaA: '#4f7f25', dnaB: '#cfe0a8', cons: '#3a4a2c',
+      c1: 'RuBisCO fixes carbon dioxide in the chloroplast', c2: 'Its eight large subunits are rbcL', c3: 'rbcL is encoded on the chloroplast\'s own DNA', c4: 'rbcL gene · the 553 bp rbcLa barcode' }); }
   };
 
   // ---------- players ----------

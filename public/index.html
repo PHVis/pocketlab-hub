@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pocketlab · Molecular biology labs in your browser</title>
-<meta name="description" content="Browser workbenches for barcode genes: 16S, 18S, ITS and COI. Map variable regions, check primers, fold the RNA, align sequences and build trees. Sequences stay on your device.">
+<meta name="description" content="Browser workbenches for barcode genes: 16S, 18S, ITS, COI and rbcL. Map variable regions, check primers, fold the RNA, align sequences and build trees. Sequences stay on your device.">
 <meta name="theme-color" content="#1d2a36">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -52,7 +52,7 @@
 
   <figure class="gel" id="gel">
     <svg class="gel-svg gel-wide" viewBox="0 0 1200 430" role="img" aria-labelledby="gw-t">
-<title id="gw-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600 and COI at 658. rbcL is a dashed outline where its band will land.</title>
+<title id="gw-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658 and the rbcL barcode at 553.</title>
 <rect width="1200" height="430" fill="#17222c"/>
 <rect x="146.0" y="30" width="120" height="12" fill="#0b1117"/>
 <rect x="326.0" y="30" width="120" height="12" fill="#0b1117"/>
@@ -78,17 +78,17 @@
 <rect class="band" style="--d:-91.5px;--delay:0.3s" x="510.0" y="124.5" width="112" height="14" rx="2" fill="#e0bfa6"/>
 <rect class="band" style="--d:-219.3px;--delay:0.45s" x="690.0" y="252.3" width="112" height="14" rx="2" fill="#ead08a"/>
 <rect class="band" style="--d:-208.6px;--delay:0.6s" x="870.0" y="241.6" width="112" height="14" rx="2" fill="#efc1c6"/>
-<rect class="ghost" x="1050.0" y="262.5" width="112" height="14" rx="2"/>
+<rect class="band" style="--d:-228.8px;--delay:0.75s" x="1050.0" y="261.8" width="112" height="14" rx="2" fill="#cfe0a8"/>
 <text class="lane" style="font-size:17px" x="206" y="400" text-anchor="middle" fill="#f4c879">Ladder</text>
 <text class="lane" style="font-size:17px" x="386" y="400" text-anchor="middle" fill="#c7b3d3">16S</text>
 <text class="lane" style="font-size:17px" x="566" y="400" text-anchor="middle" fill="#e0bfa6">18S</text>
 <text class="lane" style="font-size:17px" x="746" y="400" text-anchor="middle" fill="#ead08a">ITS</text>
 <text class="lane" style="font-size:17px" x="926" y="400" text-anchor="middle" fill="#efc1c6">COI</text>
-<text class="lane" style="font-size:17px" x="1106" y="400" text-anchor="middle" fill="#6f8397">rbcL</text>
+<text class="lane" style="font-size:17px" x="1106" y="400" text-anchor="middle" fill="#cfe0a8">rbcL</text>
 <text class="bp" style="font-size:15px" x="134.0" y="38" text-anchor="end">bp</text>
 </svg>
 <svg class="gel-svg gel-narrow" viewBox="0 0 400 470" role="img" aria-labelledby="gn-t">
-<title id="gn-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600 and COI at 658. rbcL is a dashed outline where its band will land.</title>
+<title id="gn-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658 and the rbcL barcode at 553.</title>
 <rect width="400" height="470" fill="#17222c"/>
 <rect x="52.0" y="30" width="48" height="12" fill="#0b1117"/>
 <rect x="110.0" y="30" width="48" height="12" fill="#0b1117"/>
@@ -114,17 +114,17 @@
 <rect class="band" style="--d:-100.30000000000001px;--delay:0.3s" x="172.0" y="133.3" width="40" height="14" rx="2" fill="#e0bfa6"/>
 <rect class="band" style="--d:-247.3px;--delay:0.45s" x="230.0" y="280.3" width="40" height="14" rx="2" fill="#ead08a"/>
 <rect class="band" style="--d:-234.89999999999998px;--delay:0.6s" x="288.0" y="267.9" width="40" height="14" rx="2" fill="#efc1c6"/>
-<rect class="ghost" x="346.0" y="291.9" width="40" height="14" rx="2"/>
+<rect class="band" style="--d:-258.2px;--delay:0.75s" x="346.0" y="291.2" width="40" height="14" rx="2" fill="#cfe0a8"/>
 <text class="lane" style="font-size:14px" x="76" y="446" text-anchor="middle" fill="#f4c879">Ladder</text>
 <text class="lane" style="font-size:14px" x="134" y="446" text-anchor="middle" fill="#c7b3d3">16S</text>
 <text class="lane" style="font-size:14px" x="192" y="446" text-anchor="middle" fill="#e0bfa6">18S</text>
 <text class="lane" style="font-size:14px" x="250" y="446" text-anchor="middle" fill="#ead08a">ITS</text>
 <text class="lane" style="font-size:14px" x="308" y="446" text-anchor="middle" fill="#efc1c6">COI</text>
-<text class="lane" style="font-size:14px" x="366" y="446" text-anchor="middle" fill="#6f8397">rbcL</text>
+<text class="lane" style="font-size:14px" x="366" y="446" text-anchor="middle" fill="#cfe0a8">rbcL</text>
 <text class="bp" style="font-size:12px" x="40.0" y="38" text-anchor="end">bp</text>
 </svg>
     <figcaption>
-      <span>Each lab is a lane. Bands sit where each gene runs by size; rbcL is outlined where its band will land.</span>
+      <span>Each lab is a lane. Each band sits where that gene, or its barcode region, runs by size.</span>
       <button class="gel-toggle" type="button" id="gel-toggle" aria-pressed="false">Pause</button>
     </figcaption>
   </figure>
@@ -164,9 +164,22 @@
       <span class="card-text">The barcode gene that tells animal species apart, from beetles to fish: a 658-base stretch of a mitochondrial gene.</span>
       <span class="card-go">Open COI Workbench <span aria-hidden="true">→</span></span>
     </a>
+    <a class="card c-rbcl" href="https://rbcl.pocketlab.fyi/" data-film="rbcl">
+      <span class="film"><span class="film-hint" aria-hidden="true">▶ Hover to play</span></span>
+      <span class="card-head"><img src="/img/rbcl-mark.svg" alt="" width="44" height="44"><span class="card-name">rbcL <span>Workbench</span></span></span>
+      <span class="card-who">Land plants</span>
+      <span class="card-text">The plant DNA barcode, read with matK as its companion: the 553-base rbcLa or the 822-base matK region, against 28,103 chloroplast references.</span>
+      <span class="card-go">Open rbcL Workbench <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="card card-soon">
+      <span class="soon-film" aria-hidden="true"></span>
+      <span class="card-head"><span class="soon-mark" aria-hidden="true"></span><span class="card-name">12S <span>Workbench</span></span></span>
+      <span class="card-who">Fish and other vertebrates</span>
+      <span class="card-text">A mitochondrial ribosomal gene used to detect vertebrates from environmental DNA. In the works.</span>
+      <span class="card-go">Coming next</span>
+    </div>
   </div>
-  <p class="next">Coming next: <strong>rbcL</strong> with <strong>matK</strong> for plants.</p>
-</section>
+  </section>
 
 <section id="barcodes" class="section wrap" aria-labelledby="bc-title">
   <div class="split">
@@ -473,6 +486,7 @@
       <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
       <li><a href="https://its.pocketlab.fyi/">ITS Workbench</a></li>
       <li><a href="https://coi.pocketlab.fyi/">COI Workbench</a></li>
+      <li><a href="https://rbcl.pocketlab.fyi/">rbcL Workbench</a></li>
     </ul>
     <p class="small">Runs in your browser. Sequences stay on your device. © 2026 pocketlab.fyi</p>
   </div>
