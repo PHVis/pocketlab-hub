@@ -225,3 +225,12 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .card-note { container-type: inline-size; }
 @container (max-width: 520px) { .its-map-w { display: none; } .its-map-s { display: block; } .note-cols { grid-template-columns: 1fr; } }
 @container (min-width: 521px) { .its-map-w { display: block; } .its-map-s { display: none; } }
+
+/* cytb lab; with nine labs the note takes its own full row in three columns, one cell in two */
+.c-cytb { --lab: #c2551f; --lab-text: #9a3f12; }
+@media (min-width: 1100px) { .card-note { grid-column: 1 / -1; } }
+@media (min-width: 700px) and (max-width: 1099px) { .card-note { grid-column: auto; } }
+@container (min-width: 900px) {
+  .note-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .note-in .note-cols { grid-template-columns: 1fr; margin-top: 0; }
+}

@@ -274,8 +274,8 @@
   // ---------- COI story: complex IV in the inner membrane ----------
   function coiFilm(o) {
     var crowd = makeCrowd(o.seed + 3, 30, [o.prot, '#6b7a88', o.prot2]);
-    var cx4 = makeCluster(o.seed, 30, 40, 150, 3, 6.8, [o.prot, o.prot2]);
-    var isCore = function (b) { return b.x * b.x / 900 + b.y * b.y / 1600 < .32; };
+    var cx4 = makeCluster(o.seed, o.rx || 30, 40, o.dimer ? 190 : 150, 3, 6.8, [o.prot, o.prot2]);
+    var isCore = o.dimer ? function (b) { var dx = Math.abs(b.x) - 20; return dx * dx / 140 + b.y * b.y / 700 < 1; } : function (b) { return b.x * b.x / 900 + b.y * b.y / 1600 < .32; };
     cx4.forEach(function (b) { if (isCore(b)) b.c = o.core; });
     var R = rng(o.seed + 9), protons = []; for (var i = 0; i < 14; i++) protons.push([R(), R() * 10 - 5]);
     var mt = []; for (var k = 0; k < 64; k++) mt.push(k / 64);
@@ -291,7 +291,7 @@
         var y = layer ? 108 : 76;
         for (var x = -20; x < W + 20; x += 6.4) {
           var yy = y + Math.sin(x * .05 + t * 1.2) * 2;
-          if (x > 126 && x < 194) continue;
+          if (Math.abs(x - 160) < (o.rx || 30) + 4) continue;
           ctx.globalAlpha = memA * .5; ctx.strokeStyle = o.lipid; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + Math.sin(x) * 1.5, yy + (layer ? -13 : 13)); ctx.stroke(); ctx.globalAlpha = 1;
           sphere(ctx, x, yy, 3, o.lipid, memA);
@@ -321,7 +321,7 @@
       });
       label(ctx, 'mtDNA', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
       // the COI gene and its 658 bp barcode region
-      geneBar(ctx, 30, 92, 260, 22, [{ w: 41, col: o.acc, text: '658 bp barcode region', glow: true }, { w: 59, col: o.cons, text: 'rest of COI' }], toGene * endFade, 12.2, t, '#ffffff');
+      geneBar(ctx, 30, 92, 260, 22, o.bar || [{ w: 41, col: o.acc, text: '658 bp barcode region', glow: true }, { w: 59, col: o.cons, text: 'rest of COI' }], toGene * endFade, 12.2, t, '#ffffff');
       caption(ctx, o.c1, t < 3.4 ? 1 - span(t, 3, 3.4) : 0, '#ffffff');
       caption(ctx, o.c2, span(t, 3.4, 3.8) * (1 - span(t, 7.4, 7.8)), '#ffffff');
       caption(ctx, o.c3, span(t, 7.8, 8.2) * (1 - span(t, 10.6, 11)), '#ffffff');
@@ -449,6 +449,9 @@
       c1: 'In a plant cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Plants: only ITS2, the shorter spacer' }); },
     'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
       c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); },
+    'cytb': function () { return coiFilm({ seed: 52, rx: 46, dimer: true, bg: '#1f120c', prot: '#8a7d74', prot2: '#6b5e55', core: '#9a5a3a', acc: '#e0753a', lipid: '#d1a98f', dnaA: '#c2551f', dnaB: '#f5c8ad', cons: '#553a2c',
+      bar: [{ w: 94, col: '#553a2c' }, { w: 304, col: '#e0753a', text: 'Kocher', glow: true }, { w: 467, col: '#f5c8ad', text: 'mcb', glow: true }, { w: 276, col: '#553a2c', text: 'cytb · 1,141 bp' }],
+      c1: 'Complex III passes electrons along the inner membrane', c2: 'Each half holds a cytochrome b, the subunit the lab reads', c3: 'cytb is encoded on the mitochondrion\'s own DNA', c4: 'cytb gene · the Kocher and mcb fragments' }); },
     '12s': function () { return rrnaFilm({ seed: 12, bg: '#0d2430', prot: '#7f98a3', prot2: '#5c7480', rna: '#7fc7c0', rna2: '#1d8f8c', acc: '#4fd1c5', mrna: '#a6c3d2', pep: '#e8c07a', dnaA: '#1d8f8c', dnaB: '#a9dcd6', cons: '#2f4f5c',
       bigName: 'large subunit (39S)', smallName: 'small subunit (28S)',
       segs: [[247, false], [171, true, 'MiFish'], [28, false], [100, true, '12S-V5'], [303, false], [69, true, 'Teleo'], [36, false]],
