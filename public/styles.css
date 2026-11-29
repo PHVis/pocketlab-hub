@@ -90,7 +90,8 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 
 /* Lab cards, as on the lab sites: white, thin coloured top rule */
 .cards { display: grid; gap: 24px; margin-top: 40px; }
-@media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+@media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .cards { grid-template-columns: repeat(4, 1fr); gap: 28px; } }
 .card { display: flex; flex-direction: column; padding: 28px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--lab); text-decoration: none; transition: box-shadow .2s ease, transform .2s ease; }
 .card:hover { box-shadow: 0 10px 30px rgba(29, 42, 54, .08); transform: translateY(-2px); }
 .card-head { display: flex; align-items: center; gap: 14px; }
@@ -103,6 +104,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .c-16s { --lab: #8c6b9c; --lab-text: #6e5180; }
 .c-18s { --lab: #b07a58; --lab-text: #8a5a3c; }
 .c-its { --lab: #a78026; --lab-text: #7d5f17; }
+.c-coi { --lab: #b0394c; --lab-text: #8f2b3c; }
 .next { margin-top: 28px; color: var(--muted); }
 .next strong { color: var(--text); font-weight: 600; }
 
