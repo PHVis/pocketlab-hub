@@ -1,0 +1,361 @@
+// Card films: each lab card shows its gene at work in the cell, then traces the path
+// back to the gene the lab reads. Drawn on a canvas, played only while the card is
+// hovered (or, on touch screens, while it sits mid-screen). Reduced motion: still frame.
+(function () {
+  'use strict';
+  var W = 320, H = 180;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- small maths ----------
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+  function span(t, a, b) { return ease((t - a) / (b - a)); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function rng(seed) { var s = seed % 2147483647; if (s <= 0) s += 2147483646; return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+  function hex(c) { if (c.charAt(0) === 'r') return c.match(/\d+/g).slice(0, 3).map(Number); c = c.replace('#', ''); return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)]; }
+  function mix(a, b, p) { var x = hex(a), y = hex(b); return 'rgb(' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * p); }).join(',') + ')'; }
+  function mixHex(a, b, p) { var x = hex(a), y = hex(b); return '#' + x.map(function (v, i) { return ('0' + Math.round(v + (y[i] - v) * p).toString(16)).slice(-2); }).join(''); }
+
+  // ---------- drawing primitives ----------
+  function sphere(ctx, x, y, r, col, a) {
+    if (a <= 0.01 || r <= 0) return;
+    var g = ctx.createRadialGradient(x - r * .38, y - r * .42, r * .08, x, y, r);
+    g.addColorStop(0, mix(col, '#ffffff', .55));
+    g.addColorStop(.55, col);
+    g.addColorStop(1, mix(col, '#000000', .55));
+    ctx.globalAlpha = a; ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  // A molecular surface: many overlapping shaded spheres inside an ellipse.
+  function makeCluster(seed, rx, ry, n, rmin, rmax, cols) {
+    var R = rng(seed), out = [];
+    for (var i = 0; i < n; i++) {
+      var ang = R() * 6.2832, d = Math.sqrt(R());
+      var r = lerp(rmin, rmax, R());
+      out.push({ x: Math.cos(ang) * d * (rx - r * .5), y: Math.sin(ang) * d * (ry - r * .5), r: r, c: cols[Math.floor(R() * cols.length)], ph: R() * 6.28, out: R() });
+    }
+    out.sort(function (a, b) { return a.r - b.r; });
+    return out;
+  }
+  function drawCluster(ctx, cl, cx, cy, s, a, t, opts) {
+    opts = opts || {};
+    for (var i = 0; i < cl.length; i++) {
+      var b = cl[i], j = Math.sin(t * 1.7 + b.ph) * .35;
+      var spread = opts.spread ? opts.spread * b.out : 0;
+      var ox = b.x * (1 + spread), oy = b.y * (1 + spread);
+      var alpha = a * (opts.fadeOf ? opts.fadeOf(b) : 1);
+      sphere(ctx, cx + (ox + j) * s, cy + (oy + j * .6) * s, b.r * s, opts.colOf ? opts.colOf(b) : b.c, alpha);
+    }
+  }
+  // A strand of beads (RNA, protein chain).
+  function beads(ctx, pts, r, col, a, line) {
+    if (a <= 0.01) return;
+    ctx.globalAlpha = a * .7; ctx.strokeStyle = line || col; ctx.lineWidth = r * .7; ctx.lineJoin = 'round';
+    ctx.beginPath(); pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
+    ctx.globalAlpha = 1;
+    pts.forEach(function (p) { sphere(ctx, p[0], p[1], p[2] || r, p[3] || col, a); });
+  }
+  function foldedPath(seed, n, cx, cy, rad, step) {
+    var R = rng(seed), pts = [], x = cx, y = cy, ang = R() * 6.28;
+    for (var i = 0; i < n; i++) {
+      ang += (R() - .5) * 2.2;
+      var nx = x + Math.cos(ang) * step, ny = y + Math.sin(ang) * step;
+      if ((nx - cx) * (nx - cx) / (rad * rad) + (ny - cy) * (ny - cy) / (rad * rad * .45) > 1) { ang += 3.14; nx = x + Math.cos(ang) * step; ny = y + Math.sin(ang) * step; }
+      x = nx; y = ny; pts.push([x, y]);
+    }
+    return pts;
+  }
+  function interpPath(A, B, p) { return A.map(function (a, i) { return [lerp(a[0], B[i][0], p), lerp(a[1], B[i][1], p)]; }); }
+  function linePath(n, x0, x1, y, wob, t) { var o = []; for (var i = 0; i < n; i++) { var x = lerp(x0, x1, i / (n - 1)); o.push([x, y + Math.sin(i * .7 + t * 2) * wob]); } return o; }
+
+  // DNA double helix along x, flattening to a bar as flat -> 1.
+  function helix(ctx, x0, x1, y, amp, phase, cA, cB, a, flat, hl) {
+    if (a <= 0.01) return;
+    amp *= (1 - flat);
+    var steps = Math.round((x1 - x0) / 2.2);
+    for (var pass = 0; pass < 2; pass++) {
+      for (var i = 0; i < steps; i++) {
+        var x = lerp(x0, x1, i / steps), k = (x - x0) * .11 + phase;
+        var s1 = Math.sin(k), s2 = Math.sin(k + 3.1416), c1 = Math.cos(k);
+        var front = c1 > 0;
+        if ((pass === 0) === front) continue;
+        var inHl = hl && x >= hl[0] && x <= hl[1];
+        if (i % 4 === 0) {
+          ctx.globalAlpha = a * (front ? .7 : .3); ctx.strokeStyle = inHl ? hl[2] : mix(cB, '#ffffff', .3); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(x, y + s1 * amp); ctx.lineTo(x, y + s2 * amp); ctx.stroke();
+        }
+        var shade = front ? 1 : .45;
+        sphere(ctx, x, y + s1 * amp, 1.9, inHl ? hl[2] : cA, a * shade);
+        sphere(ctx, x, y + s2 * amp, 1.9, inHl ? hl[2] : cB, a * (front ? .45 : 1) * .9);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function caption(ctx, text, a, col) {
+    if (a <= 0.01) return;
+    ctx.globalAlpha = a; ctx.font = '600 11px "DM Sans", system-ui, sans-serif';
+    ctx.fillStyle = col; ctx.textBaseline = 'alphabetic';
+    var w = ctx.measureText(text).width;
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(10, H - 29, w + 14, 20);
+    ctx.fillStyle = col; ctx.fillText(text, 17, H - 15);
+    ctx.globalAlpha = 1;
+  }
+  function label(ctx, text, x, y, col, a, size, align) {
+    if (a <= 0.01) return;
+    ctx.globalAlpha = a; ctx.font = '600 ' + (size || 9) + 'px "DM Sans", system-ui, sans-serif';
+    ctx.fillStyle = col; ctx.textAlign = align || 'center'; ctx.fillText(text, x, y); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  }
+  // Gene bar with segments: [{w, col, text, glow}]
+  function geneBar(ctx, x, y, w, h, segs, a, t0, t, ink) {
+    if (a <= 0.01) return;
+    var total = segs.reduce(function (s, g) { return s + g.w; }, 0), cx = x;
+    segs.forEach(function (g, i) {
+      var sw = g.w / total * w;
+      var lit = g.glow ? span(t, t0 + i * .07, t0 + i * .07 + .4) : 0;
+      ctx.globalAlpha = a; ctx.fillStyle = g.glow ? mix(g.col, '#ffffff', .25 * (1 - lit)) : g.col;
+      ctx.fillRect(cx, y, sw + .5, h);
+      if (g.glow && lit > 0) { ctx.globalAlpha = a * lit * .5; ctx.shadowColor = g.col; ctx.shadowBlur = 10; ctx.fillRect(cx, y, sw, h); ctx.shadowBlur = 0; }
+      if (g.text) label(ctx, g.text, cx + sw / 2, y + h + 12, ink, a * (g.glow ? .5 + .5 * lit : .8), 8.5);
+      cx += sw;
+    });
+    ctx.globalAlpha = a; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h); ctx.globalAlpha = 1;
+  }
+
+  // ---------- the cell interior: dark, crowded, drifting ----------
+  function makeCrowd(seed, n, cols) {
+    var R = rng(seed), o = [];
+    for (var i = 0; i < n; i++) o.push({ x: R() * W, y: R() * H, r: 2 + R() * 9, z: R(), c: cols[Math.floor(R() * cols.length)], vx: (R() - .5) * 4, vy: (R() - .5) * 3, ph: R() * 6.28 });
+    return o.sort(function (a, b) { return a.z - b.z; });
+  }
+  function backdrop(ctx, base, crowd, t, zoom) {
+    var g = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * .75);
+    g.addColorStop(0, mix(base, '#ffffff', .1)); g.addColorStop(1, mix(base, '#000000', .55));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    crowd.forEach(function (p) {
+      var depth = .3 + p.z * .7, z = 1 + (zoom - 1) * depth;
+      var x = ((p.x + p.vx * t * depth + Math.sin(t * .5 + p.ph) * 3) % (W + 40) + W + 40) % (W + 40) - 20;
+      var y = ((p.y + p.vy * t * depth + Math.cos(t * .4 + p.ph) * 2) % (H + 40) + H + 40) % (H + 40) - 20;
+      x = W / 2 + (x - W / 2) * z; y = H / 2 + (y - H / 2) * z;
+      sphere(ctx, x, y, p.r * depth * z, p.c, .12 + .22 * p.z);
+    });
+    // soft vignette and grain-free haze for depth of field
+    var v = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .7);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  }
+
+  // ---------- rRNA story (16S and 18S) ----------
+  function rrnaFilm(o) {
+    var big = makeCluster(o.seed, 50, 30, 120, 3.4, 7.5, [o.prot, o.prot2, o.rna, o.rna2]);
+    var small = makeCluster(o.seed + 7, 40, 17, 80, 3, 6.4, [o.prot, o.prot2, o.rna, o.rna, o.rna2]);
+    var crowd = makeCrowd(o.seed + 3, 46, [o.prot, o.prot2, o.rna2, '#6b7a88']);
+    var fold = foldedPath(o.seed + 11, 46, 160, 96, 34, 6);
+    var straight = linePath(46, 26, 294, 96, 0, 0);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var split = span(t, 2.6, 4.6), strip = span(t, 4.8, 6.6), unfold = span(t, 6.4, 8.4);
+      var back = span(t, 8.6, 10.6), toGene = span(t, 10.8, 12.4), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + split * .25 + strip * .2;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      // mRNA threading through, peptide growing out of the large subunit
+      var mA = (1 - split) * endFade;
+      var m = []; for (var i = 0; i < 40; i++) { var x = -10 + i * 9 - (t * 9 % 9); m.push([x, 110 + Math.sin(i * .6 + t) * 2]); }
+      beads(ctx, m, 1.8, o.mrna, mA * .9);
+      var pep = []; var plen = Math.min(18, 4 + t * 5);
+      for (var k = 0; k < plen; k++) pep.push([160 + k * 5 + Math.sin(k * .9 + t * 1.5) * 4, 62 - k * 3.2 + Math.cos(k * .7 + t) * 3, 2.4, k % 3 ? o.pep : mix(o.pep, '#ffffff', .3)]);
+      beads(ctx, pep, 2.4, o.pep, mA * .95);
+      // large subunit drifts away, small one comes forward
+      var by = 76 - split * 70, bs = 1 - split * .2;
+      drawCluster(ctx, big, 160 + split * 40, by, bs, (1 - split * .8) * (1 - back) * endFade, t);
+      var sx = 160, sy = lerp(112, 96, split), ss = lerp(1, 1.7, split);
+      var isRna = function (b) { return b.c === o.rna || b.c === o.rna2; };
+      drawCluster(ctx, small, sx, sy, ss, (1 - unfold) * endFade, t, {
+        spread: strip * 1.6,
+        fadeOf: function (b) { return isRna(b) ? 1 - strip * .85 : 1 - strip; },
+        colOf: function (b) { return isRna(b) ? mix(b.c, o.acc, strip * .8) : b.c; }
+      });
+      // the rRNA itself: folded inside the subunit, then unfolding into a strand
+      var rnaA = strip * (1 - back * .85) * (1 - toGene) * endFade;
+      var pts = interpPath(fold, straight, unfold);
+      if (back > 0) pts = pts.map(function (p, i) { var q = i / pts.length; return [lerp(p[0], lerp(26, 294, q), back), lerp(p[1], 112, back)]; });
+      beads(ctx, pts.map(function (p, i) { return [p[0], p[1] + Math.sin(i * .5 + t * 2) * unfold * 1.5]; }), 2.3, o.acc, rnaA);
+      // back to the gene: the DNA it was copied from
+      var hA = back * endFade;
+      helix(ctx, 0, W, 112, 7, t * 2.2, o.dnaA, o.dnaB, hA * (1 - toGene * .9), toGene * .8, [26, 294, o.acc]);
+      // final close-up: the gene and its variable regions
+      var segs = []; for (var v = 0; v < 9; v++) { segs.push({ w: 2, col: o.cons }); segs.push({ w: 1.6, col: o.acc, text: 'V' + (v + 1), glow: true }); }
+      segs.push({ w: 2, col: o.cons });
+      geneBar(ctx, 26, 98, 268, 22, segs, toGene * endFade, 12.4, t, '#ffffff');
+      // captions
+      caption(ctx, o.c1, (1 - span(t, 2.4, 2.8)) * (t < 2.8 ? 1 : 0) + 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 2.8, 3.2) * (1 - span(t, 4.8, 5.2)), '#ffffff');
+      caption(ctx, o.c3, span(t, 5.2, 5.6) * (1 - span(t, 8.6, 9)), '#ffffff');
+      caption(ctx, o.c4, span(t, 9, 9.4) * (1 - span(t, 10.8, 11.2)), '#ffffff');
+      caption(ctx, o.c5, span(t, 11.2, 11.6) * endFade, '#ffffff');
+      if (t < 2.6 || split > 0) { label(ctx, o.bigName, 160 + split * 40 + 56, by - 28, '#ffffff', (1 - split) * .85 * span(t, .4, 1), 8.5, 'left'); label(ctx, o.smallName, sx + 52 * ss / 1.2 + 4, sy + 26, '#ffffff', (span(t, .4, 1) * (1 - strip)) * .85, 8.5, 'left'); }
+    } };
+  }
+
+  // ---------- ITS story: the spacers are cut out of the pre-rRNA ----------
+  function itsFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 46, [o.prot, o.prot2, '#6b7a88', o.rna2]);
+    var segs = [['18S', 56, o.rna], ['ITS1', 30, o.acc], ['5.8S', 22, o.rna2], ['ITS2', 30, o.acc], ['28S', 72, o.rna]];
+    var R = rng(o.seed + 5), frag = []; for (var i = 0; i < 60; i++) frag.push([R() * 6.28, 10 + R() * 50, R()]);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var cut = span(t, 3.4, 5.4), away = span(t, 5.2, 7.6), back = span(t, 8.4, 10.4), toGene = span(t, 10.8, 12.4), endFade = 1 - span(t, 14.3, 15);
+      backdrop(ctx, o.bg, crowd, t, 1 + away * .2);
+      // the long pre-rRNA transcript, gently waving
+      var total = segs.reduce(function (s, g) { return s + g[1]; }, 0), n = 70, x0 = 30, x1 = 290;
+      var acc = 0, segOf = [];
+      segs.forEach(function (g, gi) { var c = Math.round(g[1] / total * n); for (var k = 0; k < c; k++) segOf.push(gi); });
+      var pts = [];
+      for (var b = 0; b < segOf.length; b++) {
+        var gi = segOf[b], q = b / segOf.length, x = lerp(x0, x1, q), y = 84 + Math.sin(q * 9 + t * 1.6) * 6 * (1 - back);
+        var isSpacer = gi === 1 || gi === 3;
+        var dx = 0, dy = 0, a = 1;
+        if (isSpacer) { dy = cut * 18 + away * 30; a = 1 - away; }
+        else { var dir = gi === 0 ? -1 : gi === 4 ? 1 : 0; dx = dir * away * 26; dy = gi === 2 ? -away * 20 : -away * 6; }
+        pts.push([x + dx, y + dy, 2.4, segs[gi][2], a]);
+      }
+      // draw kept parts and spacers as separate strands so the cuts show
+      var runs = []; pts.forEach(function (p, i) { var g = segOf[i]; if (!runs.length || runs[runs.length - 1].g !== g) runs.push({ g: g, p: [] }); runs[runs.length - 1].p.push(p); });
+      var rnaA = (1 - back) * endFade;
+      runs.forEach(function (r) {
+        var a = r.p[0][4] * rnaA; beads(ctx, r.p.map(function (p) { return [p[0], p[1], p[2], p[3]]; }), 2.4, r.p[0][3], a);
+      });
+      // discarded spacers fall apart into fragments
+      frag.forEach(function (f, i) {
+        var a = away * (1 - span(t, 7.6, 8.6)) * endFade; if (a <= .01) return;
+        var cx = i % 2 ? 118 : 154, cy = 110 + away * 20;
+        sphere(ctx, cx + Math.cos(f[0]) * f[1] * away * .6, cy + Math.sin(f[0]) * f[1] * away * .35 + f[2] * 8, 1.4 + f[2], o.acc, a * .8);
+      });
+      // labels on the transcript
+      var lab = (1 - span(t, 3.2, 3.6)) * span(t, .3, .9);
+      var lx = x0; segs.forEach(function (g) { var w = g[1] / total * (x1 - x0); label(ctx, g[0], lx + w / 2, 70, g[2] === o.acc ? o.accLight : '#ffffff', lab * .9, 8.5); lx += w; });
+      // back to the rDNA it came from
+      helix(ctx, 0, W, 104, 7, t * 2.2, o.dnaA, o.dnaB, back * endFade * (1 - toGene * .9), toGene * .8, [30 + 56 / total * 260, 30 + 138 / total * 260, o.acc]);
+      geneBar(ctx, 30, 92, 260, 22, [
+        { w: 6, col: o.cons, text: '18S' }, { w: 18, col: o.acc, text: 'ITS1', glow: true }, { w: 10, col: o.cons, text: '5.8S' },
+        { w: 18, col: o.acc, text: 'ITS2', glow: true }, { w: 6, col: o.cons, text: '28S' }], toGene * endFade, 12.3, t, '#ffffff');
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 8, 8.4)), '#ffffff');
+      caption(ctx, o.c3, span(t, 8.4, 8.8) * (1 - span(t, 10.8, 11.2)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11.2, 11.6) * endFade, '#ffffff');
+    } };
+  }
+
+  // ---------- COI story: complex IV in the inner membrane ----------
+  function coiFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 30, [o.prot, '#6b7a88', o.prot2]);
+    var cx4 = makeCluster(o.seed, 30, 40, 150, 3, 6.8, [o.prot, o.prot2]);
+    var isCore = function (b) { return b.x * b.x / 900 + b.y * b.y / 1600 < .32; };
+    cx4.forEach(function (b) { if (isCore(b)) b.c = o.core; });
+    var R = rng(o.seed + 9), protons = []; for (var i = 0; i < 14; i++) protons.push([R(), R() * 10 - 5]);
+    var mt = []; for (var k = 0; k < 64; k++) mt.push(k / 64);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.2, 5), peel = span(t, 5.2, 7), back = span(t, 7.8, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .35;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      // inner membrane: two layers of lipid heads with tails between
+      var memA = (1 - back) * endFade * (1 - peel * .6);
+      for (var layer = 0; layer < 2; layer++) {
+        var y = layer ? 108 : 76;
+        for (var x = -20; x < W + 20; x += 6.4) {
+          var yy = y + Math.sin(x * .05 + t * 1.2) * 2;
+          if (x > 126 && x < 194) continue;
+          ctx.globalAlpha = memA * .5; ctx.strokeStyle = o.lipid; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + Math.sin(x) * 1.5, yy + (layer ? -13 : 13)); ctx.stroke(); ctx.globalAlpha = 1;
+          sphere(ctx, x, yy, 3, o.lipid, memA);
+        }
+      }
+      label(ctx, 'intermembrane space', 300, 52, '#ffffff', memA * .6 * (1 - focus), 8, 'right');
+      label(ctx, 'matrix', 300, 138, '#ffffff', memA * .6 * (1 - focus), 8, 'right');
+      // protons pumped across, oxygen turned into water
+      protons.forEach(function (p, i) {
+        var ph = ((t * .45 + p[0]) % 1), a = Math.sin(ph * 3.14) * memA;
+        var x = 160 + p[1] + Math.sin(ph * 6 + i) * 3, y = lerp(142, 40, ph);
+        sphere(ctx, x, y, 2.1, '#ffd36b', a * .95);
+      });
+      // complex IV, with COI (the core) lighting up
+      drawCluster(ctx, cx4, 160, 92, 1, (1 - span(t, 7, 8)) * endFade, t, {
+        spread: peel * .55,
+        fadeOf: function (b) { return isCore(b) ? 1 : 1 - peel * .9; },
+        colOf: function (b) { return isCore(b) ? mix(o.core, o.acc, focus) : mix(b.c, '#5b6672', focus * .5); }
+      });
+      ctx.restore();
+      // back to the mitochondrial genome: a small circle of DNA
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 92, rr = 46;
+      mt.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .25, inCoi = q > .05 && q < .14;
+        var r = rr + Math.sin(i * 1.3 + t * 2) * .8;
+        sphere(ctx, rcx + Math.cos(ang) * r, rcy + Math.sin(ang) * r * .82, 2.4, inCoi ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'mtDNA', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      // the COI gene and its 658 bp barcode region
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 41, col: o.acc, text: '658 bp barcode region', glow: true }, { w: 59, col: o.cons, text: 'rest of COI' }], toGene * endFade, 12.2, t, '#ffffff');
+      caption(ctx, o.c1, t < 3.4 ? 1 - span(t, 3, 3.4) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.4, 3.8) * (1 - span(t, 7.4, 7.8)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.8, 8.2) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
+  var FILMS = {
+    '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
+      bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
+      c1: 'A bacterial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 16S rRNA', c4: 'Traced back to the DNA it is copied from', c5: '16S gene · nine variable regions' }); },
+    '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
+      bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
+      c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
+    'its': function () { return itsFilm({ seed: 31, bg: '#211b10', prot: '#8c8572', prot2: '#6b6553', rna: '#ece2c6', rna2: '#cfc2a0', acc: '#e09a1e', accLight: '#f1cf7c', dnaA: '#a78026', dnaB: '#ead08a', cons: '#5a4f38',
+      c1: 'In the nucleolus, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'ITS1 and ITS2 · the fungal barcode' }); },
+    'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
+      c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); }
+  };
+
+  // ---------- players ----------
+  function Player(card, key) {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'film-canvas'; canvas.setAttribute('aria-hidden', 'true');
+    var slot = card.querySelector('.film'); slot.appendChild(canvas);
+    var film = FILMS[key](), ctx = canvas.getContext('2d'), raf = 0, start = 0, playing = false, offset = 0;
+    function size() {
+      var r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.width * H / W * d);
+      draw(offset);
+    }
+    function draw(t) {
+      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      ctx.clearRect(0, 0, W, H); film.draw(ctx, t);
+    }
+    function frame(now) {
+      if (!playing) return;
+      var t = ((now - start) / 1000) % film.T; offset = t; draw(t); raf = requestAnimationFrame(frame);
+    }
+    this.play = function () { if (playing || reduce) return; playing = true; card.classList.add('is-playing'); start = performance.now() - offset * 1000; raf = requestAnimationFrame(frame); };
+    this.stop = function () { if (!playing) return; playing = false; cancelAnimationFrame(raf); card.classList.remove('is-playing'); offset = 0; draw(0); };
+    window.addEventListener('resize', size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    size();
+  }
+
+  var touch = window.matchMedia && matchMedia('(hover: none)').matches;
+  var players = [];
+  document.querySelectorAll('.card[data-film]').forEach(function (card) {
+    var p = new Player(card, card.getAttribute('data-film'));
+    players.push(p);
+    if (!touch) {
+      card.addEventListener('mouseenter', p.play); card.addEventListener('mouseleave', p.stop);
+      card.addEventListener('focus', p.play); card.addEventListener('blur', p.stop);
+    }
+    card._player = p;
+  });
+  if (touch && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var p = e.target._player; e.isIntersecting ? p.play() : p.stop(); }); }, { rootMargin: '-30% 0px -30% 0px' });
+    document.querySelectorAll('.card[data-film]').forEach(function (c) { io.observe(c); });
+  }
+  window.__films = { players: players, FILMS: FILMS };
+})();
