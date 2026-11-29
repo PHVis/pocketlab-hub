@@ -105,6 +105,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .c-18s { --lab: #b07a58; --lab-text: #8a5a3c; }
 .c-its { --lab: #a78026; --lab-text: #7d5f17; }
 .c-coi { --lab: #b0394c; --lab-text: #8f2b3c; }
+.c-12s { --lab: #1d8f8c; --lab-text: #167370; }
 .c-rbcl { --lab: #4f7f25; --lab-text: #3e651c; }
 .card-soon { --lab: #c9c2b4; --lab-text: #6b7580; background: transparent; border-style: dashed; border-top-style: solid; }
 .card-soon:hover { box-shadow: none; transform: none; }

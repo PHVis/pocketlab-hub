@@ -183,8 +183,8 @@
       var hA = back * endFade;
       helix(ctx, 0, W, 112, 7, t * 2.2, o.dnaA, o.dnaB, hA * (1 - toGene * .9), toGene * .8, [26, 294, o.acc]);
       // final close-up: the gene and its variable regions
-      var segs = []; for (var v = 0; v < 9; v++) { segs.push({ w: 2, col: o.cons }); segs.push({ w: 1.6, col: o.acc, text: 'V' + (v + 1), glow: true }); }
-      segs.push({ w: 2, col: o.cons });
+      var segs = o.segs ? o.segs.map(function (g) { return { w: g[0], col: g[1] ? o.acc : o.cons, text: g[2], glow: g[1] }; }) : [];
+      if (!o.segs) { for (var v = 0; v < 9; v++) { segs.push({ w: 2, col: o.cons }); segs.push({ w: 1.6, col: o.acc, text: 'V' + (v + 1), glow: true }); } segs.push({ w: 2, col: o.cons }); }
       geneBar(ctx, 26, 98, 268, 22, segs, toGene * endFade, 12.4, t, '#ffffff');
       // captions
       caption(ctx, o.c1, (1 - span(t, 2.4, 2.8)) * (t < 2.8 ? 1 : 0) + 0, '#ffffff');
@@ -370,6 +370,10 @@
       c1: 'In the nucleolus, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'ITS1 and ITS2 · the fungal barcode' }); },
     'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
       c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); },
+    '12s': function () { return rrnaFilm({ seed: 12, bg: '#0d2430', prot: '#7f98a3', prot2: '#5c7480', rna: '#7fc7c0', rna2: '#1d8f8c', acc: '#4fd1c5', mrna: '#a6c3d2', pep: '#e8c07a', dnaA: '#1d8f8c', dnaB: '#a9dcd6', cons: '#2f4f5c',
+      bigName: 'large subunit (39S)', smallName: 'small subunit (28S)',
+      segs: [[247, false], [171, true, 'MiFish'], [28, false], [100, true, '12S-V5'], [303, false], [69, true, 'Teleo'], [36, false]],
+      c1: 'A mitochondrial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 12S rRNA', c4: 'Traced back to the mitochondrion\'s own DNA', c5: '12S gene · MiFish, 12S-V5 and Teleo regions' }); },
     'rbcl': function () { return rbclFilm({ seed: 61, bg: '#142012', prot: '#86917a', prot2: '#687358', core: '#5d8a3a', acc: '#a6d46a', thy: '#3f6b2a', dnaA: '#4f7f25', dnaB: '#cfe0a8', cons: '#3a4a2c',
       c1: 'RuBisCO fixes carbon dioxide in the chloroplast', c2: 'Its eight large subunits are rbcL', c3: 'rbcL is encoded on the chloroplast\'s own DNA', c4: 'rbcL gene · the 553 bp rbcLa barcode' }); }
   };
