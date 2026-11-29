@@ -44,7 +44,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .nav { display: flex; gap: 32px; font-size: 1rem; font-weight: 500; }
 .nav a { text-decoration: none; color: #c9d2db; padding: 8px 0; }
 .nav a:hover { color: #fff; }
-@media (max-width: 560px) { .nav { gap: 18px; } .nav li:nth-child(n+2) { display: none; } .brand img { height: 30px; } .topbar-row { min-height: 64px; } }
+@media (max-width: 560px) { .nav { gap: 18px; } .nav li:nth-child(2), .nav li:nth-child(3) { display: none; } .brand img { height: 30px; } .topbar-row { min-height: 64px; } }
 
 /* Type */
 .eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--marigold-text); margin-bottom: 18px; }
@@ -182,3 +182,38 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .its-map-s { display: none; }
 .its-map-s .seg-t, .its-map-s .br-t { font-size: 15px; }
 @media (max-width: 559px) { .its-map-w { display: none; } .its-map-s { display: block; } }
+
+/* About page: what every lab shares */
+.about-toc { display: grid; gap: 0 28px; margin-top: 44px; border-top: 1px solid var(--ink); }
+@media (min-width: 760px) { .about-toc { grid-template-columns: repeat(5, 1fr); } }
+.about-toc a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+.about-toc a:hover { color: var(--marigold-text); }
+.about-toc span { font-family: var(--mono); font-size: .8125rem; color: var(--marigold-text); }
+.about-lead { max-width: 44em; }
+.about-cols { display: grid; gap: 0 40px; margin-top: 40px; }
+@media (min-width: 760px) { .about-cols { grid-template-columns: 1fr 1fr; } }
+.about-cols > div { padding: 24px 0 28px; border-top: 1px solid var(--ink); }
+.about-cols p { margin-top: 10px; color: var(--muted); }
+.about-cols strong { color: var(--text); font-weight: 600; }
+.about-notes { margin-top: 32px; }
+.about-methods { margin: 40px 0 0; border-top: 1px solid var(--ink); }
+.about-methods > div { display: grid; gap: 6px 40px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .about-methods > div { grid-template-columns: 16rem 1fr; } }
+.about-methods dt { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; }
+.about-methods dd { margin: 0; max-width: 48em; color: var(--muted); }
+.about-methods details { margin-top: 12px; }
+.about-methods summary { cursor: pointer; font-family: var(--mono); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--marigold-text); }
+.about-methods details p { margin-top: 10px; font-size: 1rem; }
+.page-about a:not(.btn):not(.brand):not(.card) { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.about-list { margin-top: 12px; }
+.about-list li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
+.about-list li:last-child { border-bottom: 0; }
+.about-list a { color: var(--text); font-weight: 600; }
+.about-maker { display: flex; align-items: center; gap: 28px; margin-top: 8px; padding: 32px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.about-maker img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
+.about-maker .lead { margin-top: 6px; }
+.about-linkedin { display: inline-block; margin-top: 10px; font-weight: 600; color: #0a66c2; }
+@media (max-width: 559px) { .about-maker { flex-direction: column; align-items: flex-start; gap: 18px; } }
+.nav a[aria-current="page"] { color: #fff; }
+.tools-more { margin-top: 28px; color: var(--muted); }
+.tools-more a { color: var(--text); font-weight: 600; }

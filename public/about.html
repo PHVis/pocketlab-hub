@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About pocketlab · How the labs work, methods and credits</title>
+<meta name="description" content="What every pocketlab lab shares: analysis in your browser, saving projects, how to read the results, the alignment, tree, folding and primer methods, and the credits for the engines behind them.">
+<meta name="theme-color" content="#1d2a36">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/pocketlab-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://pocketlab.fyi/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pocketlab">
+<meta property="og:title" content="About pocketlab">
+<meta property="og:description" content="How the labs work, how to read their results, the shared methods and the credits.">
+<meta property="og:url" content="https://pocketlab.fyi/about">
+<meta property="og:image" content="https://pocketlab.fyi/pocketlab-social-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pocketlab: molecular biology labs that run in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page-about">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="138" height="36"></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#labs">Labs</a></li>
+        <li><a href="/#barcodes">Barcodes</a></li>
+        <li><a href="/#tools">Tools</a></li>
+        <li><a href="/about" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="about-title">
+  <p class="eyebrow">About pocketlab</p>
+  <h1 id="about-title">One workbench, many genes.</h1>
+  <p class="sub">What every lab shares, written down once.</p>
+  <p class="intro">Each lab is built for one gene: its reference library, its regions, its primers. Everything else is the same from lab to lab, and lives here: how the labs handle your data, how to read what they predict, the methods behind each tool, and who to credit.</p>
+  <ul class="about-toc" aria-label="On this page">
+    <li><a href="#how"><span>01</span>How the labs work</a></li>
+    <li><a href="#reading"><span>02</span>Reading the results</a></li>
+    <li><a href="#methods"><span>03</span>Shared methods</a></li>
+    <li><a href="#credits"><span>04</span>Credits &amp; licences</a></li>
+    <li><a href="#maker"><span>05</span>Who makes pocketlab</a></li>
+  </ul>
+</section>
+
+<section id="how" class="section wrap" aria-labelledby="how-title">
+  <p class="eyebrow">01 · How the labs work</p>
+  <h2 id="how-title">Your sequences stay with you.</h2>
+  <div class="about-cols">
+    <div>
+      <h3>Analysis runs in your browser</h3>
+      <p>Typed and uploaded sequences are processed on your own device, without being sent to a sequence-analysis server. The labs download their software and reference data over the network, then do the work locally. No account is needed to use the analysis tools.</p>
+    </div>
+    <div>
+      <h3>Save the project before you leave</h3>
+      <p>The active workspace is held in browser memory, with no automatic cloud storage. Use <strong>Project · Save / open</strong> in a lab's top bar to download a project file to your computer, and save before closing or refreshing the page.</p>
+    </div>
+    <div>
+      <h3>What a project holds</h3>
+      <p>Sequences, named primers, alignments, phylogeny results, tool settings and saved primer-pair comparison reports. Structures and region mapping are recalculated when needed. Opening a project asks before replacing the current workspace.</p>
+    </div>
+    <div>
+      <h3>Sharing a result</h3>
+      <p>Export single figures and analysis files from the tool that made them. Project and export files contain the sequence data and names you chose to include, nothing more.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reading" class="section wrap" aria-labelledby="reading-title">
+  <p class="eyebrow">02 · Reading the results</p>
+  <h2 id="reading-title">A prediction tells you where to look next.</h2>
+  <p class="lead about-lead">A sequence match, a favourable folding energy or a supported branch answers one computational question. How a primer performs at the bench, or which organism a sequence came from, needs more evidence.</p>
+  <div class="tools about-notes">
+    <div><h3>Coverage describes the library</h3><p>Percentages depend on the references assessed and your screening settings. Unresolved bases at a primer site are left out of confirmed matches, and a missing stretch of a reference can hide a binding site.</p></div>
+    <div><h3>Structure is a model</h3><p>RNA folds, DNA hairpins, primer interactions and melting temperatures are estimates under the stated model and conditions. A low site Tm is a flag to look at; it does not remove a sequence match from coverage.</p></div>
+    <div><h3>A tree has limits</h3><p>Close relatives can share identical sequences for a gene; each lab says where its gene runs out of resolution. Alignment quality and model assumptions shape the tree, and SH-like branch support is not traditional bootstrap support.</p></div>
+    <div><h3>Coordinates</h3><p>Coordinates are 1-based and inclusive, on each lab's own reference. Primer positions run 5′ to 3′ along the entered primer. Hybridization diagrams follow the reference coordinates, so a reverse primer's 3′ end is on the left.</p></div>
+  </div>
+</section>
+
+<section id="methods" class="section wrap" aria-labelledby="methods-title">
+  <p class="eyebrow">03 · Shared methods</p>
+  <h2 id="methods-title">The same engines in every lab.</h2>
+  <p class="lead about-lead">Each lab adds its own reference, region map and primers on top of these. Its About page covers those, and anything it does differently, such as translation in the COI and rbcL labs, which fold no RNA.</p>
+  <dl class="about-methods">
+    <div>
+      <dt>Alignment</dt>
+      <dd>
+        <p>Needleman–Wunsch for pairwise alignment. MAFFT 7.520 with the Biowasm E-INS-i recipe for multiple alignment. The reference-guided option is exploratory.</p>
+        <details><summary>Engine details</summary><p>MAFFT 7.520 by Kazutaka Katoh and contributors, compiled to WebAssembly by Biowasm. The upstream E-INS-i example recipe runs progressive alignment followed by iterative refinement, up to 50 cycles. Inputs are encoded as internal identifiers, and every output sequence is checked against its ungapped input. <a href="https://github.com/biowasm/biowasm/blob/main/tools/mafft/examples/v7.520.html">Execution recipe</a></p></details>
+      </dd>
+    </div>
+    <div>
+      <dt>Phylogeny</dt>
+      <dd>
+        <p>FastTree 2.2.0 approximate maximum likelihood, with GTR+CAT20 or JC+CAT20. SH-like local support from 1,000 resamples. Trees are unrooted; an optional outgroup changes the displayed root.</p>
+        <details><summary>Engine details</summary><p>FastTree 2.2.0 by Morgan N. Price, Paramvir S. Dehal and Adam P. Arkin, compiled to WebAssembly by Biowasm. The unchanged engine runs on the active DNA alignment with seed 1253. Column filtering, safe identifier mapping and the tree figure are the labs' own code. <a href="https://morgannprice.github.io/fasttree/">FastTree methods</a></p></details>
+      </dd>
+    </div>
+    <div>
+      <dt>RNA &amp; DNA folding</dt>
+      <dd>
+        <p>ViennaRNA 2.7.2 minimum-energy predictions, with DNA parameters for DNA hairpins and primer interactions. They do not model every experimental structure, reaction chemistry or PCR kinetics.</p>
+        <details><summary>Engine details</summary><p>RNA uses the ViennaRNA 2.7.2 default RNA parameters and its simple radial layout. DNA uses the Mathews 2004 DNA parameter set, Watson–Crick pairs only, default dangling ends and no pseudoknots, at the selected temperature and a fixed 1.021 M monovalent salt. That reference salt is not a typical PCR condition. Results are single-strand equilibrium predictions; magnesium, dNTPs, additives, strand reassociation and polymerase are not modelled. Both are unconstrained minimum-energy structures, not experimentally determined ones. <a href="https://github.com/ViennaRNA/ViennaRNA/tree/v2.7.2">Upstream source</a></p></details>
+      </dd>
+    </div>
+    <div>
+      <dt>Primer hairpins &amp; dimers</dt>
+      <dd>
+        <p>A separate ViennaRNA build with DNA parameters at the selected temperature and salt. Hairpins use single-strand MFE; dimers use connected two-strand MFE.</p>
+        <details><summary>Engine details</summary><p>Binding ΔG is the connected-complex MFE minus the two independently folded monomer MFEs. It is not an equilibrium population or an estimate of PCR success. Degenerate primers are expanded up to 64 variants per primer; higher degeneracy is not assessed. Self-dimers include every variant combination in the pool. Terminal flags describe the predicted MFE structures and leave out suboptimal structures, magnesium, additives, concentrations and polymerase kinetics.</p></details>
+      </dd>
+    </div>
+    <div>
+      <dt>Primer matching &amp; virtual PCR</dt>
+      <dd>
+        <p>IUPAC-aware substitution matching on both strands, with the selected mismatch, 3′-end and product-length rules. Gaps in a binding site, 5′ tails and genome-wide specificity are not assessed. A predicted product does not guarantee amplification.</p>
+      </dd>
+    </div>
+    <div>
+      <dt>Melting temperatures</dt>
+      <dd>
+        <p>DNA nearest-neighbour parameters following Biopython MeltingTemp, with the stated salt and concentration assumptions and an approximate magnesium and dNTP correction. Standalone Tm assumes a perfectly complementary target; site Tm in library coverage accounts for supported mismatch contexts. Degenerate pools are expanded up to 64 variants at equal concentration.</p>
+        <details><summary>Engine details</summary><p>Parameters and conventions follow Biopython MeltingTemp (DNA_NN3, DNA_IMM1, DNA_TMM1), Allawi &amp; SantaLucia, Peyret and coauthors, with the SantaLucia entropy salt correction, primer in excess and negligible template. Magnesium and total dNTPs use the approximate von Ahsen sodium-equivalence correction; additives and PCR kinetics are not modelled. Site Tm is compared with the annealing temperature without changing sequence coverage, and missing thermal contexts stay unassessed while the sequence match is kept. <a href="https://biopython.org/docs/latest/api/Bio.SeqUtils.MeltingTemp.html">Method documentation</a></p></details>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section id="credits" class="section wrap" aria-labelledby="credits-title">
+  <p class="eyebrow">04 · Credits &amp; licences</p>
+  <h2 id="credits-title">Built on published tools.</h2>
+  <p class="lead about-lead">Please credit the methods you used. Each lab lists its own primer papers, barcode studies and reference sources on its About page.</p>
+  <div class="about-cols about-credits">
+    <div>
+      <h3>Cite</h3>
+      <ul class="about-list">
+        <li><a href="https://doi.org/10.1093/molbev/mst010">Katoh &amp; Standley (2013)</a>. MAFFT multiple sequence alignment.</li>
+        <li><a href="https://doi.org/10.1371/journal.pone.0009490">Price, Dehal &amp; Arkin (2010)</a>. FastTree 2.</li>
+        <li><a href="https://doi.org/10.1186/1748-7188-6-26">Lorenz and colleagues (2011)</a>. ViennaRNA Package 2.0.</li>
+        <li><a href="https://biopython.org/docs/latest/api/Bio.SeqUtils.MeltingTemp.html">Biopython MeltingTemp</a>. Thermodynamic parameters, methods and original references.</li>
+        <li><a href="https://github.com/biowasm/biowasm">Biowasm</a>. Browser builds of scientific tools.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Licences</h3>
+      <ul class="about-list">
+        <li><a href="/licences/MAFFT-LICENSE.txt">MAFFT</a>. BSD-style licence.</li>
+        <li><a href="/licences/FASTTREE-LICENSE.txt">FastTree</a>. GNU GPL. Each lab serves the corresponding source and build record beside its copy of the engine, linked from its methods page.</li>
+        <li><a href="/licences/VIENNARNA-LICENSE.txt">ViennaRNA</a>. Free for research, educational and commercial use under its conditions; fee-based redistribution is restricted.</li>
+        <li><a href="/licences/BIOPYTHON-LICENSE.txt">Biopython</a>. BSD 3-Clause; parameters adapted, © Sebastian Bassi (2004–2008), Markus Piotrowski (2013–2018) and the Biopython contributors.</li>
+        <li><a href="/licences/BIOWASM-LICENSE.txt">Biowasm</a>. MIT licence.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="maker" class="section wrap" aria-labelledby="maker-title">
+  <p class="eyebrow">05 · Who makes pocketlab</p>
+  <div class="about-maker">
+    <img src="/img/pranvera-hiseni.jpg" alt="Pranvera Hiseni" width="120" height="120">
+    <div>
+      <h2 id="maker-title">Pranvera Hiseni</h2>
+      <p class="lead">Created and maintains every pocketlab workbench.</p>
+      <a class="about-linkedin" href="https://www.linkedin.com/in/pranvera-hiseni-0b9b04434/" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="122" height="32">
+    <ul class="footer-links">
+      <li><a href="https://16s.pocketlab.fyi/">16S Workbench</a></li>
+      <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
+      <li><a href="https://its.pocketlab.fyi/">ITS Workbench</a></li>
+      <li><a href="https://coi.pocketlab.fyi/">COI Workbench</a></li>
+      <li><a href="https://12s.pocketlab.fyi/">12S Workbench</a></li>
+      <li><a href="https://rbcl.pocketlab.fyi/">rbcL Workbench</a></li>
+      <li><a href="https://its2.pocketlab.fyi/">ITS2 Workbench</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+    <p class="small">Runs in your browser. Sequences stay on your device. © 2026 pocketlab.fyi</p>
+  </div>
+</footer>
+</body>
+</html>
