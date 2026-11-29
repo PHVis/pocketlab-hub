@@ -199,7 +199,7 @@
   // ---------- ITS story: the spacers are cut out of the pre-rRNA ----------
   function itsFilm(o) {
     var crowd = makeCrowd(o.seed + 3, 46, [o.prot, o.prot2, '#6b7a88', o.rna2]);
-    var segs = [['18S', 56, o.rna], ['ITS1', 30, o.acc], ['5.8S', 22, o.rna2], ['ITS2', 30, o.acc], ['28S', 72, o.rna]];
+    var segs = [['18S', 56, o.rna], ['ITS1', 30, o.acc], ['5.8S', 22, o.rna2], ['ITS2', 30, o.acc], [o.lsu || '28S', 72, o.rna]];
     var R = rng(o.seed + 5), frag = []; for (var i = 0; i < 60; i++) frag.push([R() * 6.28, 10 + R() * 50, R()]);
     var plastids = [], hyphae = [];
     for (var j = 0; j < 5; j++) plastids.push([R() * (W + 80), 20 + R() * (H - 40), R() * 3, .5 + R() * .5]);
@@ -254,7 +254,7 @@
       helix(ctx, 0, W, 104, 7, t * 2.2, o.dnaA, o.dnaB, back * endFade * (1 - toGene * .9), toGene * .8, [30 + (only2 ? 108 : 56) / total * 260, 30 + 138 / total * 260, o.acc]);
       var bar = [
         { w: 6, col: o.cons, text: '18S' }, { w: 18, col: only2 ? o.cons : o.acc, text: 'ITS1', glow: !only2 }, { w: 10, col: only2 ? o.cons : o.acc, text: '5.8S', glow: !only2 },
-        { w: 18, col: o.acc, text: 'ITS2', glow: true }, { w: 6, col: o.cons, text: '28S' }];
+        { w: 18, col: o.acc, text: 'ITS2', glow: true }, { w: 6, col: o.cons, text: o.lsu || '28S' }];
       geneBar(ctx, 30, 92, 260, 22, bar, toGene * endFade, 12.3, t, '#ffffff');
       // bracket over the stretch this lab reads
       var bt = span(t, 12.8, 13.4) * endFade;
@@ -396,7 +396,7 @@
       hypha: '#8c8572', span: 'read whole · about 600 bp',
       c1: 'In a fungal cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Fungi: ITS1 + 5.8S + ITS2, read as one region' }); },
     'its2': function () { return itsFilm({ seed: 37, bg: '#121733', prot: '#7f86a6', prot2: '#5f6688', rna: '#dfe6f7', rna2: '#aab9e0', acc: '#4169c8', accLight: '#c5d3f3', dnaA: '#4169c8', dnaB: '#c5d3f3', cons: '#3a4266',
-      plastid: '#4f7f25', only: 'its2', span: 'ITS2 alone · about 200–300 bp',
+      plastid: '#4f7f25', only: 'its2', lsu: '26S', span: 'ITS2 alone · about 200–300 bp',
       c1: 'In a plant cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Plants: only ITS2, the shorter spacer' }); },
     'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
       c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); },
