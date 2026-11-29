@@ -153,3 +153,32 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .card.is-playing .film-hint { opacity: 0; }
 @media (hover: none) { .film-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .film-hint { display: none; } }
+
+/* ITS2 lab, and the note that sets ITS and ITS2 apart */
+.c-its2 { --lab: #4169c8; --lab-text: #2f4f9e; }
+.card-note { --lab: var(--ink); --lab-text: var(--ink); }
+.card-note:hover { box-shadow: none; transform: none; }
+.card-note .card-who { margin-top: 0; }
+.card-note h3 { margin-top: 8px; }
+@media (min-width: 1100px) { .card-note { grid-column: span 2; } }
+.its-map { width: 100%; height: auto; margin-top: 22px; }
+.its-map .seg { stroke: var(--ink); stroke-width: 1; }
+.its-map .gene { fill: #e9e5dc; }
+.its-map .spacer { fill: #fff; }
+.its-map .seg-t { font: 500 14px var(--mono); fill: var(--ink); }
+.its-map .br { fill: none; stroke-width: 2.5; }
+.its-map .br-its { stroke: #a78026; }
+.its-map .br-its2 { stroke: #4169c8; }
+.its-map .br-t { font: 600 14px var(--sans); }
+.its-map .t-its { fill: #7d5f17; }
+.its-map .t-its2 { fill: #2f4f9e; }
+.note-cols { display: grid; gap: 16px 28px; margin: 18px 0 0; }
+@media (min-width: 560px) { .note-cols { grid-template-columns: 1fr 1fr; } }
+.note-cols dt { font-weight: 600; }
+.note-cols dt.t-its { color: #7d5f17; }
+.note-cols dt.t-its2 { color: #2f4f9e; }
+.note-cols dd { margin: 4px 0 0; color: var(--muted); }
+.card-note { justify-content: center; }
+.its-map-s { display: none; }
+.its-map-s .seg-t, .its-map-s .br-t { font-size: 15px; }
+@media (max-width: 559px) { .its-map-w { display: none; } .its-map-s { display: block; } }

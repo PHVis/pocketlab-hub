@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pocketlab · Molecular biology labs in your browser</title>
-<meta name="description" content="Browser workbenches for barcode genes: 16S, 18S, ITS, COI, 12S and rbcL. Map variable regions, check primers, fold the RNA, align sequences and build trees. Sequences stay on your device.">
+<meta name="description" content="Browser workbenches for barcode genes: 16S, 18S, ITS, COI, 12S, rbcL and plant ITS2. Map variable regions, check primers, fold the RNA, align sequences and build trees. Sequences stay on your device.">
 <meta name="theme-color" content="#1d2a36">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -52,90 +52,96 @@
 
   <figure class="gel" id="gel">
     <svg class="gel-svg gel-wide" viewBox="0 0 1200 440" role="img" aria-labelledby="gw-t">
-<title id="gw-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658, the rbcL barcode at 553 and the MiFish stretch of 12S at 171.</title>
+<title id="gw-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658, the rbcL barcode at 553, the MiFish stretch of 12S at 171 and plant ITS2 at about 250.</title>
 <rect width="1200" height="440" fill="#17222c"/>
-<rect x="146.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="300.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="454.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="608.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="762.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="916.0" y="30" width="108" height="12" fill="#0b1117"/>
-<rect x="1070.0" y="30" width="108" height="12" fill="#0b1117"/>
-<text class="bp" style="font-size:15px" x="134.0" y="75.25" text-anchor="end">3,000</text>
-<rect class="band lad" style="--d:-30.0px" x="150.0" y="67.0" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="111.05" text-anchor="end">2,000</text>
-<rect class="band lad" style="--d:-65.8px" x="150.0" y="102.8" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="136.35" text-anchor="end">1,500</text>
-<rect class="band lad" style="--d:-91.1px" x="150.0" y="128.1" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="172.15" text-anchor="end">1,000</text>
-<rect class="band lad" style="--d:-126.9px" x="150.0" y="163.9" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="203.65" text-anchor="end">700</text>
-<rect class="band lad" style="--d:-158.4px" x="150.0" y="195.4" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="233.25" text-anchor="end">500</text>
-<rect class="band lad" style="--d:-188.0px" x="150.0" y="225.0" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="278.35" text-anchor="end">300</text>
-<rect class="band lad" style="--d:-233.10000000000002px" x="150.0" y="270.1" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="314.15" text-anchor="end">200</text>
-<rect class="band lad" style="--d:-268.9px" x="150.0" y="305.9" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:15px" x="134.0" y="375.25" text-anchor="end">100</text>
-<rect class="band lad" style="--d:-330.0px" x="150.0" y="367.0" width="100" height="6" fill="#f4c879" fill-opacity=".85"/>
-<rect class="band" style="--d:-91.1px;--delay:0.15s" x="304.0" y="124.1" width="100" height="14" rx="2" fill="#c7b3d3"/>
-<rect class="band" style="--d:-75.1px;--delay:0.3s" x="458.0" y="108.1" width="100" height="14" rx="2" fill="#e0bfa6"/>
-<rect class="band" style="--d:-172.0px;--delay:0.45s" x="612.0" y="205.0" width="100" height="14" rx="2" fill="#ead08a"/>
-<rect class="band" style="--d:-163.8px;--delay:0.6s" x="766.0" y="196.8" width="100" height="14" rx="2" fill="#efc1c6"/>
-<rect class="band" style="--d:-282.7px;--delay:0.75s" x="920.0" y="315.7" width="100" height="14" rx="2" fill="#a9dcd6"/>
-<rect class="band" style="--d:-179.2px;--delay:0.9s" x="1074.0" y="212.2" width="100" height="14" rx="2" fill="#cfe0a8"/>
-<text class="lane" style="font-size:17px" x="200" y="414" text-anchor="middle" fill="#f4c879">Ladder</text>
-<text class="lane" style="font-size:17px" x="354" y="414" text-anchor="middle" fill="#c7b3d3">16S</text>
-<text class="lane" style="font-size:17px" x="508" y="414" text-anchor="middle" fill="#e0bfa6">18S</text>
-<text class="lane" style="font-size:17px" x="662" y="414" text-anchor="middle" fill="#ead08a">ITS</text>
-<text class="lane" style="font-size:17px" x="816" y="414" text-anchor="middle" fill="#efc1c6">COI</text>
-<text class="lane" style="font-size:17px" x="970" y="414" text-anchor="middle" fill="#a9dcd6">12S</text>
-<text class="lane" style="font-size:17px" x="1124" y="414" text-anchor="middle" fill="#cfe0a8">rbcL</text>
-<text class="bp" style="font-size:15px" x="134.0" y="38" text-anchor="end">bp</text>
+<rect x="132.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="268.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="404.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="540.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="676.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="812.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="948.0" y="30" width="96" height="12" fill="#0b1117"/>
+<rect x="1084.0" y="30" width="96" height="12" fill="#0b1117"/>
+<text class="bp" style="font-size:15px" x="120.0" y="75.25" text-anchor="end">3,000</text>
+<rect class="band lad" style="--d:-30.0px" x="136.0" y="67.0" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="111.05" text-anchor="end">2,000</text>
+<rect class="band lad" style="--d:-65.8px" x="136.0" y="102.8" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="136.35" text-anchor="end">1,500</text>
+<rect class="band lad" style="--d:-91.1px" x="136.0" y="128.1" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="172.15" text-anchor="end">1,000</text>
+<rect class="band lad" style="--d:-126.9px" x="136.0" y="163.9" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="203.65" text-anchor="end">700</text>
+<rect class="band lad" style="--d:-158.4px" x="136.0" y="195.4" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="233.25" text-anchor="end">500</text>
+<rect class="band lad" style="--d:-188.0px" x="136.0" y="225.0" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="278.35" text-anchor="end">300</text>
+<rect class="band lad" style="--d:-233.10000000000002px" x="136.0" y="270.1" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="314.15" text-anchor="end">200</text>
+<rect class="band lad" style="--d:-268.9px" x="136.0" y="305.9" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:15px" x="120.0" y="375.25" text-anchor="end">100</text>
+<rect class="band lad" style="--d:-330.0px" x="136.0" y="367.0" width="88" height="6" fill="#f4c879" fill-opacity=".85"/>
+<rect class="band" style="--d:-91.1px;--delay:0.15s" x="272.0" y="124.1" width="88" height="14" rx="2" fill="#c7b3d3"/>
+<rect class="band" style="--d:-75.1px;--delay:0.3s" x="408.0" y="108.1" width="88" height="14" rx="2" fill="#e0bfa6"/>
+<rect class="band" style="--d:-172.0px;--delay:0.45s" x="544.0" y="205.0" width="88" height="14" rx="2" fill="#ead08a"/>
+<rect class="band" style="--d:-163.8px;--delay:0.6s" x="680.0" y="196.8" width="88" height="14" rx="2" fill="#efc1c6"/>
+<rect class="band" style="--d:-282.7px;--delay:0.75s" x="816.0" y="315.7" width="88" height="14" rx="2" fill="#a9dcd6"/>
+<rect class="band" style="--d:-179.2px;--delay:0.9s" x="952.0" y="212.2" width="88" height="14" rx="2" fill="#cfe0a8"/>
+<rect class="band" style="--d:-249.2px;--delay:1.05s" x="1088.0" y="282.2" width="88" height="14" rx="2" fill="#c5d3f3"/>
+<text class="lane" style="font-size:17px" x="180" y="414" text-anchor="middle" fill="#f4c879">Ladder</text>
+<text class="lane" style="font-size:17px" x="316" y="414" text-anchor="middle" fill="#c7b3d3">16S</text>
+<text class="lane" style="font-size:17px" x="452" y="414" text-anchor="middle" fill="#e0bfa6">18S</text>
+<text class="lane" style="font-size:17px" x="588" y="414" text-anchor="middle" fill="#ead08a">ITS</text>
+<text class="lane" style="font-size:17px" x="724" y="414" text-anchor="middle" fill="#efc1c6">COI</text>
+<text class="lane" style="font-size:17px" x="860" y="414" text-anchor="middle" fill="#a9dcd6">12S</text>
+<text class="lane" style="font-size:17px" x="996" y="414" text-anchor="middle" fill="#cfe0a8">rbcL</text>
+<text class="lane" style="font-size:17px" x="1132" y="414" text-anchor="middle" fill="#c5d3f3">ITS2</text>
+<text class="bp" style="font-size:15px" x="120.0" y="38" text-anchor="end">bp</text>
 </svg>
 <svg class="gel-svg gel-narrow" viewBox="0 0 400 480" role="img" aria-labelledby="gn-t">
-<title id="gn-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658, the rbcL barcode at 553 and the MiFish stretch of 12S at 171.</title>
+<title id="gn-t">A gel with one lane per lab. Next to a DNA ladder, 18S runs at about 1,800 base pairs, 16S at about 1,500 and ITS at about 600, COI at 658, the rbcL barcode at 553, the MiFish stretch of 12S at 171 and plant ITS2 at about 250.</title>
 <rect width="400" height="480" fill="#17222c"/>
-<rect x="53.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="103.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="153.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="203.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="253.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="303.0" y="30" width="38" height="12" fill="#0b1117"/>
-<rect x="353.0" y="30" width="38" height="12" fill="#0b1117"/>
-<text class="bp" style="font-size:11px" x="41.0" y="73.85" text-anchor="end">3,000</text>
-<rect class="band lad" style="--d:-30.0px" x="57.0" y="67.0" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="113.14999999999999" text-anchor="end">2,000</text>
-<rect class="band lad" style="--d:-69.3px" x="57.0" y="106.3" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="141.15" text-anchor="end">1,500</text>
-<rect class="band lad" style="--d:-97.30000000000001px" x="57.0" y="134.3" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="180.45" text-anchor="end">1,000</text>
-<rect class="band lad" style="--d:-136.6px" x="57.0" y="173.6" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="215.04999999999998" text-anchor="end">700</text>
-<rect class="band lad" style="--d:-171.2px" x="57.0" y="208.2" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="247.65" text-anchor="end">500</text>
-<rect class="band lad" style="--d:-203.8px" x="57.0" y="240.8" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="297.25" text-anchor="end">300</text>
-<rect class="band lad" style="--d:-253.39999999999998px" x="57.0" y="290.4" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="336.55" text-anchor="end">200</text>
-<rect class="band lad" style="--d:-292.7px" x="57.0" y="329.7" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<text class="bp" style="font-size:11px" x="41.0" y="403.85" text-anchor="end">100</text>
-<rect class="band lad" style="--d:-360.0px" x="57.0" y="397.0" width="30" height="6" fill="#f4c879" fill-opacity=".85"/>
-<rect class="band" style="--d:-97.30000000000001px;--delay:0.15s" x="107.0" y="130.3" width="30" height="14" rx="2" fill="#c7b3d3"/>
-<rect class="band" style="--d:-79.6px;--delay:0.3s" x="157.0" y="112.6" width="30" height="14" rx="2" fill="#e0bfa6"/>
-<rect class="band" style="--d:-186.2px;--delay:0.45s" x="207.0" y="219.2" width="30" height="14" rx="2" fill="#ead08a"/>
-<rect class="band" style="--d:-177.2px;--delay:0.6s" x="257.0" y="210.2" width="30" height="14" rx="2" fill="#efc1c6"/>
-<rect class="band" style="--d:-307.9px;--delay:0.75s" x="307.0" y="340.9" width="30" height="14" rx="2" fill="#a9dcd6"/>
-<rect class="band" style="--d:-194.1px;--delay:0.9s" x="357.0" y="227.1" width="30" height="14" rx="2" fill="#cfe0a8"/>
-<text class="lane" style="font-size:12px" x="72" y="456" text-anchor="middle" fill="#f4c879">Ladder</text>
-<text class="lane" style="font-size:12px" x="122" y="456" text-anchor="middle" fill="#c7b3d3">16S</text>
-<text class="lane" style="font-size:12px" x="172" y="456" text-anchor="middle" fill="#e0bfa6">18S</text>
-<text class="lane" style="font-size:12px" x="222" y="456" text-anchor="middle" fill="#ead08a">ITS</text>
-<text class="lane" style="font-size:12px" x="272" y="456" text-anchor="middle" fill="#efc1c6">COI</text>
-<text class="lane" style="font-size:12px" x="322" y="456" text-anchor="middle" fill="#a9dcd6">12S</text>
-<text class="lane" style="font-size:12px" x="372" y="456" text-anchor="middle" fill="#cfe0a8">rbcL</text>
-<text class="bp" style="font-size:11px" x="41.0" y="38" text-anchor="end">bp</text>
+<rect x="49.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="93.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="137.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="181.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="225.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="269.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="313.0" y="30" width="34" height="12" fill="#0b1117"/>
+<rect x="357.0" y="30" width="34" height="12" fill="#0b1117"/>
+<text class="bp" style="font-size:11px" x="37.0" y="73.85" text-anchor="end">3,000</text>
+<rect class="band lad" style="--d:-30.0px" x="53.0" y="67.0" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="113.14999999999999" text-anchor="end">2,000</text>
+<rect class="band lad" style="--d:-69.3px" x="53.0" y="106.3" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="141.15" text-anchor="end">1,500</text>
+<rect class="band lad" style="--d:-97.30000000000001px" x="53.0" y="134.3" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="180.45" text-anchor="end">1,000</text>
+<rect class="band lad" style="--d:-136.6px" x="53.0" y="173.6" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="215.04999999999998" text-anchor="end">700</text>
+<rect class="band lad" style="--d:-171.2px" x="53.0" y="208.2" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="247.65" text-anchor="end">500</text>
+<rect class="band lad" style="--d:-203.8px" x="53.0" y="240.8" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="297.25" text-anchor="end">300</text>
+<rect class="band lad" style="--d:-253.39999999999998px" x="53.0" y="290.4" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="336.55" text-anchor="end">200</text>
+<rect class="band lad" style="--d:-292.7px" x="53.0" y="329.7" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<text class="bp" style="font-size:11px" x="37.0" y="403.85" text-anchor="end">100</text>
+<rect class="band lad" style="--d:-360.0px" x="53.0" y="397.0" width="26" height="6" fill="#f4c879" fill-opacity=".85"/>
+<rect class="band" style="--d:-97.30000000000001px;--delay:0.15s" x="97.0" y="130.3" width="26" height="14" rx="2" fill="#c7b3d3"/>
+<rect class="band" style="--d:-79.6px;--delay:0.3s" x="141.0" y="112.6" width="26" height="14" rx="2" fill="#e0bfa6"/>
+<rect class="band" style="--d:-186.2px;--delay:0.45s" x="185.0" y="219.2" width="26" height="14" rx="2" fill="#ead08a"/>
+<rect class="band" style="--d:-177.2px;--delay:0.6s" x="229.0" y="210.2" width="26" height="14" rx="2" fill="#efc1c6"/>
+<rect class="band" style="--d:-307.9px;--delay:0.75s" x="273.0" y="340.9" width="26" height="14" rx="2" fill="#a9dcd6"/>
+<rect class="band" style="--d:-194.1px;--delay:0.9s" x="317.0" y="227.1" width="26" height="14" rx="2" fill="#cfe0a8"/>
+<rect class="band" style="--d:-271.1px;--delay:1.05s" x="361.0" y="304.1" width="26" height="14" rx="2" fill="#c5d3f3"/>
+<text class="lane" style="font-size:12px" x="66" y="456" text-anchor="middle" fill="#f4c879">Ladder</text>
+<text class="lane" style="font-size:12px" x="110" y="456" text-anchor="middle" fill="#c7b3d3">16S</text>
+<text class="lane" style="font-size:12px" x="154" y="456" text-anchor="middle" fill="#e0bfa6">18S</text>
+<text class="lane" style="font-size:12px" x="198" y="456" text-anchor="middle" fill="#ead08a">ITS</text>
+<text class="lane" style="font-size:12px" x="242" y="456" text-anchor="middle" fill="#efc1c6">COI</text>
+<text class="lane" style="font-size:12px" x="286" y="456" text-anchor="middle" fill="#a9dcd6">12S</text>
+<text class="lane" style="font-size:12px" x="330" y="456" text-anchor="middle" fill="#cfe0a8">rbcL</text>
+<text class="lane" style="font-size:12px" x="374" y="456" text-anchor="middle" fill="#c5d3f3">ITS2</text>
+<text class="bp" style="font-size:11px" x="37.0" y="38" text-anchor="end">bp</text>
 </svg>
     <figcaption>
       <span>Each lab is a lane. Each band sits where that gene, or its barcode region, runs by size.</span>
@@ -168,7 +174,7 @@
       <span class="film"><span class="film-hint" aria-hidden="true">▶ Hover to play</span></span>
       <span class="card-head"><img src="/img/its-mark.svg" alt="" width="44" height="44"><span class="card-name">ITS <span>Workbench</span></span></span>
       <span class="card-who">Fungi</span>
-      <span class="card-text">The official DNA barcode for fungi: two fast-changing spacers between the ribosomal genes.</span>
+      <span class="card-text">The official fungal barcode, read whole: ITS1, 5.8S and ITS2, about 600 bases, against some 15,000 curated type-specimen sequences.</span>
       <span class="card-go">Open ITS Workbench <span aria-hidden="true">→</span></span>
     </a>
     <a class="card c-coi" href="https://coi.pocketlab.fyi/" data-film="coi">
@@ -192,6 +198,43 @@
       <span class="card-text">The plant DNA barcode, read with matK as its companion: the 553-base rbcLa or the 822-base matK region, against 28,103 chloroplast references.</span>
       <span class="card-go">Open rbcL Workbench <span aria-hidden="true">→</span></span>
     </a>
+    <a class="card c-its2" href="https://its2.pocketlab.fyi/" data-film="its2">
+      <span class="film"><span class="film-hint" aria-hidden="true">▶ Hover to play</span></span>
+      <span class="card-head"><img src="/img/its2-mark.svg" alt="" width="44" height="44"><span class="card-name">ITS2 <span>Workbench</span></span></span>
+      <span class="card-who">Plants</span>
+      <span class="card-text">The plant barcode beside rbcL and matK, read as ITS2 alone, against about 62,000 plant species, with plant primers and a filter for fungal contamination.</span>
+      <span class="card-go">Open ITS2 Workbench <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="card card-note" role="group" aria-labelledby="its-note-title">
+      <span class="card-who">ITS or ITS2?</span>
+      <h3 id="its-note-title">Same stretch of rDNA, read two ways.</h3>
+      <svg class="its-map its-map-w" viewBox="0 0 600 132" role="img" aria-label="The rDNA unit: 18S, ITS1, 5.8S, ITS2, 28S. The ITS lab reads from ITS1 through ITS2; the ITS2 lab reads ITS2 only.">
+        <path class="br br-its" d="M112 40 V30 H418 V40"/>
+        <text class="br-t t-its" x="265" y="22" text-anchor="middle">ITS lab · fungi · ITS1 + 5.8S + ITS2</text>
+        <rect class="seg gene" x="20" y="46" width="92" height="30"/><text class="seg-t" x="66" y="66" text-anchor="middle">18S</text>
+        <rect class="seg spacer" x="112" y="46" width="118" height="30"/><text class="seg-t" x="171" y="66" text-anchor="middle">ITS1</text>
+        <rect class="seg gene" x="230" y="46" width="70" height="30"/><text class="seg-t" x="265" y="66" text-anchor="middle">5.8S</text>
+        <rect class="seg spacer" x="300" y="46" width="118" height="30"/><text class="seg-t" x="359" y="66" text-anchor="middle">ITS2</text>
+        <rect class="seg gene" x="418" y="46" width="162" height="30"/><text class="seg-t" x="499" y="66" text-anchor="middle">28S</text>
+        <path class="br br-its2" d="M302 82 V92 H416 V82"/>
+        <text class="br-t t-its2" x="359" y="112" text-anchor="middle">ITS2 lab · plants · ITS2 only</text>
+      </svg>
+      <svg class="its-map its-map-s" viewBox="0 0 360 150" role="img" aria-label="The rDNA unit: 18S, ITS1, 5.8S, ITS2, 28S. The ITS lab reads from ITS1 through ITS2; the ITS2 lab reads ITS2 only.">
+        <path class="br br-its" d="M55 44 V32 H243 V44"/>
+        <text class="br-t t-its" x="149" y="22" text-anchor="middle">ITS lab · fungi</text>
+        <rect class="seg gene" x="4" y="50" width="51" height="34"/><text class="seg-t" x="29.5" y="72" text-anchor="middle">18S</text>
+        <rect class="seg spacer" x="55" y="50" width="74" height="34"/><text class="seg-t" x="92" y="72" text-anchor="middle">ITS1</text>
+        <rect class="seg gene" x="129" y="50" width="41" height="34"/><text class="seg-t" x="149.5" y="72" text-anchor="middle">5.8S</text>
+        <rect class="seg spacer" x="170" y="50" width="74" height="34"/><text class="seg-t" x="207" y="72" text-anchor="middle">ITS2</text>
+        <rect class="seg gene" x="244" y="50" width="112" height="34"/><text class="seg-t" x="300" y="72" text-anchor="middle">28S</text>
+        <path class="br br-its2" d="M172 90 V102 H242 V90"/>
+        <text class="br-t t-its2" x="207" y="126" text-anchor="middle">ITS2 lab · plants</text>
+      </svg>
+      <dl class="note-cols">
+        <div><dt class="t-its">ITS, for fungi</dt><dd>Reads the whole region, about 600 bases, and matches it against some 15,000 curated type-specimen sequences from RefSeq.</dd></div>
+        <div><dt class="t-its2">ITS2, for plants</dt><dd>Reads only the second spacer, short enough to compare across plants. About 62,000 species, plant primers, and a filter that flags fungal contamination.</dd></div>
+      </dl>
+    </div>
   </div>
   </section>
 
@@ -502,6 +545,7 @@
       <li><a href="https://coi.pocketlab.fyi/">COI Workbench</a></li>
       <li><a href="https://12s.pocketlab.fyi/">12S Workbench</a></li>
       <li><a href="https://rbcl.pocketlab.fyi/">rbcL Workbench</a></li>
+      <li><a href="https://its2.pocketlab.fyi/">ITS2 Workbench</a></li>
     </ul>
     <p class="small">Runs in your browser. Sequences stay on your device. © 2026 pocketlab.fyi</p>
   </div>

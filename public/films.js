@@ -201,10 +201,26 @@
     var crowd = makeCrowd(o.seed + 3, 46, [o.prot, o.prot2, '#6b7a88', o.rna2]);
     var segs = [['18S', 56, o.rna], ['ITS1', 30, o.acc], ['5.8S', 22, o.rna2], ['ITS2', 30, o.acc], ['28S', 72, o.rna]];
     var R = rng(o.seed + 5), frag = []; for (var i = 0; i < 60; i++) frag.push([R() * 6.28, 10 + R() * 50, R()]);
+    var plastids = [], hyphae = [];
+    for (var j = 0; j < 5; j++) plastids.push([R() * (W + 80), 20 + R() * (H - 40), R() * 3, .5 + R() * .5]);
+    for (var k = 0; k < 3; k++) hyphae.push([-20, 20 + R() * 140, 80 + R() * 160, R() * H, W + 20, 20 + R() * 140]);
     var T = 15;
     return { T: T, draw: function (ctx, t) {
       var cut = span(t, 3.4, 5.4), away = span(t, 5.2, 7.6), back = span(t, 8.4, 10.4), toGene = span(t, 10.8, 12.4), endFade = 1 - span(t, 14.3, 15);
       backdrop(ctx, o.bg, crowd, t, 1 + away * .2);
+      if (o.plastid) plastids.forEach(function (p) {
+        var px = ((p[0] + t * 3 * p[3]) % (W + 80)) - 40, py = p[1];
+        ctx.save(); ctx.translate(px, py); ctx.rotate(p[2]); ctx.globalAlpha = .22 * p[3] * endFade;
+        ctx.fillStyle = o.plastid; ctx.beginPath(); ctx.ellipse(0, 0, 30, 13, 0, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = .3 * p[3] * endFade; ctx.fillStyle = mix(o.plastid, '#000000', .35);
+        for (var g = -2; g <= 2; g++) { ctx.fillRect(g * 10 - 3, -6, 6, 12); }
+        ctx.restore(); ctx.globalAlpha = 1;
+      });
+      if (o.hypha) hyphae.forEach(function (h) {
+        ctx.globalAlpha = .16 * endFade; ctx.strokeStyle = o.hypha; ctx.lineWidth = 9; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(h[0], h[1]); ctx.quadraticCurveTo(h[2] + Math.sin(t * .3) * 4, h[3], h[4], h[5]); ctx.stroke();
+        ctx.globalAlpha = .1 * endFade; ctx.lineWidth = 3; ctx.strokeStyle = '#000000'; ctx.stroke(); ctx.globalAlpha = 1;
+      });
       // the long pre-rRNA transcript, gently waving
       var total = segs.reduce(function (s, g) { return s + g[1]; }, 0), n = 70, x0 = 30, x1 = 290;
       var acc = 0, segOf = [];
@@ -234,10 +250,20 @@
       var lab = (1 - span(t, 3.2, 3.6)) * span(t, .3, .9);
       var lx = x0; segs.forEach(function (g) { var w = g[1] / total * (x1 - x0); label(ctx, g[0], lx + w / 2, 70, g[2] === o.acc ? o.accLight : '#ffffff', lab * .9, 8.5); lx += w; });
       // back to the rDNA it came from
-      helix(ctx, 0, W, 104, 7, t * 2.2, o.dnaA, o.dnaB, back * endFade * (1 - toGene * .9), toGene * .8, [30 + 56 / total * 260, 30 + 138 / total * 260, o.acc]);
-      geneBar(ctx, 30, 92, 260, 22, [
-        { w: 6, col: o.cons, text: '18S' }, { w: 18, col: o.acc, text: 'ITS1', glow: true }, { w: 10, col: o.cons, text: '5.8S' },
-        { w: 18, col: o.acc, text: 'ITS2', glow: true }, { w: 6, col: o.cons, text: '28S' }], toGene * endFade, 12.3, t, '#ffffff');
+      var only2 = o.only === 'its2';
+      helix(ctx, 0, W, 104, 7, t * 2.2, o.dnaA, o.dnaB, back * endFade * (1 - toGene * .9), toGene * .8, [30 + (only2 ? 108 : 56) / total * 260, 30 + 138 / total * 260, o.acc]);
+      var bar = [
+        { w: 6, col: o.cons, text: '18S' }, { w: 18, col: only2 ? o.cons : o.acc, text: 'ITS1', glow: !only2 }, { w: 10, col: only2 ? o.cons : o.acc, text: '5.8S', glow: !only2 },
+        { w: 18, col: o.acc, text: 'ITS2', glow: true }, { w: 6, col: o.cons, text: '28S' }];
+      geneBar(ctx, 30, 92, 260, 22, bar, toGene * endFade, 12.3, t, '#ffffff');
+      // bracket over the stretch this lab reads
+      var bt = span(t, 12.8, 13.4) * endFade;
+      if (bt > .01) {
+        var bx0 = 30 + (only2 ? 34 : 6) / 58 * 260, bx1 = 30 + 52 / 58 * 260, byy = 84;
+        ctx.globalAlpha = bt; ctx.strokeStyle = o.accLight; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(bx0, byy + 4); ctx.lineTo(bx0, byy); ctx.lineTo(bx1, byy); ctx.lineTo(bx1, byy + 4); ctx.stroke(); ctx.globalAlpha = 1;
+        label(ctx, o.span, (bx0 + bx1) / 2, byy - 6, o.accLight, bt, 9);
+      }
       caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
       caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 8, 8.4)), '#ffffff');
       caption(ctx, o.c3, span(t, 8.4, 8.8) * (1 - span(t, 10.8, 11.2)), '#ffffff');
@@ -367,7 +393,11 @@
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
     'its': function () { return itsFilm({ seed: 31, bg: '#211b10', prot: '#8c8572', prot2: '#6b6553', rna: '#ece2c6', rna2: '#cfc2a0', acc: '#e09a1e', accLight: '#f1cf7c', dnaA: '#a78026', dnaB: '#ead08a', cons: '#5a4f38',
-      c1: 'In the nucleolus, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'ITS1 and ITS2 · the fungal barcode' }); },
+      hypha: '#8c8572', span: 'read whole · about 600 bp',
+      c1: 'In a fungal cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Fungi: ITS1 + 5.8S + ITS2, read as one region' }); },
+    'its2': function () { return itsFilm({ seed: 37, bg: '#121733', prot: '#7f86a6', prot2: '#5f6688', rna: '#dfe6f7', rna2: '#aab9e0', acc: '#4169c8', accLight: '#c5d3f3', dnaA: '#4169c8', dnaB: '#c5d3f3', cons: '#3a4266',
+      plastid: '#4f7f25', only: 'its2', span: 'ITS2 alone · about 200–300 bp',
+      c1: 'In a plant cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Plants: only ITS2, the shorter spacer' }); },
     'coi': function () { return coiFilm({ seed: 44, bg: '#22101a', prot: '#8a7a83', prot2: '#6d5d66', core: '#9a5a68', acc: '#e0566c', lipid: '#c9a2aa', dnaA: '#b0394c', dnaB: '#efc1c6', cons: '#5a3a44',
       c1: 'Complex IV pumps protons across the inner membrane', c2: 'At its core sits COI, the subunit the lab reads', c3: 'COI is encoded on the mitochondrion\'s own DNA', c4: 'COI gene · the 658 bp barcode region' }); },
     '12s': function () { return rrnaFilm({ seed: 12, bg: '#0d2430', prot: '#7f98a3', prot2: '#5c7480', rna: '#7fc7c0', rna2: '#1d8f8c', acc: '#4fd1c5', mrna: '#a6c3d2', pep: '#e8c07a', dnaA: '#1d8f8c', dnaB: '#a9dcd6', cons: '#2f4f5c',
