@@ -1,0 +1,17 @@
+{
+  "name": "pocketlab-launch-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "fonts": "node scripts/get-fonts.mjs",
+    "render": "remotion render LinkedIn out/pocketlab-launch-linkedin-4x5.mp4 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.380",
+    "@remotion/google-fonts": "4.0.380",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "remotion": "4.0.380"
+  }
+}

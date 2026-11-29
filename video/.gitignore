@@ -1,0 +1,5 @@
+node_modules
+out
+public/fonts/Georgia*.ttf
+# copied from ../public at build time
+public/films.js
