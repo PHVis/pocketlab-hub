@@ -18,7 +18,7 @@ export const Outro: React.FC = () => {
           <Logo h={88} dark />
         </Rise>
         <div style={{fontFamily: F.serif, fontSize: 100, color: '#fff', letterSpacing: -3, lineHeight: 1.06, marginTop: 64}}>
-          <Reveal block at={44} dur={46}>Nine labs.</Reveal>
+          <Reveal block at={44} dur={46}>Ten labs.</Reveal>
           <Reveal block at={56} dur={46}>Free, in your browser.</Reveal>
         </div>
         <Rise at={92} style={{marginTop: 64}}>
@@ -27,11 +27,11 @@ export const Outro: React.FC = () => {
           </span>
         </Rise>
         <Rise at={118} style={{marginTop: 60, display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center'}}>
-          {['Nothing to install', 'Your sequences stay on your device'].map((t) => (
+          {['Version 1.0 · Nothing to install', 'Your sequences stay on your device'].map((t) => (
             <span key={t} style={{fontFamily: F.sans, fontWeight: 500, fontSize: 38, color: '#c9d1da'}}>{t}</span>
           ))}
         </Rise>
-        <div style={{display: 'flex', gap: 14, marginTop: 84, width: 720}}>
+        <div style={{display: 'flex', gap: 12, marginTop: 84, width: 760}}>
           {LABS.map((l, i) => {
             const p = prog(f, 130 + i * 4, 36);
             return <div key={l.key} style={{flex: 1, height: 10, borderRadius: 3, background: l.band, opacity: p, transform: p >= 1 ? 'none' : `translate(0px, ${(1 - p) * -40}px)`}} />;

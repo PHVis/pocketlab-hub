@@ -10,8 +10,8 @@ const LADDER = [3000, 2000, 1500, 1000, 700, 500, 300, 200, 100];
 const PW = 1080 - 2 * MX; // 920
 const PH = 700;
 const LEFT = 104; // bp labels
-const PITCH = (PW - LEFT - 16) / 10;
-const LW = PITCH - 18;
+const PITCH = (PW - LEFT - 16) / 11;
+const LW = PITCH - 16;
 const Y0 = 96, Y1 = 590, WELL = 40;
 const yOf = (bp: number) => Y0 + ((Math.log(3000) - Math.log(bp)) / (Math.log(3000) - Math.log(100))) * (Y1 - Y0);
 
@@ -35,7 +35,7 @@ export const Gel: React.FC = () => {
         })}
         {lanes.map((ln, i) => {
           const x = LEFT + i * PITCH + 9;
-          const start = 40 + (i === 0 ? 0 : 14 + i * 9);
+          const start = 40 + (i === 0 ? 0 : 14 + i * 8);
           const run = prog(f, start, 110, ease.out);
           const lab = i === 0 ? null : LABS[i - 1];
           const bands = i === 0 ? LADDER : [lab!.bp];
@@ -50,7 +50,7 @@ export const Gel: React.FC = () => {
                   <div key={bp} style={{position: 'absolute', left: x, top: y - h / 2, width: LW, height: h, borderRadius: 3, background: ln.color, opacity: (i === 0 ? 0.85 : 1) * prog(f, start, 16), boxShadow: i === 0 ? undefined : `0 0 18px ${ln.color}55`}} />
                 );
               })}
-              <div style={{position: 'absolute', left: x - 9, width: PITCH, top: 630, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: i === 0 ? 20 : 25, color: ln.color, opacity: labIn, transform: tY((1 - labIn) * 10)}}>
+              <div style={{position: 'absolute', left: x - 9, width: PITCH, top: 630, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: i === 0 ? 18 : 23, color: ln.color, opacity: labIn, transform: tY((1 - labIn) * 10)}}>
                 {ln.name}
               </div>
             </React.Fragment>

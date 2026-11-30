@@ -6,7 +6,7 @@ import {LABS} from '../data';
 import {Reveal} from '../Reveal';
 import {C, F, MX} from '../theme';
 
-export const PER = 90;
+export const PER = 120;
 export const LABS_DUR = PER * LABS.length + 30;
 const FW = 1080 - 2 * MX;
 
@@ -22,10 +22,10 @@ export const Labs: React.FC = () => {
         <Reveal at={0} out={end}>
           <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 24, letterSpacing: 24 * 0.16, color: C.marigoldText}}>THE LABS</span>
         </Reveal>
-        <div style={{display: 'flex', gap: 10, marginLeft: 10, opacity: fin * (1 - fout)}}>
+        <div style={{display: 'flex', gap: 9, marginLeft: 10, opacity: fin * (1 - fout)}}>
           {LABS.map((l, i) => {
             const on = prog(f, i * PER, 20);
-            return <div key={l.key} style={{width: 34, height: 8, borderRadius: 4, background: l.lab, opacity: 0.18 + 0.82 * on}} />;
+            return <div key={l.key} style={{width: 30, height: 8, borderRadius: 4, background: l.lab, opacity: 0.18 + 0.82 * on}} />;
           })}
         </div>
       </div>
@@ -41,7 +41,7 @@ export const Labs: React.FC = () => {
         const rise = i === 0 ? prog(f, 6, 44) : 1;
         const op = (i === 0 ? rise : 1) * (last ? 1 - fout : 1);
         // film time: the trace from cell to gene, last ~5 s of the 15 s loop
-        const t = 9.2 + Math.max(0, local + 14) / 60 * 3.0;
+        const t = 8.4 + Math.max(0, local + 14) / 60 * 2.6;
         return (
           <div key={l.key} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1350, transform: tX(x), opacity: op}}>
             <div style={{position: 'absolute', left: MX, top: 236, transform: tY((1 - rise) * 60), boxShadow: '0 30px 60px -30px rgba(23,34,44,0.55)', borderRadius: 16}}>

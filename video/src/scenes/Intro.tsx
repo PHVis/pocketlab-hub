@@ -19,7 +19,7 @@ export const Intro: React.FC = () => {
       </Rise>
       <div style={{position: 'absolute', left: MX, top: 330, width: 1080 - 2 * MX}}>
         <Reveal at={16} out={out}>
-          <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 26, letterSpacing: 26 * 0.16, color: C.marigoldText}}>NOW LIVE · MOLECULAR BIOLOGY IN THE BROWSER</span>
+          <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 26, letterSpacing: 26 * 0.16, color: C.marigoldText}}>NOW LIVE · POCKETLAB 1.0</span>
         </Reveal>
         <div style={{fontFamily: F.serif, fontSize: 124, lineHeight: 1.0, letterSpacing: -124 * 0.04, color: C.ink, marginTop: 30}}>
           <Reveal block at={24} dur={46} out={out + 2}>Sequence</Reveal>
@@ -28,13 +28,13 @@ export const Intro: React.FC = () => {
         </div>
         <div style={{height: 3, width: 420 * rule, background: C.marigold, marginTop: 44, borderRadius: 2}} />
         <div style={{fontFamily: F.sans, fontWeight: 500, fontSize: 44, lineHeight: 1.36, color: C.muted, marginTop: 36}}>
-          <Reveal block at={70} out={out + 6}>Nine barcode genes.</Reveal>
-          <Reveal block at={80} out={out + 8}>Nine free labs.</Reveal>
+          <Reveal block at={70} out={out + 6}>Ten barcode genes.</Reveal>
+          <Reveal block at={80} out={out + 8}>Ten free labs.</Reveal>
           <Reveal block at={90} out={out + 10}>Nothing to install.</Reveal>
         </div>
       </div>
       {/* nine lab-coloured bands, a preview of the gel */}
-      <div style={{position: 'absolute', left: MX, top: 1180, width: 1080 - 2 * MX, display: 'flex', gap: 14}}>
+      <div style={{position: 'absolute', left: MX, top: 1180, width: 1080 - 2 * MX, display: 'flex', gap: 12}}>
         {LABS.map((l, i) => {
           const p = prog(f, 104 + i * 5, 40);
           const o = prog(f, out - 6 + i * 1.5, 20, ease.in);

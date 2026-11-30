@@ -9,6 +9,7 @@ import {Intro, INTRO_DUR} from './scenes/Intro';
 import {Its2Build, ITS2A_DUR, Its2Why, ITS2B_DUR} from './scenes/Its2';
 import {Labs, LABS_DUR} from './scenes/Labs';
 import {Outro, OUTRO_DUR} from './scenes/Outro';
+import {Version, VERSION_DUR} from './scenes/Version';
 import {C, MX} from './theme';
 
 loadFonts();
@@ -21,6 +22,7 @@ const seq = [
   {C: Grid, d: GRID_DUR, n: 'Grid'},
   {C: Its2Build, d: ITS2A_DUR, n: 'ITS2 build'},
   {C: Its2Why, d: ITS2B_DUR, n: 'ITS2 why'},
+  {C: Version, d: VERSION_DUR, n: 'Version'},
 ];
 let at = 0;
 const timed = seq.map((s) => {
