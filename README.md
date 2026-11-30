@@ -24,15 +24,10 @@ Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
 
 There is no build step: edit `public/` directly.
 
-## Who can see it (pre-launch)
+## Who can see it
 
-Until launch, a Cloudflare Access self-hosted application named `pocketlab.fyi hub
-(pre-launch)` covers the apex domain `pocketlab.fyi` only. It allows a single email
-address by one-time PIN. It does not cover `*.pocketlab.fyi`, so 16S stays public and
-18S keeps its own gate.
-
-**To launch:** delete that Access application in Cloudflare Zero Trust
-(Access > Applications). No code change or redeploy is needed.
+Public since 30 November 2026, version 1.0. The pre-launch Cloudflare Access apps on the
+hub and the labs were deleted that day; no Access app is left on the account.
 
 ## Deploy
 
