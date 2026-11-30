@@ -397,6 +397,64 @@
     } };
   }
 
+  // ---------- trnL story: the tRNA-Leu gene and its group I intron ----------
+  function trnlFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 34, [o.prot, '#7a7d5c', o.prot2]);
+    var R = rng(o.seed), mols = [];
+    for (var i = 0; i < 6; i++) mols.push({ x: 40 + R() * 240, y: 30 + R() * 120, ph: R() * 6.28, rot: (R() - .5) * .8 });
+    mols[0] = { x: 160, y: 84, ph: 0, rot: 0 };
+    var cp = []; for (var k = 0; k < 70; k++) cp.push(k / 70);
+    function arc(cx, cy, r, a0, a1, n) { var out = []; for (var i = 0; i <= n; i++) { var a = lerp(a0, a1, i / n); out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } return out; }
+    function line(x0, y0, x1, y1, n) { var out = []; for (var i = 0; i <= n; i++) out.push([lerp(x0, x1, i / n), lerp(y0, y1, i / n)]); return out; }
+    // a cloverleaf: acceptor stem up, D arm left, T arm right, anticodon arm down
+    function trna(ctx, cx, cy, s, rot, a, t, intron) {
+      if (a <= 0.01) return;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot + Math.sin(t * .8) * .05); ctx.scale(s, s);
+      var r = 2.1, w = o.rna, d = o.rna2;
+      [[-3, -6, -3, -30], [3, -6, 3, -30]].forEach(function (l) { beads(ctx, line(l[0], l[1], l[2], l[3], 7), r, w, a); });
+      [[-6, -3, -24, -3], [-6, 3, -24, 3]].forEach(function (l) { beads(ctx, line(l[0], l[1], l[2], l[3], 5), r, w, a); });
+      beads(ctx, arc(-31, 0, 7.5, -2.4, 2.4, 9).map(function (q) { return [q[0] * 1, q[1]]; }).map(function (q) { return [-62 - q[0], q[1]]; }), r, d, a);
+      [[6, -3, 24, -3], [6, 3, 24, 3]].forEach(function (l) { beads(ctx, line(l[0], l[1], l[2], l[3], 5), r, w, a); });
+      beads(ctx, arc(31, 0, 7.5, -2.4, 2.4, 9), r, d, a);
+      [[-3, 6, -3, 22], [3, 6, 3, 22]].forEach(function (l) { beads(ctx, line(l[0], l[1], l[2], l[3], 5), r, w, a); });
+      var g = intron || 0;
+      if (g < .02) beads(ctx, arc(0, 29, 7.5, -.8, 3.94, 9), r, d, a);
+      else {
+        // the intron opens out of the anticodon loop; its P6 loop lights up
+        var R2 = lerp(7.5, 26, g), cy2 = 22 + R2, pts = arc(0, cy2, R2, -1.25, 4.39, 30);
+        beads(ctx, pts.map(function (q, i) { return [q[0], q[1], r, i > 9 && i < 16 ? mix(o.rna2, o.acc, span(g, .6, 1)) : o.intr]; }), r, o.intr, a);
+        label(ctx, 'P6 loop', 0, cy2 + R2 + 12, o.accLight, a * span(g, .7, 1) * .95, 7.5);
+      }
+      sphere(ctx, 3, -36, 3.6, o.leu, a);
+      ctx.restore();
+    }
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.2, 4.8), grow = span(t, 4.8, 6.8), gone = span(t, 7.2, 8), back = span(t, 7.8, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      backdrop(ctx, o.bg, crowd, t, 1 + focus * .3);
+      var sceneA = (1 - gone) * endFade;
+      mols.forEach(function (m, i) {
+        var x = m.x + Math.sin(t * .5 + m.ph) * 6, y = m.y + Math.cos(t * .4 + m.ph) * 4;
+        if (i === 0) trna(ctx, lerp(x, 160, focus), lerp(y, 62, focus), lerp(.62, 1.15, focus), m.rot, sceneA, t, grow);
+        else trna(ctx, x, y, .55, m.rot, sceneA * (1 - focus) * .8, t, 0);
+      });
+      label(ctx, 'tRNA-Leu', 160, 168, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      // back to the chloroplast's own genome
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 50;
+      cp.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .25, inG = q > .62 && q < .66;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .82, 2.3, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'chloroplast DNA', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 35, col: o.exon }, { w: 95, col: o.cons }, { w: 40, col: o.acc, text: 'P6 loop', glow: true }, { w: 368, col: o.cons, text: 'trnL intron' },
+        { w: 50, col: o.exon }, { w: 356, col: o.spacer, text: 'trnL–trnF spacer' }, { w: 73, col: o.exon, text: 'trnF' }], toGene * endFade, 12.2, t, '#ffffff');
+      caption(ctx, o.c1, t < 3.4 ? 1 - span(t, 3, 3.4) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.4, 3.8) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   // ---------- rpoB story: RNA polymerase reading a gene ----------
   function rpobFilm(o) {
     var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#6b7a88', o.prot2]);
@@ -472,7 +530,10 @@
       segs: [[247, false], [171, true, 'MiFish'], [28, false], [100, true, '12S-V5'], [303, false], [69, true, 'Teleo'], [36, false]],
       c1: 'A mitochondrial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 12S rRNA', c4: 'Traced back to the mitochondrion\'s own DNA', c5: '12S gene · MiFish, 12S-V5 and Teleo regions' }); },
     'rbcl': function () { return rbclFilm({ seed: 61, bg: '#142012', prot: '#86917a', prot2: '#687358', core: '#5d8a3a', acc: '#a6d46a', thy: '#3f6b2a', dnaA: '#4f7f25', dnaB: '#cfe0a8', cons: '#3a4a2c',
-      c1: 'RuBisCO fixes carbon dioxide in the chloroplast', c2: 'Its eight large subunits are rbcL', c3: 'rbcL is encoded on the chloroplast\'s own DNA', c4: 'rbcL gene · the 553 bp rbcLa barcode' }); }
+      c1: 'RuBisCO fixes carbon dioxide in the chloroplast', c2: 'Its eight large subunits are rbcL', c3: 'rbcL is encoded on the chloroplast\'s own DNA', c4: 'rbcL gene · the 553 bp rbcLa barcode' }); },
+    'trnl': function () { return trnlFilm({ seed: 73, bg: '#1a1c0c', prot: '#8d8f6c', prot2: '#6b6d50', rna: '#e6eaa0', rna2: '#b9c25a', intr: '#9aa04a', acc: '#d4de3c', accLight: '#eef2b8', leu: '#e8a33d',
+      dnaA: '#737d0f', dnaB: '#e6eaa0', cons: '#4a4c2a', exon: '#b9c25a', spacer: '#5e6236',
+      c1: 'tRNA-Leu carries leucine in the chloroplast', c2: 'Its gene, trnL, holds a group I intron', c3: 'trnL is encoded on the chloroplast\'s own DNA', c4: 'trnL intron · the P6 loop, read with g and h' }); }
   };
 
   // ---------- players ----------
