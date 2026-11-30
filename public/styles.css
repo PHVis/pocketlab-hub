@@ -253,3 +253,6 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* trnL lab; with eleven labs the note takes the last cell in both two and three columns */
 .c-trnl { --lab: #737d0f; --lab-text: #5a620b; }
 @media (min-width: 700px) { .card-note { grid-column: auto; } }
+.c-gyrb { --lab: #6b45c2; --lab-text: #5a39a6; }
+/* 12 labs fill the grid; the ITS note takes a full row of its own */
+@media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
