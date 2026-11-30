@@ -165,11 +165,20 @@
       for (var k = 0; k < plen; k++) pep.push([160 + k * 5 + Math.sin(k * .9 + t * 1.5) * 4, 62 - k * 3.2 + Math.cos(k * .7 + t) * 3, 2.4, k % 3 ? o.pep : mix(o.pep, '#ffffff', .3)]);
       beads(ctx, pep, 2.4, o.pep, mA * .95);
       // large subunit drifts away, small one comes forward
-      var by = 76 - split * 70, bs = 1 - split * .2;
-      drawCluster(ctx, big, 160 + split * 40, by, bs, (1 - split * .8) * (1 - back) * endFade, t);
-      var sx = 160, sy = lerp(112, 96, split), ss = lerp(1, 1.7, split);
+      var by, bs, sx, sy, ss, leave, focusCl;
+      if (o.large) {
+        // the small subunit drifts away below; the large one comes forward
+        by = lerp(76, 92, split); bs = lerp(1, 1.4, split);
+        sx = 160 - split * 40; sy = 112 + split * 70; ss = 1 - split * .2;
+        drawCluster(ctx, small, sx, sy, ss, (1 - split) * endFade, t);
+        sx = 160; sy = by; ss = bs; focusCl = big;
+      } else {
+        by = 76 - split * 70; bs = 1 - split * .2;
+        drawCluster(ctx, big, 160 + split * 40, by, bs, (1 - split * .8) * (1 - back) * endFade, t);
+        sx = 160; sy = lerp(112, 96, split); ss = lerp(1, 1.7, split); focusCl = small;
+      }
       var isRna = function (b) { return b.c === o.rna || b.c === o.rna2; };
-      drawCluster(ctx, small, sx, sy, ss, (1 - unfold) * endFade, t, {
+      drawCluster(ctx, focusCl, sx, sy, ss, (1 - unfold) * endFade, t, {
         spread: strip * 1.6,
         fadeOf: function (b) { return isRna(b) ? 1 - strip * .85 : 1 - strip; },
         colOf: function (b) { return isRna(b) ? mix(b.c, o.acc, strip * .8) : b.c; }
@@ -184,15 +193,18 @@
       helix(ctx, 0, W, 112, 7, t * 2.2, o.dnaA, o.dnaB, hA * (1 - toGene * .9), toGene * .8, [26, 294, o.acc]);
       // final close-up: the gene and its variable regions
       var segs = o.segs ? o.segs.map(function (g) { return { w: g[0], col: g[1] ? o.acc : o.cons, text: g[2], glow: g[1] }; }) : [];
-      if (!o.segs) { for (var v = 0; v < 9; v++) { segs.push({ w: 2, col: o.cons }); segs.push({ w: 1.6, col: o.acc, text: 'V' + (v + 1), glow: true }); } segs.push({ w: 2, col: o.cons }); }
+      if (o.dom) { segs.push({ w: .6, col: o.cons }); segs.push({ w: 2.2, col: o.acc, text: 'D1', glow: true }); segs.push({ w: .6, col: o.cons }); segs.push({ w: 2.2, col: o.acc, text: 'D2', glow: true });
+        for (var d = 3; d <= 12; d++) { segs.push({ w: 1.3, col: o.cons }); segs.push({ w: .9, col: o.rna2, text: d === 12 ? 'D12' : (d === 7 ? 'D3–D11' : '') }); } segs.push({ w: .8, col: o.cons }); }
+      else if (!o.segs) { for (var v = 0; v < 9; v++) { segs.push({ w: 2, col: o.cons }); segs.push({ w: 1.6, col: o.acc, text: 'V' + (v + 1), glow: true }); } segs.push({ w: 2, col: o.cons }); }
       geneBar(ctx, 26, 98, 268, 22, segs, toGene * endFade, 12.4, t, '#ffffff');
       // captions
+      if (o.dom) label(ctx, 'D1–D2 barcode', 26 + 2.9 / 27.6 * 268, 90, o.accLight || '#ffffff', span(t, 12.8, 13.4) * endFade, 8.5);
       caption(ctx, o.c1, (1 - span(t, 2.4, 2.8)) * (t < 2.8 ? 1 : 0) + 0, '#ffffff');
       caption(ctx, o.c2, span(t, 2.8, 3.2) * (1 - span(t, 4.8, 5.2)), '#ffffff');
       caption(ctx, o.c3, span(t, 5.2, 5.6) * (1 - span(t, 8.6, 9)), '#ffffff');
       caption(ctx, o.c4, span(t, 9, 9.4) * (1 - span(t, 10.8, 11.2)), '#ffffff');
       caption(ctx, o.c5, span(t, 11.2, 11.6) * endFade, '#ffffff');
-      if (t < 2.6 || split > 0) { label(ctx, o.bigName, 160 + split * 40 + 56, by - 28, '#ffffff', (1 - split) * .85 * span(t, .4, 1), 8.5, 'left'); label(ctx, o.smallName, sx + 52 * ss / 1.2 + 4, sy + 26, '#ffffff', (span(t, .4, 1) * (1 - strip)) * .85, 8.5, 'left'); }
+      if (t < 2.6 || split > 0) { label(ctx, o.bigName, 160 + (o.large ? 0 : split * 40) + 56, o.large ? 48 : by - 28, '#ffffff', (o.large ? (1 - strip) : (1 - split)) * .85 * span(t, .4, 1), 8.5, 'left'); label(ctx, o.smallName, o.large ? 160 + 46 : sx + 52 * ss / 1.2 + 4, o.large ? 136 : sy + 26, '#ffffff', (span(t, .4, 1) * (1 - (o.large ? split : strip))) * .85, 8.5, 'left'); }
     } };
   }
 
@@ -441,6 +453,9 @@
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
+    '28s': function () { return rrnaFilm({ seed: 28, large: true, dom: true, bg: '#10221a', prot: '#7f8f88', prot2: '#5c6b64', rna: '#8fd4b0', rna2: '#1f8f5f', acc: '#3fcf8a', accLight: '#bfe8d2', mrna: '#a6b9c3', pep: '#e8c07a', dnaA: '#1f8f5f', dnaB: '#bfe8d2', cons: '#33463f',
+      bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
+      c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the large one: 28S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '28S gene · D1–D12 domains, D1–D2 as the barcode' }); },
     'its': function () { return itsFilm({ seed: 31, bg: '#211b10', prot: '#8c8572', prot2: '#6b6553', rna: '#ece2c6', rna2: '#cfc2a0', acc: '#e09a1e', accLight: '#f1cf7c', dnaA: '#a78026', dnaB: '#ead08a', cons: '#5a4f38',
       hypha: '#8c8572', span: 'read whole · about 600 bp',
       c1: 'In a fungal cell, rRNA is made as one long transcript', c2: 'Its spacers, ITS1 and ITS2, are cut out and lost', c3: 'Traced back to the rDNA it is copied from', c4: 'Fungi: ITS1 + 5.8S + ITS2, read as one region' }); },

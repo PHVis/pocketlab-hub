@@ -234,3 +234,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
   .note-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
   .note-in .note-cols { grid-template-columns: 1fr; margin-top: 0; }
 }
+
+/* 28S lab; with ten labs the note shares the last row with one card in three columns, and takes a full row in two */
+.c-28s { --lab: #1f8f5f; --lab-text: #17734b; }
+@media (min-width: 700px) { .card-note { grid-column: span 2; } }
