@@ -5,7 +5,8 @@
   "description": "<p>pocketlab is a hub of free, browser-based workbenches for learning molecular biology with marker genes. Each lab (16S, 18S, 28S, ITS, ITS2, COI, cytb, 12S, rbcL, trnL and rpoB) lets you explore a gene's sequence, fold its RNA, test primers and build trees, all running in the browser so sequences stay on your device.</p><p>Website: <a href=\"https://pocketlab.fyi\">https://pocketlab.fyi</a></p>",
   "creators": [
     {
-      "name": "Hiseni, Pranvera"
+      "name": "Hiseni, Pranvera",
+      "orcid": "0000-0003-1342-3814"
     }
   ],
   "license": "MIT",
