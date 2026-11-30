@@ -185,7 +185,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 
 /* About page: what every lab shares */
 .about-toc { display: grid; gap: 0 28px; margin-top: 44px; border-top: 1px solid var(--ink); }
-@media (min-width: 760px) { .about-toc { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 760px) { .about-toc { grid-template-columns: repeat(3, 1fr); } }
 .about-toc a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
 .about-toc a:hover { color: var(--marigold-text); }
 .about-toc span { font-family: var(--mono); font-size: .8125rem; color: var(--marigold-text); }
@@ -238,3 +238,6 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* 28S lab; with ten labs the note shares the last row with one card in three columns, and takes a full row in two */
 .c-28s { --lab: #1f8f5f; --lab-text: #17734b; }
 @media (min-width: 700px) { .card-note { grid-column: span 2; } }
+.small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.small a:hover { color: #fff; }
+@media (min-width: 1100px) { .about-notes-3 { grid-template-columns: repeat(3, 1fr); } }
