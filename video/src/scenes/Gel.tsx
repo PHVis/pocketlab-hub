@@ -5,7 +5,7 @@ import {Cap} from '../common';
 import {LABS} from '../data';
 import {C, F, MX} from '../theme';
 
-export const GEL_DUR = 440;
+export const GEL_DUR = 330;
 const LADDER = [3000, 2000, 1500, 1000, 700, 500, 300, 200, 100];
 const PW = 1080 - 2 * MX; // 920
 const PH = 700;
@@ -23,8 +23,8 @@ export const Gel: React.FC = () => {
   const lanes = [{name: 'Ladder', color: C.ladder}, ...LABS.map((l) => ({name: l.name, color: l.band}))];
   return (
     <>
-      <Cap tag="ONE GENE PER LAB" title={'From bacteria\nto plants.'} sub="Each lab reads the gene that tells its organisms apart. Here is where each one runs on a gel." out={out} />
-      <div style={{position: 'absolute', left: MX, top: 560, width: PW, height: PH, background: C.gel, borderRadius: 18, opacity: pin * (1 - pout), transform: tY((1 - pin) * 60 - pout * 40), overflow: 'hidden'}}>
+      <Cap tag="ONE GENE PER LAB" title={'From bacteria\nto plants.'} sub="Each lab reads the gene that tells its organisms apart." out={out} />
+      <div style={{position: 'absolute', left: MX, top: 500, width: PW, height: PH, background: C.gel, borderRadius: 18, opacity: pin * (1 - pout), transform: tY((1 - pin) * 60 - pout * 40), overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 22, top: 30, fontFamily: F.mono, fontSize: 20, color: C.bp}}>bp</div>
         {LADDER.map((bp) => {
           return (
@@ -36,7 +36,7 @@ export const Gel: React.FC = () => {
         {lanes.map((ln, i) => {
           const x = LEFT + i * PITCH + 9;
           const start = 40 + (i === 0 ? 0 : 14 + i * 8);
-          const run = prog(f, start, 110, ease.out);
+          const run = prog(f, start, 90, ease.out);
           const lab = i === 0 ? null : LABS[i - 1];
           const bands = i === 0 ? LADDER : [lab!.bp];
           const labIn = prog(f, start + 70, 30);
@@ -56,9 +56,6 @@ export const Gel: React.FC = () => {
             </React.Fragment>
           );
         })}
-      </div>
-      <div style={{position: 'absolute', left: MX, top: 1276, width: PW, fontFamily: F.sans, fontWeight: 500, fontSize: 26, color: C.muted, opacity: prog(f, 240, 30) * (1 - pout)}}>
-        A band is the stretch standard primers copy, not the whole gene.
       </div>
     </>
   );

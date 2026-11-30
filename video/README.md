@@ -19,7 +19,7 @@ npm run fonts      # Georgia, fetched locally (needs cabextract), never committe
 npx remotion render LinkedIn out/pocketlab-launch-linkedin-4x5.mp4 --muted
 ```
 
-`src/lab16/` holds the 16S Workbench feature scenes (regions, RNA fold, primers, tree) from the
-16S demo video (`sixteen-s-workbench`, branch `claude/project-thread-zrjdz6`), with results captured
-from 16s.pocketlab.fyi. Version 3 uses them as an "inside the 16S lab" section, and lab changes are
-plain fades with no sideways motion.
+`public/its2/` holds screens captured from the current ITS2 Workbench build (its2-workbench
+main: Arabidopsis reference, library search, region viewer, ViennaRNA fold with ITS2 selected,
+ITS-S2F / ITS-S3R Tm and dimer checks). Version 4 shows them as "inside the ITS2 lab", right after
+the grid selects ITS2. Lab changes are plain fades with no sideways motion.

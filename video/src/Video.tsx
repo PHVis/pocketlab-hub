@@ -9,10 +9,7 @@ import {Intro, INTRO_DUR} from './scenes/Intro';
 import {Its2Build, ITS2A_DUR, Its2Why, ITS2B_DUR} from './scenes/Its2';
 import {Labs, LABS_DUR} from './scenes/Labs';
 import {Outro, OUTRO_DUR} from './scenes/Outro';
-import {S2Regions, S2_DUR} from './lab16/v2/S2Regions';
-import {S3Fold, S3_DUR} from './lab16/v2/S3Fold';
-import {S5Tree, S5_DUR} from './lab16/v2/S5Tree';
-import {S6Primers, S6_DUR} from './lab16/v2/S6Primers';
+import {InFold, InLibrary, InPrimers, InRegions, INSIDE_DUR} from './scenes/Inside';
 import {Version, VERSION_DUR} from './scenes/Version';
 import {C, MX} from './theme';
 
@@ -24,10 +21,10 @@ const seq = [
   {C: Gel, d: GEL_DUR, n: 'Gel'},
   {C: Labs, d: LABS_DUR, n: 'Labs'},
   {C: Grid, d: GRID_DUR, n: 'Grid'},
-  {C: S2Regions, d: S2_DUR, n: '16S regions'},
-  {C: S3Fold, d: S3_DUR, n: '16S fold'},
-  {C: S6Primers, d: S6_DUR, n: '16S primers'},
-  {C: S5Tree, d: S5_DUR, n: '16S tree'},
+  {C: InLibrary, d: INSIDE_DUR, n: 'ITS2 library'},
+  {C: InRegions, d: INSIDE_DUR, n: 'ITS2 regions'},
+  {C: InFold, d: INSIDE_DUR, n: 'ITS2 fold'},
+  {C: InPrimers, d: INSIDE_DUR, n: 'ITS2 primers'},
   {C: Its2Build, d: ITS2A_DUR, n: 'ITS2 build'},
   {C: Its2Why, d: ITS2B_DUR, n: 'ITS2 why'},
   {C: Version, d: VERSION_DUR, n: 'Version'},
