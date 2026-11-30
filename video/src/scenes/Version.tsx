@@ -5,7 +5,7 @@ import {Cap, Mark} from '../common';
 import {LABS} from '../data';
 import {C, F, MX} from '../theme';
 
-export const VERSION_DUR = 480;
+export const VERSION_DUR = 390;
 const GW = 1080 - 2 * MX;
 
 /** pocketlab 1.0: each library is a dated snapshot, and every change is recorded. */

@@ -6,7 +6,7 @@ import {LABS} from '../data';
 import {Reveal, Rise} from '../Reveal';
 import {C, F, MX} from '../theme';
 
-export const INTRO_DUR = 290;
+export const INTRO_DUR = 270;
 
 export const Intro: React.FC = () => {
   const f = useCurrentFrame();

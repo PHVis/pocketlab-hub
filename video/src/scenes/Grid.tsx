@@ -5,7 +5,7 @@ import {Cap, Mark} from '../common';
 import {LABS, TOTAL_REFS} from '../data';
 import {C, F, MX} from '../theme';
 
-export const GRID_DUR = 380;
+export const GRID_DUR = 340;
 const GW = 1080 - 2 * MX;
 const GAP = 16;
 const TW = (GW - GAP) / 2;
@@ -16,7 +16,7 @@ const HL = LABS.length - 1; // ITS2, the next scene
 export const Grid: React.FC = () => {
   const f = useCurrentFrame();
   const out = GRID_DUR - 30;
-  const count = interpolate(prog(f, 40, 150, ease.soft), [0, 1], [0, TOTAL_REFS]);
+  const count = interpolate(prog(f, 40, 140, ease.soft), [0, 1], [0, TOTAL_REFS]);
   const nIn = prog(f, 30, 36);
   const nOut = prog(f, out, 16, ease.in);
   return (
@@ -28,8 +28,8 @@ export const Grid: React.FC = () => {
           const p = prog(f, 14 + i * 4, 40);
           const o = prog(f, out + r * 2, 20, ease.in);
           const tile = prog(f, 40 + i * 12, 26);
-          const dim = i === HL ? 0 : prog(f, 260, 36) * 0.62;
-          const hl = i === HL ? prog(f, 260, 36) : 0;
+          const dim = i === HL ? 0 : prog(f, 230, 36) * 0.62;
+          const hl = i === HL ? prog(f, 230, 36) : 0;
           return (
             <div key={l.key} style={{position: 'absolute', left: c * (TW + GAP), top: r * (TH + GAP), width: TW, height: TH, boxSizing: 'border-box', background: C.card, border: `1px solid ${C.line}`, borderLeft: `6px solid ${l.lab}`, borderRadius: 6, padding: '0 22px', display: 'flex', alignItems: 'center', gap: 16, opacity: p * (1 - o) * (1 - dim), transform: tY((1 - p) * 40 - o * 30), boxShadow: hl > 0 ? `0 0 0 ${3 * hl}px ${l.lab}, 0 24px 50px -24px rgba(65,105,200,${0.6 * hl})` : undefined}}>
               <Mark k={l.key} size={52} />

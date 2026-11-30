@@ -46,7 +46,7 @@ export const Its2Build: React.FC = () => {
   );
 };
 
-export const ITS2B_DUR = 470;
+export const ITS2B_DUR = 430;
 
 export const Its2Why: React.FC = () => {
   const f = useCurrentFrame();

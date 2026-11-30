@@ -1,12 +1,12 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {ease, fmt, prog, tX, tY} from '../anim';
+import {ease, fmt, prog, tY} from '../anim';
 import {FilmCanvas, Mark} from '../common';
 import {LABS} from '../data';
 import {Reveal} from '../Reveal';
 import {C, F, MX} from '../theme';
 
-export const PER = 120;
+export const PER = 140;
 export const LABS_DUR = PER * LABS.length + 30;
 const FW = 1080 - 2 * MX;
 
@@ -34,17 +34,17 @@ export const Labs: React.FC = () => {
         const local = f - a;
         if (local < -30 || local > PER + 30) return null;
         const last = i === LABS.length - 1;
-        // slide in from the right, out to the left (sharp in-out); first lab rises in
-        const pin = i === 0 ? 1 : prog(f, a - 14, 30, ease.inOut);
-        const pout = last ? 0 : prog(f, a + PER - 14, 30, ease.inOut);
-        const x = (1 - pin) * 1080 - pout * 1080;
-        const rise = i === 0 ? prog(f, 6, 44) : 1;
-        const op = (i === 0 ? rise : 1) * (last ? 1 - fout : 1);
+        // calm crossfade: the next lab fades in over the last one; no sideways motion
+        // one lab fully fades out, then the next fades in: no overlap, no sideways motion
+        const pin = i === 0 ? prog(f, 6, 44) : prog(f, a - 4, 28, ease.soft);
+        const pout = last ? fout : prog(f, a + PER - 26, 22, ease.soft);
+        const rise = i === 0 ? pin : prog(f, a - 4, 40);
+        const op = pin * (1 - pout);
         // film time: the trace from cell to gene, last ~5 s of the 15 s loop
-        const t = 8.4 + Math.max(0, local + 14) / 60 * 2.6;
+        const t = 9.4 + Math.max(0, local + 14) / 60 * 1.85;
         return (
-          <div key={l.key} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1350, transform: tX(x), opacity: op}}>
-            <div style={{position: 'absolute', left: MX, top: 236, transform: tY((1 - rise) * 60), boxShadow: '0 30px 60px -30px rgba(23,34,44,0.55)', borderRadius: 16}}>
+          <div key={l.key} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1350, opacity: op}}>
+            <div style={{position: 'absolute', left: MX, top: 236, transform: tY((1 - rise) * (i === 0 ? 60 : 16)), boxShadow: '0 30px 60px -30px rgba(23,34,44,0.55)', borderRadius: 16}}>
               <FilmCanvas k={l.key} t={t} w={FW} radius={16} />
             </div>
             <div style={{position: 'absolute', left: MX, top: 800, width: FW}}>

@@ -6,7 +6,7 @@ import {LABS} from '../data';
 import {Reveal, Rise} from '../Reveal';
 import {C, F} from '../theme';
 
-export const OUTRO_DUR = 380;
+export const OUTRO_DUR = 360;
 
 export const Outro: React.FC = () => {
   const f = useCurrentFrame();

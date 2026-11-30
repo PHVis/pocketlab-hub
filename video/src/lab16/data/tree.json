@@ -1,0 +1,16 @@
+{"note":"FastTree 2.2.0 tree captured from 16s.pocketlab.fyi (9 sequences, MAFFT E-INS-i, GTR+CAT20, 1,467/1,583 columns, 650 variable sites, 432 parsimony-informative). Coordinates in the site's SVG units (viewBox 0 0 1180 900).",
+"tips":[
+ {"y":80,"x":105.8,"name":"Listeria monocytogenes","phylum":"Bacillota","c":"#d55e00"},
+ {"y":160,"x":100.7,"name":"Staphylococcus aureus","phylum":"Bacillota","c":"#d55e00"},
+ {"y":240,"x":92.8,"name":"Bacillus subtilis","phylum":"Bacillota","c":"#d55e00"},
+ {"y":320,"x":416.4,"name":"Pseudomonas aeruginosa","phylum":"Pseudomonadota","c":"#cc79a7"},
+ {"y":400,"x":442.5,"name":"Vibrio cholerae","phylum":"Pseudomonadota","c":"#cc79a7"},
+ {"y":470,"x":461.1,"name":"Escherichia coli","phylum":"Taxonomy unavailable","c":"#566176"},
+ {"y":550,"x":445.1,"name":"Salmonella enterica","phylum":"Pseudomonadota","c":"#cc79a7"},
+ {"y":640,"x":420.3,"name":"Mycobacterium tuberculosis","phylum":"Actinomycetota","c":"#0072b2"},
+ {"y":720,"x":575,"name":"Bacteroides fragilis","phylum":"Bacteroidota","c":"#009e73"}],
+"nodes":[[35,209],[50.6,386.9],[194.2,533.8],[312.9,387.5],[378.4,455],[432.8,510],[248.8,680]],
+"vlines":[[35,80,386.9],[50.6,240,533.75],[194.2,387.5,680],[312.9,320,455],[378.4,400,510],[432.8,470,550],[248.8,640,720]],
+"hlines":[[35,80,105.8],[35,160,100.7],[35,386.9,50.6,"dash"],[50.6,240,92.8],[50.6,533.75,194.2],[194.2,387.5,312.9],[312.9,320,416.4],[312.9,455,378.4],[378.4,400,442.5],[378.4,510,432.8],[432.8,470,461.1],[432.8,550,445.1],[194.2,680,248.8],[248.8,640,420.3],[248.8,720,575]],
+"support":[[59.6,376.9,"1"],[203.2,523.8,"100"],[321.9,377.5,"100"],[387.4,445,"100"],[441.8,500,"100"],[257.8,670,"92"]],
+"scale":{"x":35,"y":837,"w":61.05,"label":"0.05 substitutions / site"}}

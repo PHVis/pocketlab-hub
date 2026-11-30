@@ -5,7 +5,7 @@ import {Cap} from '../common';
 import {LABS} from '../data';
 import {C, F, MX} from '../theme';
 
-export const GEL_DUR = 470;
+export const GEL_DUR = 440;
 const LADDER = [3000, 2000, 1500, 1000, 700, 500, 300, 200, 100];
 const PW = 1080 - 2 * MX; // 920
 const PH = 700;
