@@ -212,6 +212,14 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .about-maker { display: flex; align-items: center; gap: 28px; margin-top: 8px; padding: 32px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
 .about-maker img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
 .about-maker .lead { margin-top: 6px; }
+.about-cite { margin-top: 40px; padding: 28px 0 8px; border-top: 1px solid var(--ink); }
+.doi-badge { display: inline-flex; margin-top: 14px; border-radius: 4px; overflow: hidden; font-family: var(--mono); font-size: .8125rem; line-height: 1; text-decoration: none; }
+.doi-badge span { padding: 7px 10px; }
+.doi-badge span:first-child { background: var(--ink); color: #fff; font-weight: 700; letter-spacing: .06em; }
+.doi-badge span:last-child { background: var(--marigold); color: var(--ink); overflow-wrap: anywhere; }
+.about-cite-ref { margin-top: 16px; max-width: 44em; font-size: 1.0625rem; }
+.about-cite-ref a { overflow-wrap: anywhere; }
+.about-cite-note { margin-top: 10px; max-width: 44em; color: var(--muted); font-size: 1rem; }
 .about-linkedin { display: inline-block; margin-top: 10px; font-weight: 600; color: #0a66c2; }
 @media (max-width: 559px) { .about-maker { flex-direction: column; align-items: flex-start; gap: 18px; } }
 .nav a[aria-current="page"] { color: #fff; }

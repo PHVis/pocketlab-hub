@@ -1,5 +1,7 @@
 # pocketlab.fyi hub
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698235.svg)](https://doi.org/10.5281/zenodo.24698235)
+
 The front page of pocketlab: browser-based molecular biology labs for learning.
 It links to the labs (16S, 18S, ITS) and lists the ones still to come (COI, rbcL/matK).
 
