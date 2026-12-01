@@ -653,6 +653,52 @@
     } };
   }
 
+  // ---------- mcrA story: methyl-coenzyme M reductase making methane in a methanogen ----------
+  function mcraFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#6f8073', o.prot2]);
+    // methyl-coenzyme M reductase: a large hexamer (two each of alpha, beta and gamma); the alpha subunits hold the nickel cofactor F430
+    var mcr = makeCluster(o.seed, 62, 46, 150, 3, 6.4, [o.prot, o.prot2]);
+    var subA = makeCluster(o.seed + 7, 24, 20, 28, 2.6, 4.8, [o.core]);
+    var chr = []; for (var k = 0; k < 90; k++) chr.push(k / 90);
+    var T = 15;
+    function methylCoM(ctx, x, y, a) { sphere(ctx, x - 4, y, 2.9, o.c, a); sphere(ctx, x + 1.5, y, 3, o.s, a); sphere(ctx, x + 6.5, y + 1, 2.4, o.s2, a); }
+    function methane(ctx, x, y, a, t) { sphere(ctx, x, y, 3, o.c, a); for (var h = 0; h < 4; h++) sphere(ctx, x + Math.cos(h * 1.571 + t) * 4.2, y + Math.sin(h * 1.571 + t) * 4.2, 1.4, '#f2f4f6', a); }
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.4, 5.2), gone = span(t, 7, 8), back = span(t, 7.6, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .25;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      var sceneA = (1 - gone) * endFade;
+      // methyl-coenzyme M drifts in, methane bubbles away (each turn of the enzyme)
+      for (var i = 0; i < 5; i++) {
+        var c = ((t * .45 + i / 5) % 1), inA = sceneA * (1 - focus * .6);
+        if (c < .45) methylCoM(ctx, lerp(20 + i * 64, 132, span(c, 0, .45)), lerp(176 - (i % 2) * 14, 104, span(c, 0, .45)), inA * .9);
+        else { var q = span(c, .5, 1); methane(ctx, lerp(188, 300 - i * 46, q), lerp(80, 12 + (i % 2) * 10, q), inA * (1 - q * .3), t); }
+      }
+      drawCluster(ctx, mcr, 160, 92, 1, sceneA, t, { fadeOf: function () { return 1 - focus * .7; }, colOf: function (b) { return mix(b.c, '#56625a', focus * .5); } });
+      drawCluster(ctx, subA, 146, 92, 1, sceneA, t, { colOf: function (b) { return focus > 0 ? mix(o.core, o.acc, focus) : b.c; } });
+      sphere(ctx, 146, 92, 3.2, o.ni, sceneA * focus);
+      label(ctx, 'methyl-coenzyme M reductase', 160, 34, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'subunit alpha: mcrA', 146, 126, '#ffffff', focus * sceneA * .9, 9);
+      label(ctx, 'CH₃–S-CoM → CH₄', 160, 160, o.accLight, span(t, 5.6, 6.4) * sceneA * .9, 9);
+      ctx.restore();
+      // back to the chromosome, where mcrA closes the mcrBDCGA operon
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 58;
+      chr.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .2, inG = q > .62 && q < .68;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .8, 2.2, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'mcrB · D · C · G · A', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 681, col: o.cons }, { w: 294, col: o.amp, text: 'ME1 →' }, { w: 469, col: o.acc, glow: true }, { w: 209, col: o.cons }], toGene * endFade, 12.2, t, '#ffffff');
+      label(ctx, 'mlas → mcrA-rev · 469 bp', 30 + 1209 / 1653 * 260, 84, o.accLight, span(t, 12.8, 13.4) * endFade, 8.5);
+      label(ctx, 'mcrA · 1,653 bp', 160, 136, '#ffffff', span(t, 12.4, 13) * endFade * .8, 8.5);
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
@@ -671,6 +717,8 @@
       c1: 'Nitrogenase turns nitrogen from the air into ammonia', c2: 'Its Fe protein, nifH, feeds it electrons, burning ATP', c3: 'nifH sits with nifD and nifK on the chromosome', c4: 'nifH gene · the nifH1–nifH2 fragment and the cluster loop' }); },
     'amoa': function () { return amoaFilm({ seed: 41, bg: '#151a0c', prot: '#8a8e78', prot2: '#666b55', core: '#5d6a17', acc: '#b6c43a', accLight: '#e1e7b5', dnaA: '#66731a', dnaB: '#e1e7b5', cons: '#3a3f22', amp: '#56602a', n: '#9fb7c9', lipid: '#a39a7c',
       c1: 'Ammonia monooxygenase starts nitrification in the cell membrane', c2: 'Its subunit A, amoA, turns ammonia into hydroxylamine', c3: 'amoA sits between amoC and amoB on the chromosome', c4: 'amoA gene · the amoA-1F–amoA-2R and A189–A682 fragments' }); },
+    'mcra': function () { return mcraFilm({ seed: 43, bg: '#0c1a10', prot: '#7b8c7f', prot2: '#5a6b5e', core: '#24693a', acc: '#5fcf7f', accLight: '#cde8c4', dnaA: '#2e8545', dnaB: '#cde8c4', cons: '#2a3f2f', amp: '#3f6b4b', c: '#8f9a92', s: '#e2c25a', s2: '#c98a6a', ni: '#7fd6c4',
+      c1: 'Methyl-coenzyme M reductase makes methane in methanogens', c2: 'Its alpha subunit, mcrA, holds the nickel cofactor F430', c3: 'mcrA closes the mcrBDCGA operon on the chromosome', c4: 'mcrA gene · the mlas–mcrA-rev and ME1–ME2 fragments' }); },
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
