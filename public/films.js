@@ -699,6 +699,56 @@
     } };
   }
 
+  // ---------- pmoA story: particulate methane monooxygenase eating methane in a methanotroph ----------
+  function pmoaFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#857471', o.prot2]);
+    // particulate methane monooxygenase: three copies of PmoA, PmoB and PmoC in the inner and intracytoplasmic membranes; subunit A in the middle
+    var pmo = makeCluster(o.seed, 46, 34, 140, 3, 6.4, [o.prot, o.prot2]);
+    var subA = makeCluster(o.seed + 7, 20, 26, 26, 2.6, 4.8, [o.core]);
+    var lipids = []; for (var k = 0; k < 44; k++) lipids.push(k);
+    var chr = []; for (var k2 = 0; k2 < 90; k2++) chr.push(k2 / 90);
+    var T = 15;
+    function ch4(ctx, x, y, a, t) { sphere(ctx, x, y, 3, o.c, a); for (var h = 0; h < 4; h++) sphere(ctx, x + Math.cos(h * 1.571 + t) * 4.2, y + Math.sin(h * 1.571 + t) * 4.2, 1.4, '#f2f4f6', a); }
+    function ch3oh(ctx, x, y, a, t) { sphere(ctx, x - 2.4, y, 3, o.c, a); sphere(ctx, x + 2.8, y, 2.6, o.o, a); for (var h = 0; h < 3; h++) sphere(ctx, x - 2.4 + Math.cos(h * 2.09 + 1 + t) * 4, y + Math.sin(h * 2.09 + 1 + t) * 4, 1.3, '#f2f4f6', a); sphere(ctx, x + 5.6, y - 1.8, 1.3, '#f2f4f6', a); }
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.4, 5.2), gone = span(t, 7, 8), back = span(t, 7.6, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .25;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      var sceneA = (1 - gone) * endFade;
+      // the membrane: two rows of lipid heads
+      lipids.forEach(function (i) { var x = i * 7.6 - 4, w = Math.sin(t * 1.3 + i * .7) * .6;
+        if (Math.abs(x - 160) < 44) return;
+        sphere(ctx, x, 74 + w, 3, o.lipid, sceneA * .75 * (1 - focus * .4)); sphere(ctx, x, 110 - w, 3, o.lipid, sceneA * .75 * (1 - focus * .4)); });
+      // methane drifting in, methanol leaving (each turn of the enzyme)
+      for (var i = 0; i < 5; i++) {
+        var c = ((t * .45 + i / 5) % 1), inA = sceneA * (1 - focus * .6);
+        if (c < .45) ch4(ctx, lerp(30 + i * 60, 152, span(c, 0, .45)), lerp(14, 70, span(c, 0, .45)), inA * .9, t);
+        else { var q = span(c, .5, 1); ch3oh(ctx, lerp(168, 300 - i * 50, q), lerp(112, 170 - (i % 2) * 10, q), inA * (1 - q * .3), t); }
+      }
+      drawCluster(ctx, pmo, 160, 92, 1, sceneA, t, { fadeOf: function () { return 1 - focus * .7; }, colOf: function (b) { return mix(b.c, '#62524f', focus * .5); } });
+      drawCluster(ctx, subA, 160, 92, 1, sceneA, t, { colOf: function (b) { return focus > 0 ? mix(o.core, o.acc, focus) : b.c; } });
+      label(ctx, 'particulate methane monooxygenase', 160, 40, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'subunit A: pmoA', 160, 136, '#ffffff', focus * sceneA * .9, 9);
+      label(ctx, 'CH₄ → CH₃OH', 160, 160, o.accLight, span(t, 5.6, 6.4) * sceneA * .9, 9);
+      ctx.restore();
+      // back to the chromosome, where pmoA sits between pmoC and pmoB
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 58;
+      chr.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .2, inG = q > .62 && q < .67;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .8, 2.2, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'pmoC · pmoA · pmoB', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 135, col: o.cons }, { w: 18, col: o.amp, text: 'A189 →' }, { w: 472, col: o.acc, glow: true }, { w: 18, col: o.amp }, { w: 101, col: o.cons }], toGene * endFade, 12.2, t, '#ffffff');
+      label(ctx, 'A189 → mb661 · 508 bp', 30 + 389 / 744 * 260, 84, o.accLight, span(t, 12.8, 13.4) * endFade, 8.5);
+      label(ctx, 'pmoA · 744 bp', 160, 136, '#ffffff', span(t, 12.4, 13) * endFade * .8, 8.5);
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
@@ -719,6 +769,8 @@
       c1: 'Ammonia monooxygenase starts nitrification in the cell membrane', c2: 'Its subunit A, amoA, turns ammonia into hydroxylamine', c3: 'amoA sits between amoC and amoB on the chromosome', c4: 'amoA gene · the amoA-1F–amoA-2R and A189–A682 fragments' }); },
     'mcra': function () { return mcraFilm({ seed: 43, bg: '#0c1a10', prot: '#7b8c7f', prot2: '#5a6b5e', core: '#24693a', acc: '#5fcf7f', accLight: '#cde8c4', dnaA: '#2e8545', dnaB: '#cde8c4', cons: '#2a3f2f', amp: '#3f6b4b', c: '#8f9a92', s: '#e2c25a', s2: '#c98a6a', ni: '#7fd6c4',
       c1: 'Methyl-coenzyme M reductase makes methane in methanogens', c2: 'Its alpha subunit, mcrA, holds the nickel cofactor F430', c3: 'mcrA closes the mcrBDCGA operon on the chromosome', c4: 'mcrA gene · the mlas–mcrA-rev and ME1–ME2 fragments' }); },
+    'pmoa': function () { return pmoaFilm({ seed: 47, bg: '#1c0f0d', prot: '#8e7d7a', prot2: '#6b5a57', core: '#8f3a2c', acc: '#e0745e', accLight: '#f1dedc', dnaA: '#b84937', dnaB: '#f1dedc', cons: '#4a2f2b', amp: '#7a453b', c: '#8f9a92', o: '#e07a6a', lipid: '#a3908a',
+      c1: 'Particulate methane monooxygenase lets bacteria eat methane', c2: 'Its subunit A, pmoA, spans the membrane at the core of the enzyme', c3: 'pmoA sits between pmoC and pmoB on the chromosome', c4: 'pmoA gene · the A189–mb661 fragment' }); },
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },

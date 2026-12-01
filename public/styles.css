@@ -272,3 +272,7 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* 16 labs: the ITS note takes a full row in two columns and the last two cells in three */
 @media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
 @media (min-width: 1100px) { .card-note { grid-column: span 2; } }
+.c-pmoa { --lab: #b84937; --lab-text: #963a2b; }
+/* 17 labs: the ITS note fills the last cell in two columns and in three */
+@media (min-width: 700px) { .card-note { grid-column: auto; } }
+@media (min-width: 1100px) { .card-note { grid-column: auto; } }
