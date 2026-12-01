@@ -603,6 +603,56 @@
     } };
   }
 
+  // ---------- amoA story: ammonia monooxygenase in the membrane, turning ammonia into hydroxylamine ----------
+  function amoaFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#7a7f6a', o.prot2]);
+    // ammonia monooxygenase: three copies of A, B and C sitting across the membrane; subunit A in the middle
+    var amo = makeCluster(o.seed, 46, 34, 140, 3, 6.4, [o.prot, o.prot2]);
+    var subA = makeCluster(o.seed + 7, 20, 26, 26, 2.6, 4.8, [o.core]);
+    var lipids = []; for (var k = 0; k < 44; k++) lipids.push(k);
+    var chr = []; for (var k2 = 0; k2 < 90; k2++) chr.push(k2 / 90);
+    var T = 15;
+    function nh3(ctx, x, y, a, t) { sphere(ctx, x, y, 2.8, o.n, a); for (var h = 0; h < 3; h++) sphere(ctx, x + Math.cos(h * 2.09 + t) * 3.8, y + Math.sin(h * 2.09 + t) * 3.8, 1.3, '#f2f4f6', a); }
+    function nh2oh(ctx, x, y, a, t) { sphere(ctx, x - 2.2, y, 2.8, o.n, a); sphere(ctx, x + 2.6, y, 2.6, '#e07a6a', a); sphere(ctx, x - 4.6, y - 3, 1.3, '#f2f4f6', a); sphere(ctx, x - 4.6, y + 3, 1.3, '#f2f4f6', a); sphere(ctx, x + 5.4, y - 1.6, 1.3, '#f2f4f6', a); }
+    return { T: T, draw: function (ctx, t) {
+      var focus = span(t, 3.4, 5.2), gone = span(t, 7, 8), back = span(t, 7.6, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .25;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      var sceneA = (1 - gone) * endFade;
+      // the cell membrane: two rows of lipid heads
+      lipids.forEach(function (i) { var x = i * 7.6 - 4, w = Math.sin(t * 1.3 + i * .7) * .6;
+        if (Math.abs(x - 160) < 44) return;
+        sphere(ctx, x, 74 + w, 3, o.lipid, sceneA * .75 * (1 - focus * .4)); sphere(ctx, x, 110 - w, 3, o.lipid, sceneA * .75 * (1 - focus * .4)); });
+      // ammonia drifting in from outside, hydroxylamine leaving on the inside (each turn of the enzyme)
+      for (var i = 0; i < 5; i++) {
+        var c = ((t * .45 + i / 5) % 1), inA = sceneA * (1 - focus * .6);
+        if (c < .45) nh3(ctx, lerp(30 + i * 60, 152, span(c, 0, .45)), lerp(14, 70, span(c, 0, .45)), inA * .9, t);
+        else { var q = span(c, .5, 1); nh2oh(ctx, lerp(168, 300 - i * 50, q), lerp(112, 170 - (i % 2) * 10, q), inA * (1 - q * .3), t); }
+      }
+      drawCluster(ctx, amo, 160, 92, 1, sceneA, t, { fadeOf: function () { return 1 - focus * .7; }, colOf: function (b) { return mix(b.c, '#5d6250', focus * .5); } });
+      drawCluster(ctx, subA, 160, 92, 1, sceneA, t, { colOf: function (b) { return focus > 0 ? mix(o.core, o.acc, focus) : b.c; } });
+      label(ctx, 'ammonia monooxygenase', 160, 40, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'subunit A: amoA', 160, 136, '#ffffff', focus * sceneA * .9, 9);
+      label(ctx, 'NH₃ → NH₂OH', 160, 160, o.accLight, span(t, 5.6, 6.4) * sceneA * .9, 9);
+      ctx.restore();
+      // back to the chromosome, where amoA sits between amoC and amoB
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 58;
+      chr.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .2, inG = q > .62 && q < .67;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .8, 2.2, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'amoC · amoA · amoB', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 168, col: o.cons }, { w: 163, col: o.amp, text: 'A189 →' }, { w: 18, col: o.cons }, { w: 314, col: o.acc, glow: true }, { w: 18, col: o.cons }, { w: 120, col: o.amp, text: '→ amoA-2R' }, { w: 30, col: o.cons }], toGene * endFade, 12.2, t, '#ffffff');
+      label(ctx, 'amoA-1F → A682 · shared by both primer pairs', 30 + 506 / 831 * 260, 84, o.accLight, span(t, 12.8, 13.4) * endFade, 8.5);
+      label(ctx, 'amoA · 831 bp', 160, 136, '#ffffff', span(t, 12.4, 13) * endFade * .8, 8.5);
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
@@ -619,6 +669,8 @@
       c1: 'DNA gyrase twists bacterial DNA into supercoils', c2: 'Its two B subunits, gyrB, run it on ATP', c3: 'gyrB sits on the bacterial chromosome', c4: 'gyrB gene · the universal amplicon and the QRDR' }); },
     'nifh': function () { return nifhFilm({ seed: 37, bg: '#0f1820', prot: '#7d8a96', prot2: '#5d6a76', core: '#3f6680', acc: '#7fb0d0', accLight: '#cfdbe5', dnaA: '#4d6a80', dnaB: '#cfdbe5', cons: '#2c3a46', amp: '#45627a', n2: '#9fb7c9',
       c1: 'Nitrogenase turns nitrogen from the air into ammonia', c2: 'Its Fe protein, nifH, feeds it electrons, burning ATP', c3: 'nifH sits with nifD and nifK on the chromosome', c4: 'nifH gene · the nifH1–nifH2 fragment and the cluster loop' }); },
+    'amoa': function () { return amoaFilm({ seed: 41, bg: '#151a0c', prot: '#8a8e78', prot2: '#666b55', core: '#5d6a17', acc: '#b6c43a', accLight: '#e1e7b5', dnaA: '#66731a', dnaB: '#e1e7b5', cons: '#3a3f22', amp: '#56602a', n: '#9fb7c9', lipid: '#a39a7c',
+      c1: 'Ammonia monooxygenase starts nitrification in the cell membrane', c2: 'Its subunit A, amoA, turns ammonia into hydroxylamine', c3: 'amoA sits between amoC and amoB on the chromosome', c4: 'amoA gene · the amoA-1F–amoA-2R and A189–A682 fragments' }); },
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
