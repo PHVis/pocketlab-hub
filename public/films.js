@@ -551,6 +551,58 @@
     } };
   }
 
+  // ---------- nifH story: nitrogenase fixing N2, fed by its Fe protein ----------
+  function nifhFilm(o) {
+    var crowd = makeCrowd(o.seed + 3, 40, [o.prot, '#6b7a88', o.prot2]);
+    // the MoFe protein (nifD and nifK) in the middle, an Fe protein dimer (nifH) docking on each side
+    var mofe = makeCluster(o.seed, 40, 30, 130, 3, 6.6, [o.prot, o.prot2]);
+    var feL = makeCluster(o.seed + 5, 16, 20, 34, 2.6, 5.4, [o.core]), feR = makeCluster(o.seed + 6, 16, 20, 34, 2.6, 5.4, [o.core]);
+    var atp = function (k) { return makeCluster(o.seed + 40 + k, 5, 4, 7, 1.4, 2.4, ['#e8a33d', '#d0782a']); };
+    var atps = [atp(0), atp(1), atp(2), atp(3)];
+    var chr = []; for (var k = 0; k < 90; k++) chr.push(k / 90);
+    var T = 15;
+    return { T: T, draw: function (ctx, t) {
+      var dock = span(t, 1.2, 3.2), focus = span(t, 3.4, 5.2), gone = span(t, 7, 8), back = span(t, 7.6, 9.6), toGene = span(t, 10.6, 12.2), endFade = 1 - span(t, 14.3, 15);
+      var zoom = 1 + focus * .25;
+      backdrop(ctx, o.bg, crowd, t, zoom);
+      ctx.save(); ctx.translate(160, 92); ctx.scale(zoom, zoom); ctx.translate(-160, -92);
+      var sceneA = (1 - gone) * endFade;
+      // N2 drifting in, NH3 drifting out (each cycle of the enzyme)
+      for (var i = 0; i < 5; i++) {
+        var c = ((t * .45 + i / 5) % 1), inA = sceneA * (1 - focus * .6);
+        var nx = lerp(20 + i * 50, 150, span(c, 0, .45)), ny = lerp(20 + (i % 2) * 140, 88, span(c, 0, .45));
+        if (c < .45) { sphere(ctx, nx - 2.4, ny, 2.6, o.n2, inA * .9); sphere(ctx, nx + 2.4, ny, 2.6, o.n2, inA * .9); }
+        else { var q = span(c, .5, 1), ax = lerp(170, 300 - i * 30, q), ay = lerp(96, 20 + (i % 3) * 70, q);
+          sphere(ctx, ax, ay, 2.6, o.n2, inA * (1 - q * .3)); for (var h = 0; h < 3; h++) sphere(ctx, ax + Math.cos(h * 2.09 + t) * 3.6, ay + Math.sin(h * 2.09 + t) * 3.6, 1.3, '#f2f4f6', inA * (1 - q * .3)); }
+      }
+      drawCluster(ctx, mofe, 160, 92, 1, sceneA, t, { fadeOf: function () { return 1 - focus * .7; }, colOf: function (b) { return mix(b.c, '#5b6672', focus * .5); } });
+      var fx = lerp(60, 112, dock), fx2 = lerp(260, 208, dock);
+      [[feL, fx], [feR, fx2]].forEach(function (f) {
+        drawCluster(ctx, f[0], f[1], 92, 1, sceneA, t, { colOf: function (b) { return focus > 0 ? mix(o.core, o.acc, focus) : b.c; } });
+      });
+      // ATP settling into the Fe proteins
+      atps.forEach(function (a, k) { var left = k < 2, tx = left ? fx - 4 : fx2 + 4, ty = 92 + (k % 2 ? 14 : -14);
+        drawCluster(ctx, a, lerp(left ? 10 : 310, tx, span(t, 3.6 + k * .2, 5.4 + k * .2)), lerp(k % 2 ? 170 : 14, ty, span(t, 3.6 + k * .2, 5.4 + k * .2)), 1.3, span(t, 3.6 + k * .2, 4.2 + k * .2) * sceneA, t); });
+      label(ctx, 'nitrogenase', 160, 50, '#ffffff', (1 - focus) * span(t, .4, 1) * .85 * endFade, 9);
+      label(ctx, 'Fe protein: nifH', fx, 128, '#ffffff', focus * sceneA * .9, 9);
+      label(ctx, 'N₂ → NH₃', 160, 150, o.accLight, span(t, 5.6, 6.4) * sceneA * .9, 9);
+      ctx.restore();
+      // back to the chromosome, where nifH sits first in the nifHDK operon
+      var ringA = back * endFade * (1 - toGene * .85), rcx = 160, rcy = 90, rr = 58;
+      chr.forEach(function (q, i) {
+        var ang = q * 6.2832 + t * .2, inG = q > .62 && q < .67;
+        sphere(ctx, rcx + Math.cos(ang) * rr, rcy + Math.sin(ang) * rr * .8, 2.2, inG ? o.acc : (i % 2 ? o.dnaA : o.dnaB), ringA);
+      });
+      label(ctx, 'nifH · nifD · nifK', rcx, rcy + 3, '#ffffff', ringA * .8, 9);
+      geneBar(ctx, 30, 92, 260, 22, [{ w: 131, col: o.cons }, { w: 160, col: o.amp, text: 'nifH1 → nifH2' }, { w: 108, col: o.acc, glow: true }, { w: 60, col: o.amp }, { w: 414, col: o.cons, text: 'nifH · 873 bp' }], toGene * endFade, 12.2, t, '#ffffff');
+      label(ctx, 'cluster loop · Cys97–Cys132', 30 + 345 / 873 * 260, 84, o.accLight, span(t, 12.8, 13.4) * endFade, 8.5);
+      caption(ctx, o.c1, t < 3.6 ? 1 - span(t, 3.2, 3.6) : 0, '#ffffff');
+      caption(ctx, o.c2, span(t, 3.6, 4) * (1 - span(t, 7.2, 7.6)), '#ffffff');
+      caption(ctx, o.c3, span(t, 7.6, 8) * (1 - span(t, 10.6, 11)), '#ffffff');
+      caption(ctx, o.c4, span(t, 11, 11.4) * endFade, '#ffffff');
+    } };
+  }
+
   var FILMS = {
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
@@ -565,6 +617,8 @@
       c1: 'RNA polymerase copies a gene into RNA', c2: 'Its β subunit, rpoB, is where rifampicin binds', c3: 'rpoB sits on the bacterial chromosome', c4: 'rpoB gene · the rifampicin resistance region (RRDR)' }); },
     'gyrb': function () { return gyrbFilm({ seed: 31, bg: '#140f24', prot: '#837d96', prot2: '#625c76', core: '#5a3aa6', acc: '#9b7bf0', accLight: '#d8ccf3', rna: '#d8ccf3', dnaA: '#6b45c2', dnaB: '#d8ccf3', cons: '#3a3054', amp: '#5c4b8a',
       c1: 'DNA gyrase twists bacterial DNA into supercoils', c2: 'Its two B subunits, gyrB, run it on ATP', c3: 'gyrB sits on the bacterial chromosome', c4: 'gyrB gene · the universal amplicon and the QRDR' }); },
+    'nifh': function () { return nifhFilm({ seed: 37, bg: '#0f1820', prot: '#7d8a96', prot2: '#5d6a76', core: '#3f6680', acc: '#7fb0d0', accLight: '#cfdbe5', dnaA: '#4d6a80', dnaB: '#cfdbe5', cons: '#2c3a46', amp: '#45627a', n2: '#9fb7c9',
+      c1: 'Nitrogenase turns nitrogen from the air into ammonia', c2: 'Its Fe protein, nifH, feeds it electrons, burning ATP', c3: 'nifH sits with nifD and nifK on the chromosome', c4: 'nifH gene · the nifH1–nifH2 fragment and the cluster loop' }); },
     '18s': function () { return rrnaFilm({ seed: 18, bg: '#122421', prot: '#7f958e', prot2: '#5b7069', rna: '#d2a98b', rna2: '#b07a58', acc: '#e7b48f', mrna: '#a6c3b9', pep: '#e8c07a', dnaA: '#b07a58', dnaB: '#e0bfa6', cons: '#3e5550',
       bigName: 'large subunit (60S)', smallName: 'small subunit (40S)',
       c1: 'A eukaryotic ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 18S rRNA', c4: 'Traced back to the rDNA in the nucleolus', c5: '18S gene · nine variable regions' }); },
