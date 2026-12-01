@@ -277,8 +277,6 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* Cite strip on the main page */
 .cite-strip .doi-badge { margin-top: 22px; }
 .cite-strip .about-cite-note a { color: var(--text); font-weight: 600; }
-@media (min-width: 1100px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1240px) { .cards-4 { grid-template-columns: repeat(4, 1fr); gap: 24px; } .cards-4 .card { padding: 24px; } .cards-4 .film { margin: -24px -24px 20px; } }
 
 /* "Which marker should I use?": questions on the left, markers that jump to their cards */
 .picker { margin-top: 36px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--marigold); }
@@ -297,3 +295,46 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* Gel lanes jump to their cards */
 .lane-link { cursor: pointer; }
 .lane-link:hover .lane { text-decoration: underline; }
+
+/* Dark gallery: the labs section turns dark like the films, so cards and films read as one band.
+   The background bleeds to the window edges without extra markup. */
+#labs { --stage: #10161d; --stage-2: #17202a; --stage-line: #263240;
+  background: var(--stage); box-shadow: 0 0 0 100vmax var(--stage); clip-path: inset(0 -100vmax);
+  color: #e9eef3; margin-top: 104px; padding-top: 72px; padding-bottom: 96px; }
+@media (min-width: 760px) { #labs { margin-top: 136px; padding-top: 96px; } }
+#labs + .section { padding-top: 104px; }
+#labs h2, #labs h3 { color: #fff; }
+#labs .eyebrow { color: var(--marigold); }
+#labs .lead, #labs .group-head p, #labs .picker > p { color: #9fb0c0; }
+#labs :focus-visible { outline-color: var(--marigold); }
+#labs .picker { background: var(--stage-2); border-color: var(--stage-line); border-top-color: var(--marigold); }
+#labs .picker-list > div, #labs .group-head { border-color: var(--stage-line); }
+#labs .pick { color: #fff; }
+#labs .pick-note { color: #9fb0c0; }
+#labs .lab-chips { background: rgba(16, 22, 29, .94); border-color: var(--stage-line); }
+#labs .lab-chips a { background: var(--stage-2); border-color: var(--stage-line); color: #fff; }
+#labs .lab-chips a:hover { border-color: #fff; }
+#labs .lab-chips a span { color: #9fb0c0; }
+#labs a.card { background: #141a22; border: 0; border-top: 3px solid var(--lab); }
+#labs a.card:hover { box-shadow: 0 12px 34px rgba(0, 0, 0, .45); }
+#labs .card-name, #labs .card-name span { color: #fff; }
+#labs .card-who { color: color-mix(in srgb, var(--lab) 50%, #fff); }
+#labs .card-text, #labs .card-facts { color: #a9b6c3; }
+#labs .card-facts b { color: #fff; }
+#labs .card-go { color: #fff; border-color: var(--stage-line); }
+#labs .film-hint { display: none; }
+
+/* One featured film per group: the first lab gets a wide film with its text beside it,
+   the rest sit below (three across after four-lab groups, two across after three-lab groups). */
+@media (min-width: 900px) {
+  .lab-group .cards { grid-template-columns: repeat(2, 1fr); }
+  .lab-group .cards-4 { grid-template-columns: repeat(3, 1fr); }
+  .lab-group .cards > a.card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.9fr 1fr; grid-template-rows: auto auto auto 1fr auto auto; column-gap: 36px; padding: 0 32px 0 0; }
+  .lab-group .cards > a.card:first-child .film { grid-row: 1 / -1; margin: 0; }
+  .lab-group .cards > a.card:first-child .card-head { margin-top: 36px; }
+  .lab-group .cards > a.card:first-child .card-go { margin-bottom: 32px; }
+  .lab-group .cards > a.card:first-child .card-name { font-size: 2.6rem; }
+}
+/* The ITS or ITS2 note stays a light card in the dark section, so its map keeps its colours. */
+#labs .card-note { color: var(--ink); }
+#labs .card-note .card-who { color: var(--muted); }

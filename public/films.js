@@ -1,6 +1,6 @@
 // Card films: each lab card shows its gene at work in the cell, then traces the path
-// back to the gene the lab reads. Drawn on a canvas, played only while the card is
-// hovered (or, on touch screens, while it sits mid-screen). Reduced motion: still frame.
+// back to the gene the lab reads. Drawn on a canvas, played while the card is mostly
+// on screen, and paused when it scrolls away or the tab is hidden. Reduced motion: still frame.
 (function () {
   'use strict';
   var W = 320, H = 180;
@@ -825,20 +825,20 @@
     size();
   }
 
-  var touch = window.matchMedia && matchMedia('(hover: none)').matches;
   var players = [];
   document.querySelectorAll('.card[data-film]').forEach(function (card) {
     var p = new Player(card, card.getAttribute('data-film'));
     players.push(p);
-    if (!touch) {
-      card.addEventListener('mouseenter', p.play); card.addEventListener('mouseleave', p.stop);
-      card.addEventListener('focus', p.play); card.addEventListener('blur', p.stop);
-    }
     card._player = p;
   });
-  if (touch && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var p = e.target._player; e.isIntersecting ? p.play() : p.stop(); }); }, { rootMargin: '-30% 0px -30% 0px' });
-    document.querySelectorAll('.card[data-film]').forEach(function (c) { io.observe(c); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var p = e.target._player; p.inView = e.isIntersecting; e.isIntersecting && !document.hidden ? p.play() : p.stop(); });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.card[data-film]').forEach(function (c) { io.observe(c.querySelector('.film')); c.querySelector('.film')._player = c._player; });
+    document.addEventListener('visibilitychange', function () {
+      players.forEach(function (p) { document.hidden ? p.stop() : (p.inView && p.play()); });
+    });
   }
   window.__films = { players: players, FILMS: FILMS };
 })();
