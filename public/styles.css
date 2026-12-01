@@ -359,5 +359,18 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .page-home .aln-cloth { border-color: var(--line); }
 .page-home .doi-badge { border: 1px solid var(--line); }
 .page-home #labs { background: transparent; box-shadow: none; clip-path: none; margin-top: 0; padding-bottom: 0; }
-.page-home .card-note { background: #fff; --muted: #5a6672; --line: #e4e0d7; --text: #1d2a36; }
-.page-home .card-note h4 { color: var(--ink); }
+/* The ITS or ITS2 note and the stitched alignment, redrawn for the dark page */
+.page-home #labs .card-note { background: var(--card); color: var(--text); border: 1px solid var(--line); border-top: 3px solid var(--marigold); }
+.page-home #labs .card-note .card-who { color: var(--muted); }
+.page-home .card-note h4 { color: #fff; }
+.page-home .its-map .seg { stroke: #5d6f81; }
+.page-home .its-map .gene { fill: #2b3949; }
+.page-home .its-map .spacer { fill: #10161d; }
+.page-home .its-map .seg-t { fill: #e9eef3; }
+.page-home .its-map .br-its { stroke: #e8b04a; }
+.page-home .its-map .br-its2 { stroke: #7f9ff0; }
+.page-home .its-map .t-its, .page-home .note-cols dt.t-its { fill: #f0c46a; color: #f0c46a; }
+.page-home .its-map .t-its2, .page-home .note-cols dt.t-its2 { fill: #a9c0f5; color: #a9c0f5; }
+.page-home .aln-cloth { background: #141c25; }
+.page-home .stitch .bs { stroke: #e9eef3; }
+.page-home .ka { background: #3fae8f; color: #0b1117; } .page-home .kc { background: #4f8fd0; color: #0b1117; } .page-home .kg { background: #e8a33d; color: #0b1117; } .page-home .kt { background: #d9604a; color: #0b1117; }
