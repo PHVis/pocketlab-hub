@@ -279,3 +279,21 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .cite-strip .about-cite-note a { color: var(--text); font-weight: 600; }
 @media (min-width: 1100px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1240px) { .cards-4 { grid-template-columns: repeat(4, 1fr); gap: 24px; } .cards-4 .card { padding: 24px; } .cards-4 .film { margin: -24px -24px 20px; } }
+
+/* "Which marker should I use?": questions on the left, markers that jump to their cards */
+.picker { margin-top: 36px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--marigold); }
+.picker > p { margin-top: 6px; color: var(--muted); }
+.picker-list { display: grid; margin: 18px 0 0; column-gap: 48px; }
+@media (min-width: 900px) { .picker-list { grid-template-columns: 1fr 1fr; } }
+.picker-list > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.picker-list dt { font-size: 1rem; }
+.picker-list dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pick { display: inline-block; min-width: 3.5em; text-align: center; padding: 4px 10px; border: 1px solid var(--lab); border-radius: 999px; color: var(--lab-text); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.pick:hover { background: var(--lab); color: #fff; }
+.pick-note { font-size: .875rem; color: var(--muted); }
+.card { scroll-margin-top: 90px; }
+.card:target { box-shadow: 0 0 0 3px var(--lab); }
+
+/* Gel lanes jump to their cards */
+.lane-link { cursor: pointer; }
+.lane-link:hover .lane { text-decoration: underline; }
