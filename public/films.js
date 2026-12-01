@@ -555,6 +555,12 @@
     '16s': function () { return rrnaFilm({ seed: 16, bg: '#141a29', prot: '#7e8aa3', prot2: '#5f6b84', rna: '#b49bc4', rna2: '#8c6b9c', acc: '#c7a6dc', mrna: '#9fb6c9', pep: '#e8c07a', dnaA: '#8c6b9c', dnaB: '#c7b3d3', cons: '#4a4f66',
       bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
       c1: 'A bacterial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the small one: 16S rRNA', c4: 'Traced back to the DNA it is copied from', c5: '16S gene · nine variable regions' }); },
+    '23s': function () { return rrnaFilm({ seed: 23, large: true, bg: '#0d1b29', prot: '#7e8fa3', prot2: '#5d6e84', rna: '#9fcbe6', rna2: '#1f7fb5', acc: '#4fb0e8', accLight: '#b9dcf0', mrna: '#a6b4c9', pep: '#e8c07a', dnaA: '#1f7fb5', dnaB: '#b9dcf0', cons: '#2f4459',
+      bigName: 'large subunit (50S)', smallName: 'small subunit (30S)',
+      // V1-V12 at their E. coli positions (2,904 bases); the short ones go unlabelled
+      segs: [[79, false], [107, true, 'V1'], [82, false], [174, true, 'V2'], [80, false], [37, true], [25, false], [39, true], [82, false], [57, true], [63, false], [147, true, 'V6'],
+        [136, false], [226, true, 'V7'], [25, false], [242, true, 'V8'], [102, false], [66, true], [80, false], [39, true], [198, false], [142, true, 'V11'], [537, false], [115, true, 'V12'], [24, false]],
+      c1: 'A bacterial ribosome building a protein', c2: 'It splits into its two subunits', c3: 'Inside the large one: 23S rRNA', c4: 'Traced back to the DNA it is copied from', c5: '23S gene · twelve variable regions, V1–V12' }); },
     'rpob': function () { return rpobFilm({ seed: 23, bg: '#1e0f1c', prot: '#8a7d88', prot2: '#6a5d68', core: '#8a3a6c', acc: '#e05aa6', accLight: '#f0c2dd', rna: '#f0c2dd', dnaA: '#b0337f', dnaB: '#f0c2dd', cons: '#4f2f48',
       c1: 'RNA polymerase copies a gene into RNA', c2: 'Its β subunit, rpoB, is where rifampicin binds', c3: 'rpoB sits on the bacterial chromosome', c4: 'rpoB gene · the rifampicin resistance region (RRDR)' }); },
     'gyrb': function () { return gyrbFilm({ seed: 31, bg: '#140f24', prot: '#837d96', prot2: '#625c76', core: '#5a3aa6', acc: '#9b7bf0', accLight: '#d8ccf3', rna: '#d8ccf3', dnaA: '#6b45c2', dnaB: '#d8ccf3', cons: '#3a3054', amp: '#5c4b8a',
