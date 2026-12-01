@@ -160,7 +160,6 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .card-note:hover { box-shadow: none; transform: none; }
 .card-note .card-who { margin-top: 0; }
 .card-note h3 { margin-top: 8px; }
-@media (min-width: 1100px) { .card-note { grid-column: span 2; } }
 .its-map { width: 100%; height: auto; margin-top: 22px; }
 .its-map .seg { stroke: var(--ink); stroke-width: 1; }
 .its-map .gene { fill: #e9e5dc; }
@@ -226,53 +225,57 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 .tools-more { margin-top: 28px; color: var(--muted); }
 .tools-more a { color: var(--text); font-weight: 600; }
 
-/* rpoB lab; with eight labs the note fills the last row (span 2 in two columns, 1 in three) */
+/* rpoB lab */
 .c-rpob { --lab: #b0337f; --lab-text: #8e2867; }
-@media (min-width: 1100px) { .card-note { grid-column: auto; } }
-@media (min-width: 700px) and (max-width: 1099px) { .card-note { grid-column: span 2; } }
 .card-note { container-type: inline-size; }
 @container (max-width: 520px) { .its-map-w { display: none; } .its-map-s { display: block; } .note-cols { grid-template-columns: 1fr; } }
 @container (min-width: 521px) { .its-map-w { display: block; } .its-map-s { display: none; } }
 
-/* cytb lab; with nine labs the note takes its own full row in three columns, one cell in two */
+/* cytb lab */
 .c-cytb { --lab: #c2551f; --lab-text: #9a3f12; }
-@media (min-width: 1100px) { .card-note { grid-column: 1 / -1; } }
-@media (min-width: 700px) and (max-width: 1099px) { .card-note { grid-column: auto; } }
 @container (min-width: 900px) {
   .note-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
   .note-in .note-cols { grid-template-columns: 1fr; margin-top: 0; }
 }
 
-/* 28S lab; with ten labs the note shares the last row with one card in three columns, and takes a full row in two */
+/* 28S lab */
 .c-28s { --lab: #1f8f5f; --lab-text: #17734b; }
-@media (min-width: 700px) { .card-note { grid-column: span 2; } }
 .small a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .small a:hover { color: #fff; }
 @media (min-width: 1100px) { .about-notes-3 { grid-template-columns: repeat(3, 1fr); } }
 
-/* trnL lab; with eleven labs the note takes the last cell in both two and three columns */
+/* trnL lab */
 .c-trnl { --lab: #737d0f; --lab-text: #5a620b; }
-@media (min-width: 700px) { .card-note { grid-column: auto; } }
 .c-gyrb { --lab: #6b45c2; --lab-text: #5a39a6; }
-/* 12 labs fill the grid; the ITS note takes a full row of its own */
-@media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
+/* 12 labs fill the grid */
 .c-23s { --lab: #1f7fb5; --lab-text: #176591; }
-/* 13 labs: the ITS note fills the last cell in two columns and the last two in three */
-@media (min-width: 700px) { .card-note { grid-column: auto; } }
-@media (min-width: 1100px) { .card-note { grid-column: span 2; } }
 .c-nifh { --lab: #4d6a80; --lab-text: #3b5466; }
-/* 14 labs: the ITS note takes a full row in two columns and the last cell in three */
-@media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .card-note { grid-column: auto; } }
 .c-amoa { --lab: #66731a; --lab-text: #4f5914; }
-/* 15 labs: the ITS note fills the last cell in two columns and a full row in three */
-@media (min-width: 700px) { .card-note { grid-column: auto; } }
-@media (min-width: 1100px) { .card-note { grid-column: 1 / -1; } }
 .c-mcra { --lab: #2e8545; --lab-text: #236b37; }
-/* 16 labs: the ITS note takes a full row in two columns and the last two cells in three */
-@media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .card-note { grid-column: span 2; } }
 .c-pmoa { --lab: #b84937; --lab-text: #963a2b; }
-/* 17 labs: the ITS note fills the last cell in two columns and in three */
-@media (min-width: 700px) { .card-note { grid-column: auto; } }
-@media (min-width: 1100px) { .card-note { grid-column: auto; } }
+
+/* Labs grouped by organism, with a sticky row of jump links */
+.lab-chips { position: sticky; top: 0; z-index: 5; margin: 32px calc(var(--gutter) * -1) 0; padding: 12px var(--gutter); background: rgba(252, 251, 248, .94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.lab-chips ul { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.lab-chips ul::-webkit-scrollbar { display: none; }
+.lab-chips a { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.lab-chips a:hover { border-color: var(--ink); }
+.lab-chips a span { font-family: var(--mono); font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.lab-group { margin-top: 56px; scroll-margin-top: 80px; }
+.lab-group .cards { margin-top: 24px; }
+.group-head { display: grid; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.group-head h3 { font-size: 1.75rem; }
+.group-head p { color: var(--muted); max-width: 46em; }
+@media (min-width: 900px) { .group-head { grid-template-columns: 22rem 1fr; align-items: baseline; gap: 24px; } }
+.card-note h4 { margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; }
+@media (min-width: 700px) { .card-note { grid-column: 1 / -1; } }
+
+/* Every card the same shape: a line on what it is for, then the same facts */
+.card-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: .9375rem; color: var(--muted); }
+.card-facts b { font-family: var(--mono); font-size: .875rem; font-weight: 600; color: var(--text); }
+
+/* Cite strip on the main page */
+.cite-strip .doi-badge { margin-top: 22px; }
+.cite-strip .about-cite-note a { color: var(--text); font-weight: 600; }
+@media (min-width: 1100px) { .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1240px) { .cards-4 { grid-template-columns: repeat(4, 1fr); gap: 24px; } .cards-4 .card { padding: 24px; } .cards-4 .film { margin: -24px -24px 20px; } }
