@@ -338,3 +338,26 @@ figcaption { display: flex; align-items: flex-start; justify-content: space-betw
 /* The ITS or ITS2 note stays a light card in the dark section, so its map keeps its colours. */
 #labs .card-note { color: var(--ink); }
 #labs .card-note .card-who { color: var(--muted); }
+
+/* Pause button on each group's featured film. It sits beside the card link, over the film's corner. */
+.lab-group .cards { position: relative; }
+.film-toggle { position: absolute; top: 14px; left: 14px; z-index: 2; min-height: 36px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 600 .875rem var(--sans); cursor: pointer; }
+.film-toggle:hover { background: rgba(0, 0, 0, .8); border-color: #fff; }
+.film-toggle:focus-visible { outline: 2px solid var(--marigold); outline-offset: 2px; }
+.lab-group .cards > a.card:first-child { margin-top: 0; }
+
+/* The main page is dark throughout, like the films. The About page keeps the light theme. */
+.page-home { --bg: #10161d; --text: #e9eef3; --muted: #9fb0c0; --line: #263240; --card: #17202a; --marigold-text: #e8a33d; }
+.page-home .topbar { background: #0b1117; border-bottom: 1px solid var(--line); }
+.page-home .footer { background: #0b1117; border-top: 1px solid var(--line); }
+.page-home .btn { background: var(--marigold); color: var(--ink); }
+.page-home .btn:hover { background: #f4c879; }
+.page-home .gel-svg { border: 1px solid var(--line); }
+.page-home .gel-toggle { color: var(--text); border-color: var(--line); }
+.page-home .gel-toggle:hover { border-color: var(--text); }
+.page-home .tools > div { border-top-color: var(--text); }
+.page-home .aln-cloth { border-color: var(--line); }
+.page-home .doi-badge { border: 1px solid var(--line); }
+.page-home #labs { background: transparent; box-shadow: none; clip-path: none; margin-top: 0; padding-bottom: 0; }
+.page-home .card-note { background: #fff; --muted: #5a6672; --line: #e4e0d7; --text: #1d2a36; }
+.page-home .card-note h4 { color: var(--ink); }

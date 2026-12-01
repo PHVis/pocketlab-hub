@@ -1,6 +1,7 @@
 // Card films: each lab card shows its gene at work in the cell, then traces the path
-// back to the gene the lab reads. Drawn on a canvas, played while the card is mostly
-// on screen, and paused when it scrolls away or the tab is hidden. Reduced motion: still frame.
+// back to the gene the lab reads. Drawn on a canvas. The featured film of each group plays by
+// itself while it is on screen, with a pause button; the others play on hover (or, on touch
+// screens, while the card sits mid-screen). Reduced motion: still frame.
 (function () {
   'use strict';
   var W = 320, H = 180;
@@ -819,26 +820,63 @@
       var t = ((now - start) / 1000) % film.T; offset = t; draw(t); raf = requestAnimationFrame(frame);
     }
     this.play = function () { if (playing || reduce) return; playing = true; card.classList.add('is-playing'); start = performance.now() - offset * 1000; raf = requestAnimationFrame(frame); };
+    this.pause = function () { if (!playing) return; playing = false; cancelAnimationFrame(raf); card.classList.remove('is-playing'); };
     this.stop = function () { if (!playing) return; playing = false; cancelAnimationFrame(raf); card.classList.remove('is-playing'); offset = 0; draw(0); };
     window.addEventListener('resize', size);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
     size();
   }
 
-  var players = [];
+  var touch = window.matchMedia && matchMedia('(hover: none)').matches;
+  var players = [], featured = [], others = [];
   document.querySelectorAll('.card[data-film]').forEach(function (card) {
     var p = new Player(card, card.getAttribute('data-film'));
-    players.push(p);
-    card._player = p;
+    players.push(p); card._player = p;
+    var isFeatured = card.parentNode.matches('.lab-group .cards') && card === card.parentNode.firstElementChild;
+    (isFeatured ? featured : others).push(card);
   });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var p = e.target._player; p.inView = e.isIntersecting; e.isIntersecting && !document.hidden ? p.play() : p.stop(); });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.card[data-film]').forEach(function (c) { io.observe(c.querySelector('.film')); c.querySelector('.film')._player = c._player; });
-    document.addEventListener('visibilitychange', function () {
-      players.forEach(function (p) { document.hidden ? p.stop() : (p.inView && p.play()); });
+
+  // Others: hover or keyboard focus on pointer screens.
+  if (!touch) others.forEach(function (card) {
+    var p = card._player;
+    card.addEventListener('mouseenter', p.play); card.addEventListener('mouseleave', p.stop);
+    card.addEventListener('focus', p.play); card.addEventListener('blur', p.stop);
+  });
+
+  // Featured: a pause button over the film. It sits next to the card link, not inside it.
+  featured.forEach(function (card) {
+    var p = card._player;
+    p.userPaused = false;
+    if (reduce) return;
+    var name = card.querySelector('.card-name').firstChild.textContent.trim();
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'film-toggle';
+    btn.setAttribute('aria-label', 'Pause the ' + name + ' film');
+    btn.textContent = 'Pause';
+    btn.addEventListener('click', function () {
+      p.userPaused = !p.userPaused;
+      btn.textContent = p.userPaused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', (p.userPaused ? 'Play' : 'Pause') + ' the ' + name + ' film');
+      p.userPaused ? p.pause() : (p.inView && p.play());
     });
+    card.parentNode.insertBefore(btn, card.nextSibling);
+  });
+
+  if ('IntersectionObserver' in window) {
+    // Featured films play while most of the film is on screen and the tab is visible.
+    var fio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var p = e.target._player; p.inView = e.isIntersecting;
+        if (e.isIntersecting && !document.hidden && !p.userPaused) p.play(); else p.pause(); });
+    }, { threshold: 0.6 });
+    featured.forEach(function (c) { var f = c.querySelector('.film'); f._player = c._player; fio.observe(f); });
+    document.addEventListener('visibilitychange', function () {
+      featured.forEach(function (c) { var p = c._player; document.hidden ? p.pause() : (p.inView && !p.userPaused && p.play()); });
+    });
+    // On touch screens the other cards play one at a time, while mid-screen.
+    if (touch) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var p = e.target._player; e.isIntersecting ? p.play() : p.stop(); }); }, { rootMargin: '-40% 0px -40% 0px' });
+      others.forEach(function (c) { io.observe(c); });
+    }
   }
   window.__films = { players: players, FILMS: FILMS };
 })();
