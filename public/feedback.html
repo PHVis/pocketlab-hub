@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · pocketlab</title>
+<meta name="description" content="Report a problem, suggest an idea or ask a question about pocketlab or any of its labs.">
+<meta name="theme-color" content="#1d2a36">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/pocketlab-favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://pocketlab.fyi/feedback">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pocketlab">
+<meta property="og:title" content="Feedback · pocketlab">
+<meta property="og:description" content="Report a problem, suggest an idea or ask a question.">
+<meta property="og:url" content="https://pocketlab.fyi/feedback">
+<meta property="og:image" content="https://pocketlab.fyi/pocketlab-social-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pocketlab: molecular biology labs that run in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page-about page-feedback">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <a class="brand" href="/" aria-label="pocketlab home"><img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="138" height="36"></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#labs">Labs</a></li>
+        <li><a href="/#barcodes">Barcodes</a></li>
+        <li><a href="/#tools">Tools</a></li>
+        <li><a href="/about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap feedback" aria-labelledby="feedback-title">
+  <p class="eyebrow">Feedback</p>
+  <h1 id="feedback-title">Tell me what to fix.</h1>
+  <p class="sub">Problems, ideas and questions all help.</p>
+  <p class="intro">Every message goes straight to the person who builds pocketlab. If something went wrong, say what you did, what you expected and what happened instead.</p>
+
+  <div class="feedback-done" id="feedback-done" tabindex="-1" hidden>
+    <h2>Thank you, your message is on its way.</h2>
+    <p>If you left an email address, you’ll hear back there. <a href="/feedback" id="feedback-again">Send another message</a> or <a href="/">go back to the labs</a>.</p>
+  </div>
+
+  <form class="feedback-form" id="feedback-form" action="/api/feedback" method="post">
+    <fieldset class="feedback-kinds">
+      <legend>What is it about?</legend>
+      <label><input type="radio" name="kind" value="bug" required checked><span>Something isn’t working</span></label>
+      <label><input type="radio" name="kind" value="idea"><span>An idea or suggestion</span></label>
+      <label><input type="radio" name="kind" value="question"><span>A question</span></label>
+      <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+    </fieldset>
+
+    <label class="feedback-field" for="feedback-lab">Which lab?
+      <select id="feedback-lab" name="lab" required>
+          <option value="general">General / not sure</option>
+          <option value="hub">pocketlab (the main site)</option>
+          <option value="16s">16S Workbench</option>
+          <option value="23s">23S Workbench</option>
+          <option value="rpob">rpoB Workbench</option>
+          <option value="gyrb">gyrB Workbench</option>
+          <option value="nifh">nifH Workbench</option>
+          <option value="amoa">amoA Workbench</option>
+          <option value="mcra">mcrA Workbench</option>
+          <option value="pmoa">pmoA Workbench</option>
+          <option value="18s">18S Workbench</option>
+          <option value="28s">28S Workbench</option>
+          <option value="its">ITS Workbench</option>
+          <option value="coi">COI Workbench</option>
+          <option value="cytb">cytb Workbench</option>
+          <option value="12s">12S Workbench</option>
+          <option value="rbcl">rbcL Workbench</option>
+          <option value="trnl">trnL Workbench</option>
+          <option value="its2">ITS2 Workbench</option>
+      </select>
+    </label>
+
+    <label class="feedback-field" for="feedback-message">Your message
+      <textarea id="feedback-message" name="message" rows="8" minlength="5" maxlength="5000" required aria-describedby="feedback-message-hint"></textarea>
+      <span class="feedback-hint" id="feedback-message-hint">Please don’t paste sequences you want to keep private: this message is sent by email.</span>
+    </label>
+
+    <label class="feedback-field" for="feedback-email"><span>Your email <span class="feedback-optional">(optional, only if you’d like a reply)</span></span>
+      <input id="feedback-email" name="email" type="email" maxlength="200" autocomplete="email">
+    </label>
+
+    <label class="feedback-check"><input type="checkbox" id="feedback-share" checked> <span>Include my browser and screen size, to help with problems <span class="feedback-hint" id="feedback-context-text"></span></span></label>
+    <input type="hidden" name="context" id="feedback-context">
+
+    <div class="feedback-trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <p class="feedback-status" id="feedback-status" role="status"></p>
+    <button class="btn" type="submit" id="feedback-submit">Send feedback</button>
+  </form>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <img src="/img/pocketlab-logo-on-dark.svg" alt="pocketlab" width="122" height="32">
+    <ul class="footer-links">
+      <li><a href="https://16s.pocketlab.fyi/">16S Workbench</a></li>
+      <li><a href="https://23s.pocketlab.fyi/">23S Workbench</a></li>
+      <li><a href="https://rpob.pocketlab.fyi/">rpoB Workbench</a></li>
+      <li><a href="https://gyrb.pocketlab.fyi/">gyrB Workbench</a></li>
+      <li><a href="https://nifh.pocketlab.fyi/">nifH Workbench</a></li>
+      <li><a href="https://amoa.pocketlab.fyi/">amoA Workbench</a></li>
+      <li><a href="https://mcra.pocketlab.fyi/">mcrA Workbench</a></li>
+      <li><a href="https://pmoa.pocketlab.fyi/">pmoA Workbench</a></li>
+      <li><a href="https://18s.pocketlab.fyi/">18S Workbench</a></li>
+      <li><a href="https://28s.pocketlab.fyi/">28S Workbench</a></li>
+      <li><a href="https://its.pocketlab.fyi/">ITS Workbench</a></li>
+      <li><a href="https://coi.pocketlab.fyi/">COI Workbench</a></li>
+      <li><a href="https://cytb.pocketlab.fyi/">cytb Workbench</a></li>
+      <li><a href="https://12s.pocketlab.fyi/">12S Workbench</a></li>
+      <li><a href="https://rbcl.pocketlab.fyi/">rbcL Workbench</a></li>
+      <li><a href="https://trnl.pocketlab.fyi/">trnL Workbench</a></li>
+      <li><a href="https://its2.pocketlab.fyi/">ITS2 Workbench</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/feedback">Feedback</a></li>
+    </ul>
+    <p class="small"><a href="/about#versions">Version 1.0</a> · Runs in your browser. Sequences stay on your device. © 2026 pocketlab.fyi</p>
+  </div>
+</footer>
+<script src="/feedback.js" defer></script>
+</body>
+</html>

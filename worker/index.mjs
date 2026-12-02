@@ -1,26 +1,11 @@
-function notFound() {
-  return new Response('Not found.', {
-    status: 404,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-  });
+import { EmailMessage } from 'cloudflare:email';
+import { createHandler } from './app.mjs';
+
+// Feedback goes out through Cloudflare Email Routing: FEEDBACK_EMAIL is the send_email
+// binding, FEEDBACK_FROM an address on pocketlab.fyi, and FEEDBACK_TO the owner's
+// verified inbox, kept as a Worker secret so it never appears in this repository.
+async function send(env, raw) {
+  await env.FEEDBACK_EMAIL.send(new EmailMessage(env.FEEDBACK_FROM, env.FEEDBACK_TO, raw));
 }
 
-// The Worker never checks who is signing in. Before launch, a Cloudflare Access
-// application in front of pocketlab.fyi (apex only) decides who can see the page.
-// Going public means deleting that Access application; no code change is needed.
-// Requests for any hostname other than the production one are refused.
-export function createHandler() {
-  return async function fetch(request, env) {
-    if (!env.APP_HOSTNAME || new URL(request.url).hostname !== env.APP_HOSTNAME) {
-      return notFound();
-    }
-    const asset = await env.ASSETS.fetch(request);
-    const response = new Response(asset.body, asset);
-    response.headers.set('X-Content-Type-Options', 'nosniff');
-    response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-    response.headers.set('X-Frame-Options', 'DENY');
-    return response;
-  };
-}
-
-export default { fetch: createHandler() };
+export default { fetch: createHandler({ send }) };

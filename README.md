@@ -19,8 +19,13 @@ Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
   1,800 bp, ITS about 600 bp. COI (658 bp) and rbcL (about 550 bp) are dashed outlines
   until those labs open. There is a wide SVG for desktop and a narrow one for phones.
 - The alignment under "Why these genes" is illustrative, drawn as cross-stitch.
-- `worker/index.mjs` serves `public/` only for `pocketlab.fyi` and returns 404 for
-  any other hostname. It has no sign-in code.
+- `worker/app.mjs` serves `public/` only for `pocketlab.fyi` and returns 404 for
+  any other hostname. It has no sign-in code. `worker/index.mjs` is the entry point and
+  adds the email sender for feedback.
+- `public/feedback.html` and `feedback.js` are the feedback form. It posts to
+  `/api/feedback`, which checks the message and emails it to the owner through
+  Cloudflare Email Routing (see "Feedback email" below). Labs link to
+  `https://pocketlab.fyi/feedback?lab=<lab id>` so the lab is filled in.
 - `test-worker.mjs` checks every file is served for `pocketlab.fyi`, other hosts are
   refused, and every file the page links to exists.
 
@@ -42,6 +47,25 @@ npm install
 
 The wrapper supplies the Cloudflare credential from Keychain to that one command.
 Never put the credential in source, Wrangler variables or frontend code.
+
+## Feedback email
+
+Messages from `/feedback` are emailed from `feedback@pocketlab.fyi` to the owner's inbox.
+The inbox address is a Worker secret, `FEEDBACK_TO`, so it never appears in this
+repository or on the site. Each visitor can send at most 5 messages a minute.
+
+One-time setup, in the Cloudflare dashboard for `pocketlab.fyi`:
+
+1. Email → Email Routing → enable it (Cloudflare adds the MX and SPF records).
+2. Email Routing → Destination addresses → add the inbox and click the link in the
+   verification email Cloudflare sends.
+3. From this folder on the Mac:
+   `/Users/pranverahiseni/Documents/Cloudflare/cloudflare/cloudflare-agent npx wrangler secret put FEEDBACK_TO`
+   and type the same inbox address.
+
+If `FEEDBACK_TO` is missing or sending fails, the form tells the visitor to try later.
+For local testing, put `FEEDBACK_TO=you@example.org` in `.dev.vars` (ignored by git);
+`wrangler dev` then prints the email instead of sending it.
 
 ## Adding a new lab
 
