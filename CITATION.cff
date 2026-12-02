@@ -8,7 +8,7 @@ authors:
   - family-names: Hiseni
     given-names: Pranvera
     orcid: "https://orcid.org/0000-0003-1342-3814"
-abstract: "pocketlab is a hub of free, browser-based workbenches for learning molecular biology with marker genes. Each lab (16S, 18S, 28S, ITS, ITS2, COI, cytb, 12S, rbcL, trnL and rpoB) lets you explore a gene's sequence, fold its RNA, test primers and build trees, all running in the browser so sequences stay on your device."
+abstract: "pocketlab is a hub of free, browser-based workbenches for learning molecular biology with marker genes. Each lab (16S, 18S, 23S, 28S, ITS, ITS2, COI, cytb, 12S, rbcL, trnL, rpoB, gyrB, nifH, amoA, mcrA and pmoA) lets you explore a gene's sequence, fold its RNA, test primers and build trees, all running in the browser so sequences stay on your device."
 license: MIT
 url: "https://pocketlab.fyi"
 repository-code: "https://github.com/phvis/pocketlab-hub"

@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698235.svg)](https://doi.org/10.5281/zenodo.24698235)
 
 The front page of pocketlab: browser-based molecular biology labs for learning.
-It links to the labs (16S, 18S, ITS) and lists the ones still to come (COI, rbcL/matK).
+It links to all 17 labs: 16S, 18S, 23S, 28S, ITS, ITS2, COI, cytb, 12S, rbcL, trnL, rpoB, gyrB, nifH, amoA, mcrA and pmoA.
 
 Production URL: https://pocketlab.fyi (Cloudflare Worker `pocketlab-hub`)
 
