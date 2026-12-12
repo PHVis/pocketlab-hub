@@ -41,6 +41,15 @@ for (const host of ['evil.example', 'pocketlab-hub.workers.dev', '16s.pocketlab.
 
 assert.equal((await handle(new Request('https://pocketlab.fyi/about'), env)).status, 200);
 
+// One address per page: http goes to https, and shared licence texts stay out of search.
+const plain = await handle(new Request('http://pocketlab.fyi/feedback?lab=16s'), env);
+assert.equal(plain.status, 301);
+assert.equal(plain.headers.get('Location'), 'https://pocketlab.fyi/feedback?lab=16s');
+assert.equal((await handle(new Request('https://pocketlab.fyi/licences/MAFFT-LICENSE.txt'), env)).headers.get('X-Robots-Tag'), 'noindex');
+for (const path of ['/', '/about', '/feedback']) {
+  assert.equal((await handle(new Request('https://pocketlab.fyi' + path), env)).headers.get('X-Robots-Tag'), null, path);
+}
+
 // Every local file the pages link to must exist, and every #anchor on the About page too.
 const about = readFileSync(join(root, 'about.html'), 'utf8');
 for (const page of ['index.html', 'about.html', 'feedback.html']) {

@@ -11,6 +11,9 @@ export const LABS = {
 };
 export const KINDS = { bug: 'Problem', idea: 'Idea', question: 'Question', other: 'Other' };
 const MAX_BODY = 32 * 1024;
+// The licence texts in /licences/ are the same files every lab serves under /vendor/, so
+// Google flags them as duplicates. Keep them out of search.
+const NOINDEX = /^\/licences\//;
 const EMAIL_RE = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\]+$/;
 
 function notFound() {
@@ -111,7 +114,13 @@ export function createHandler({ send } = {}) {
     if (!env.APP_HOSTNAME || new URL(request.url).hostname !== env.APP_HOSTNAME) {
       return notFound();
     }
-    if (new URL(request.url).pathname === '/api/feedback') {
+    const url = new URL(request.url);
+    // One address per page: send plain http to https.
+    if (url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (url.pathname === '/api/feedback') {
       const response = await handleFeedback(request, env, send);
       response.headers.set('Cache-Control', 'no-store');
       response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -122,6 +131,7 @@ export function createHandler({ send } = {}) {
     response.headers.set('X-Content-Type-Options', 'nosniff');
     response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     response.headers.set('X-Frame-Options', 'DENY');
+    if (NOINDEX.test(url.pathname)) response.headers.set('X-Robots-Tag', 'noindex');
     return response;
   };
 }
