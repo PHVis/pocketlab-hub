@@ -1,5 +1,7 @@
 # pocketlab.fyi hub
 
+> **Private since 15 December 2026.** All pocketlab sites (pocketlab.fyi and every lab subdomain) sit behind one Cloudflare Access app, "pocketlab (private)", that lets in only the owner's email via a one-time PIN. Anything below that calls the site public describes the 30 November to 15 December 2026 launch period. To make it public again, delete that Access app in Zero Trust: no code change or redeploy is needed. Never add sign-in code to the site.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698235.svg)](https://doi.org/10.5281/zenodo.24698235)
 
 The front page of pocketlab: browser-based molecular biology labs for learning.
